@@ -26,6 +26,7 @@ carry a slightly later date than the PDF for the same weekly cycle.
 | **2026-11-13** | [PDF](2026-11-13-research-journal.pdf) · [Technical note](2026-11-13-research-journal.md) | — | Centerline and localization synchronization; two-vehicle state-sharing plan |
 | **2026-11-20** | [PDF](2026-11-20-research-journal.pdf) · [Technical note](2026-11-20-research-journal.md) | — | Vehicle mapping checks and preparation for a shared master map |
 | **2026-11-27** | [PDF](2026-11-27-research-journal.pdf) · [Technical note](2026-11-27-research-journal.md) | [Patch](2026-11-27-code-diff.patch) | Frozen-map relocalization, offline pose initialization, and versioned field maps |
+| **2026-12-03** | [PDF](2026-12-03-research-journal.pdf) | [Integration commit](https://github.com/YatmingLuk/F1-Tenth/commit/97b1c2c) | ESP32-C3 integration and bidirectional ESP-NOW field validation |
 
 The October 4 patch predates the weekly naming convention and is retained as the integration
 baseline associated with the October 1 journal.
