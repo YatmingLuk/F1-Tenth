@@ -136,10 +136,10 @@ Set:
 
 Keep the `.pbstream`, PGM/YAML and generated centerline together under one map version. If the
 mapping state is replaced, export a new PGM/YAML and regenerate the centerline from that map.
-For localization, load the matching `.pbstream` using the vehicle's Cartographer localization
-configuration. The `my_cartographer_config` launch in this repository starts mapping. The
-[November 13 report](research/2026-11-13-research-journal.pdf) confirms saved-state localization
-on the vehicle and does not supply its launch configuration.
+Select a master-map version for each field session and keep its identity and coordinate origin
+the same on both vehicles. When the track geometry changes, collect a fresh map and assign a
+new version. Use `cartographer.launch.py` for mapping and `frozen_map.launch.py` to inspect a
+saved `.pbstream` and initialize relocalization.
 
 ### Prepare the field master map
 
@@ -186,6 +186,56 @@ pose recovery before distributing the same map package to the second vehicle. Fo
 generation, use the matching `lab_master.pgm` and `lab_master.yaml` in the next section.
 See the [November 20 technical note](research/2026-11-20-research-journal.md) for the results
 already observed and the remaining field checks.
+
+### Load and check a frozen map
+
+Stop the mapping launch before starting the frozen-map launch. Select the PBStream that matches
+the current layout and record its identity. Both vehicles should use the same saved state.
+
+```bash
+MAP_DIR="$HOME/maps/field-YYYYMMDD-run1"  # Directory of the selected map version.
+ros2 launch my_cartographer_config frozen_map.launch.py pbstream:="$MAP_DIR/lab_master.pbstream"
+```
+
+In another sourced terminal, confirm that the saved trajectory is `FROZEN`, there are no
+`ACTIVE` trajectories, and `/map` publishes the expected grid. Query the frozen trajectory to
+obtain the first tracking pose. `0` was the historical ID in the report. Use the actual ID
+returned by `get_trajectory_states`.
+
+```bash
+ros2 service call /get_trajectory_states cartographer_ros_msgs/srv/GetTrajectoryStates '{}'
+ros2 topic echo /map --field info --once
+ros2 service call /trajectory_query cartographer_ros_msgs/srv/TrajectoryQuery '{trajectory_id: 0}'
+```
+
+The frozen launch publishes the saved map before live tracking starts. To prepare an explicit
+seed, use the first tracking pose from the queried trajectory, a measured `map -> base_link`
+startup pose, and the `base_link -> imu` extrinsic from sensor TF. Enter each pose as three
+coordinates in metres followed by its full `qx qy qz qw` quaternion. The offline command
+prints the `initial_pose` relative to the reference tracking pose:
+
+```bash
+read -r reference_pose  # First frozen trajectory pose in map, from trajectory_query.
+read -r base_pose       # Measured startup base_link pose in the same map.
+read -r imu_extrinsic   # base_link -> imu from tf2_echo base_link imu.
+ros2 run my_cartographer_config compute_initial_pose \
+  --map-reference="$reference_pose" --map-base="$base_pose" --base-imu="$imu_extrinsic"
+```
+
+For a supervised relocalization check, start the sensor streams and leave Pure Pursuit stopped.
+Paste the printed JSON pose and replace `0` with the actual frozen trajectory ID in the
+[Cartographer `StartTrajectory` request](https://github.com/ros2/cartographer_ros/blob/ros2/cartographer_ros_msgs/srv/StartTrajectory.srv):
+
+```bash
+read -r initial_pose
+CONFIG_DIR="$(ros2 pkg prefix --share my_cartographer_config)/config"
+ros2 service call /start_trajectory cartographer_ros_msgs/srv/StartTrajectory \
+  "{configuration_directory: '$CONFIG_DIR', configuration_basename: 'hokuyo_2d_localization.lua', use_initial_pose: true, initial_pose: $initial_pose, relative_to_trajectory_id: 0}"
+```
+
+Verify the service succeeded and check `map -> base_link` and the scan overlay before using the
+pose downstream. The new field map and synchronized real-data accuracy checks remain pending.
+See the [November 27 technical note](research/2026-11-27-research-journal.md) for scope and metrics.
 
 ## 6. Generate and inspect the centerline
 

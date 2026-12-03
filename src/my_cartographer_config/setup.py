@@ -29,6 +29,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'compute_initial_pose = my_cartographer_config.initial_pose:main',
         ],
     },
 )

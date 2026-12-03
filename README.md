@@ -3,8 +3,9 @@
 This repository contains our ROS 2 F1Tenth vehicle stack for localization, mapping,
 trajectory generation, vehicle control, and autonomous-racing experiments. Cartographer uses
 the VESC IMU and Hokuyo LiDAR to publish vehicle pose and an occupancy grid for RViz 2.
-The latest milestone verified the physical vehicle's mapping pipeline through live pose and
-occupancy-grid output, and defined how to save one master map for future two-vehicle localization.
+The latest milestone verified frozen-map loading and offline pose initialization. A static field
+scan showed that track changes made the previous map ambiguous, so the two-vehicle design now
+uses a shared master map version for each field session.
 
 ## LiDAR-IMU localization
 
@@ -40,11 +41,10 @@ centerline generation to the state used for localization. Closed-loop driving va
 remains pending. The [November 13 technical note](docs/research/2026-11-13-research-journal.md)
 records the preliminary design for sharing localization and speed between two vehicles.
 
-The two-vehicle design uses one vehicle to create a master map. Both vehicles will localize
-against the same frozen Cartographer state, which defines their common `map` frame. The
-PGM/YAML pair and any centerline are derived from that state. The field master map,
-localization-only restart, second-vehicle deployment and shared `VehicleState` layer are
-still pending. See the [field mapping procedure](docs/OPERATIONS.md#prepare-the-field-master-map).
+One vehicle creates the master map for a field session. Both vehicles use the same map version
+and frozen PBStream to establish their common `map` frame. The PGM/YAML pair and centerline
+come from that same state. See the [field mapping procedure](docs/OPERATIONS.md#prepare-the-field-master-map)
+and [frozen-map launch and pose initialization](docs/OPERATIONS.md#load-and-check-a-frozen-map).
 
 ### Localization data flow
 
@@ -79,7 +79,7 @@ flowchart LR
 | --- | --- |
 | `src/vesc` | VESC driver, messages, and Ackermann bridge |
 | `src/my_robot_bringup` | Configurable VESC and Hokuyo launch and static sensor transforms |
-| `src/my_cartographer_config` | Cartographer launch and 2D SLAM configuration |
+| `src/my_cartographer_config` | Cartographer mapping and frozen-map launches, 2D configurations, and offline pose initialization |
 | `src/vehicle_state_estimator` | Cartographer pose-derived speed, velocity components, movement direction, heading, and signed forward speed |
 | `src/car_control` | Drive bridge, waypoint logging, and pure pursuit |
 | `src/map_to_centerline` | Centerline extraction from a saved map |
@@ -181,6 +181,12 @@ updated Cartographer submaps and published live `map -> base_link`. The laborato
 grid measured 95 × 181 cells at 0.05 m per cell, with origin near `(-1.40, -4.30)` m. This
 verified the mapping pipeline. The final master map will be recorded in a fresh field session.
 
+On November 27, the historical map loaded as frozen trajectory 0 with 1,011 nodes and no
+active trajectory. The 239 × 240 grid was published at 0.05 m per cell. In a separate field
+recording, 232 of 546 persistent LiDAR endpoints fell in areas unknown to the older map and
+two candidate poses remained 2.85 m apart. Real-data relocalization, a complete map for the
+changed layout and two-vehicle validation remain pending. See the [November 27 technical note](docs/research/2026-11-27-research-journal.md).
+
 ## Research record
 
 Research Journal files follow one naming rule: `YYYY-MM-DD-research-journal.{md,pdf}`.
@@ -196,6 +202,7 @@ their original record dates when they were prepared later in the same weekly cyc
 | **2026-11-06** | [PDF](docs/research/2026-11-06-research-journal.pdf) · [Technical note](docs/research/2026-11-06-research-journal.md) | [Patch](docs/research/2026-11-06-code-diff.patch) | Centerline recovery, localization, and map-coordinate alignment |
 | **2026-11-13** | [PDF](docs/research/2026-11-13-research-journal.pdf) · [Technical note](docs/research/2026-11-13-research-journal.md) | — | Centerline and localization synchronization; two-vehicle state-sharing plan |
 | **2026-11-20** | [PDF](docs/research/2026-11-20-research-journal.pdf) · [Technical note](docs/research/2026-11-20-research-journal.md) | — | Vehicle mapping checks and preparation for a shared master map |
+| **2026-11-27** | [PDF](docs/research/2026-11-27-research-journal.pdf) · [Technical note](docs/research/2026-11-27-research-journal.md) | [Patch](docs/research/2026-11-27-code-diff.patch) | Frozen-map relocalization, offline pose initialization, and versioned field maps |
 
 See the [research archive index](docs/research/README.md) for the naming convention and the
 complete record list.
