@@ -1,0 +1,3 @@
+[submodule "src/car_v2v"]
+	path = src/car_v2v
+	url = https://github.com/satellist/f1_communication.git

@@ -73,6 +73,17 @@ flowchart LR
 | `cartographer_velocity` | Differentiates `map -> base_link` over a 1.0 s window and publishes speed, map-frame velocity components, movement direction, heading, and signed forward speed |
 | `vesc_to_odom_node` | Optional comparison source; uses configurable `speed_deadband` and must run with `publish_tf:=false` beside Cartographer |
 
+### Two-vehicle communication
+
+The two Jetsons exchange vehicle state through USB-connected ESP32-C3 boards using
+ESP-NOW. Each Jetson runs its own ROS graph on a distinct `ROS_DOMAIN_ID`. The
+`v2v_bridge` reads the local `map -> base_link` pose and optional wheel odometry,
+projects the pose onto a shared centerline, and publishes the received vehicle state
+and link health under `/v2v/*`. Start the bridge separately when running two-vehicle
+experiments. Overtaking decisions and actuation remain outside this bridge.
+
+See [V2V bringup and validation](docs/OPERATIONS.md#8-bring-up-two-vehicle-communication).
+
 ## Repository layout
 
 | Path | Purpose |
@@ -82,6 +93,7 @@ flowchart LR
 | `src/my_cartographer_config` | Cartographer mapping and frozen-map launches, 2D configurations, and offline pose initialization |
 | `src/vehicle_state_estimator` | Cartographer pose-derived speed, velocity components, movement direction, heading, and signed forward speed |
 | `src/car_control` | Drive bridge, waypoint logging, and pure pursuit |
+| `src/car_v2v` | Pinned upstream ROS 2 bridge, ESP32-C3 firmware, and link test |
 | `src/map_to_centerline` | Centerline extraction from a saved map |
 | `docs/OPERATIONS.md` | Build, launch, validation, mapping, and driving commands |
 | `docs/IMU_LIDAR_CARTOGRAPHER.md` | Sensor-fusion changes, rationale, results, and limits |
@@ -93,12 +105,15 @@ flowchart LR
 - Cartographer ROS
 - Hokuyo `urg_node`
 - `tf2_ros`, `sensor_msgs`, `nav2_map_server`, and RViz 2
+- For V2V, one ESP32-C3 with compatible firmware per vehicle, plus PySerial and NumPy
 - A configured VESC and Hokuyo LiDAR connected to the F1Tenth vehicle
 
 ## Build
 
 ```bash
 cd ~/newf1_ws
+git submodule update --init --recursive
+source /opt/ros/humble/setup.bash
 colcon build
 source install/setup.bash
 ```

@@ -20,17 +20,21 @@ From the laptop, connect with the correct Jetson account and IP address:
 ssh <jetson-user>@<jetson-ip>
 ```
 
-Use the same ROS domain on the Jetson and any ROS 2 laptop/WSL session:
+Use the same ROS domain on the Jetson and any ROS 2 laptop/WSL session that monitors
+that vehicle. For a two-vehicle session, assign different domains to the Jetsons
+(for example, 98 and 99). Set the chosen value in every ROS terminal before starting
+nodes, or update the existing export in `~/.bashrc`.
 
 ```bash
-echo "export ROS_DOMAIN_ID=0" >> ~/.bashrc
-source ~/.bashrc
+export ROS_DOMAIN_ID=98  # Example for car A. Use 99 on car B.
 ```
 
 ## 2. Build and source the workspace
 
 ```bash
 cd ~/newf1_ws
+git submodule update --init --recursive
+source /opt/ros/humble/setup.bash
 colcon build
 source install/setup.bash
 ```
@@ -291,6 +295,57 @@ steering around the full loop. In the reported mismatch the vehicle was near `(0
 but the target was `(3.13, 8.71)` m and steering reached `0.450` rad. Those results demonstrate
 the mismatch, not successful path following. Confirm near targets and non-saturated steering
 before a supervised low-speed test; that closed-track test remains pending.
+
+## 8. Bring up two-vehicle communication
+
+On a fresh checkout, initialize the pinned `src/car_v2v` submodule as shown in the build
+steps. A vehicle that already cloned it into that path can check its revision with
+`git -C src/car_v2v rev-parse HEAD`. The integrated version is
+`cb58bc4f33a7bccdf65801378a2a9db5660c7418`.
+
+1. Assign each vehicle its own ROS domain as described above. Use matching ESP-NOW
+   `channel` and `group_id` settings on both vehicles. Plug a flashed ESP32-C3 into
+   each Jetson and run these checks from the workspace root.
+
+   ```bash
+   bash src/car_v2v/setup_car.sh
+   source install/setup.bash
+   ros2 pkg prefix car_v2v
+   ```
+
+2. With the bridge stopped on both cars, run `ros2 run car_v2v link_test` on each car
+   and check that both receive peer packets. Stop both link tests before starting the
+   bridges, since they use the same USB ports.
+3. Load the same frozen map on both vehicles and verify their poses. Use the
+   centerline generated from that map on both vehicles. Compare `md5sum` output for
+   the two CSVs, then pass the file explicitly on each car. The launch default is
+   the workspace's `waypoints.csv`. The on-car setup check reported `98d69a53` for that
+   file, whereas the repository copy has hash prefix `a6e57129`.
+
+   ```bash
+   ros2 launch car_v2v v2v.launch.py centerline_csv:=/path/to/shared-centerline.csv
+   ```
+
+4. Check `ros2 topic echo /v2v/link` for link status, `/v2v/peer_alive` for peer
+   presence, and `/v2v/opponent` for the peer state. RViz can show
+   `/v2v/opponent_marker`. The bridge marks position, speed, and track progress
+   validity separately. Position comes from TF, speed from `nav_msgs/msg/Odometry`
+   on `/odom`, and track progress requires a valid pose and centerline.
+
+If you use the optional wheel-odometry comparison node described above, it publishes
+`/vesc/odom`. To use that input for V2V, start the bridge with the equivalent parameters
+and remap its default odometry topic.
+
+```bash
+ros2 run car_v2v v2v_bridge --ros-args \
+  --params-file "$(ros2 pkg prefix --share car_v2v)/config/v2v.yaml" \
+  -p centerline_csv:=/path/to/shared-centerline.csv \
+  -r /odom:=/vesc/odom
+```
+
+The on-car setup output confirmed the Humble build, package discovery, and the local
+ESP32 firmware response. End-to-end packet exchange and ROS peer-state validation on
+this pair of vehicles remain to be checked.
 
 ## Troubleshooting quick reference
 
