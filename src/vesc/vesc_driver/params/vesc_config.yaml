@@ -1,9 +1,9 @@
 /**:
   ros__parameters:
     # --- 連接設定 ---
-    # Legacy default. Identify the device before launching; prefer a verified /dev/serial/by-id path.
-    # Override with: ros2 launch vesc_driver vesc_driver_node.launch.py port:=<verified-path>
-    port: "/dev/ttyACM1"
+    # Lab default: the race car udev rule exposes /dev/sensors/vesc.
+    # On other hosts, set port explicitly to a verified /dev/serial/by-id device.
+    port: "/dev/sensors/vesc"   # udev 固定名稱；原本 /dev/ttyACM1 重開機後可能變成 ESP32
     
     # --- 座標系設定 ---
     imu_frame_id: "imu"

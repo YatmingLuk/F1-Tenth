@@ -33,7 +33,6 @@ export ROS_DOMAIN_ID=98  # Example for car A. Use 99 on car B.
 
 ```bash
 cd ~/newf1_ws
-git submodule update --init --recursive
 source /opt/ros/humble/setup.bash
 colcon build
 source install/setup.bash
@@ -303,10 +302,14 @@ field configuration and validation scope.
 
 ## 8. Bring up two-vehicle communication
 
-On a fresh checkout, initialize the pinned `src/car_v2v` submodule as shown in the build
-steps. A vehicle that already cloned it into that path can check its revision with
-`git -C src/car_v2v rev-parse HEAD`. The integrated version is
-`cb58bc4f33a7bccdf65801378a2a9db5660c7418`.
+A fresh checkout includes the December 10 bridge directly under `src/car_v2v`. For existing
+checkouts that initialized the December 3 submodule, preserve any local changes in that
+directory and use a separate fresh checkout for the new workspace layout. The December 3
+state is retained at [the upstream revision](https://github.com/satellist/f1_communication/commit/cb58bc4f33a7bccdf65801378a2a9db5660c7418).
+
+The chanky console starts with `./start_console.sh` from the workspace root. See the
+[console guide](../src/car_console/README.md) for the three tabs and the
+[relocalization package guide](../src/car_relocalize/README.md) for frozen-map initialization.
 
 1. Assign each vehicle its own ROS domain as described above. Use matching ESP-NOW
    `channel` and `group_id` settings on both vehicles. Plug a flashed ESP32-C3 into
@@ -336,8 +339,9 @@ steps. A vehicle that already cloned it into that path can check its revision wi
 4. Check `ros2 topic echo /v2v/link` for link status, `/v2v/peer_alive` for peer
    presence, and `/v2v/opponent` for the peer state. RViz can show
    `/v2v/opponent_marker`. The bridge marks position, speed, and track progress
-   validity separately. Position comes from TF, speed from `nav_msgs/msg/Odometry`
-   on `/odom`, and track progress requires a valid pose and centerline.
+   validity separately. Position comes from TF, speed can come from odometry or VESC
+   telemetry, and track progress requires a valid pose and centerline. The December 10 bridge
+   temporarily clears pose validity after a localization jump and reports the hold in `/v2v/link`.
 
 If you use the optional wheel-odometry comparison node described above, it publishes
 `/vesc/odom`. To use that input for V2V, start the bridge with the equivalent parameters
