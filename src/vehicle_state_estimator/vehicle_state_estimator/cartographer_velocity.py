@@ -44,7 +44,8 @@ class CartographerVelocity(Node):
         self.warned_missing_tf = False
 
         prefix = '/cartographer_velocity'
-        self.publishers = {
+        # Node.publishers is an inherited read-only property.
+        self.out_pubs = {
             'speed': self.create_publisher(Float64, f'{prefix}/speed', 10),
             'vx': self.create_publisher(Float64, f'{prefix}/vx', 10),
             'vy': self.create_publisher(Float64, f'{prefix}/vy', 10),
@@ -112,7 +113,7 @@ class CartographerVelocity(Node):
             'forward_speed': forward_speed,
         }
         for name, value in values.items():
-            self.publishers[name].publish(Float64(data=value))
+            self.out_pubs[name].publish(Float64(data=value))
 
         self.get_logger().info(
             f'Speed: {speed:.3f} m/s | Vx: {vx:.3f} m/s | '

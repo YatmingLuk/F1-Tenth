@@ -238,7 +238,8 @@ ros2 service call /start_trajectory cartographer_ros_msgs/srv/StartTrajectory \
 ```
 
 Verify the service succeeded and check `map -> base_link` and the scan overlay before using the
-pose downstream. The new field map and synchronized real-data accuracy checks remain pending.
+pose downstream. The December 10 field session used a new shared map. Synchronized
+real-data accuracy checks remain pending.
 See the [November 27 technical note](research/2026-11-27-research-journal.md) for scope and metrics.
 
 ## 6. Generate and inspect the centerline
@@ -294,7 +295,11 @@ Inspect `/debug_ackermann_cmd`, the vehicle pose, waypoint markers, target locat
 steering around the full loop. In the reported mismatch the vehicle was near `(0.09, -0.01)` m,
 but the target was `(3.13, 8.71)` m and steering reached `0.450` rad. Those results demonstrate
 the mismatch, not successful path following. Confirm near targets and non-saturated steering
-before a supervised low-speed test; that closed-track test remains pending.
+before a supervised low-speed test. The December 10 team report records closed-loop driving
+on both vehicles and a track overtake in the lab integration.
+
+See the [December 10 technical note](research/2026-12-10-research-journal.md) for the
+field configuration and validation scope.
 
 ## 8. Bring up two-vehicle communication
 
