@@ -23,10 +23,10 @@ The implementation details and validation results are documented in
 
 ## System architecture
 
-![Expected ROS 2 architecture for the F1Tenth vehicle](docs/assets/f1tenth-architecture.png)
+![F1TENTH ROS 2 architecture showing sensing, planning, vehicle control, and the lab overtaking path](docs/assets/f1tenth-architecture.png)
 
-The diagram shows the intended end-to-end architecture, from LiDAR-based mapping and
-waypoint generation to pure pursuit, overtaking decisions, VESC control, and the physical car.
+The schematic shows the expected flow from LiDAR–IMU localization and waypoint generation
+through pure pursuit to VESC control. The dashed connector marks the lab overtaking path.
 The current sensor, localization, low-speed odometry, USB-identification, and
 Cartographer-derived motion-estimation changes were validated on the physical vehicle under
 Linux. The current estimator also projects map-frame velocity onto the vehicle body axis to
