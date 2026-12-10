@@ -4,11 +4,11 @@
 
 ## System and field results
 
-The December 3 milestone established bidirectional ESP-NOW state sharing over USB-connected
-ESP32-C3 boards. The December 10 laboratory integration paired that link with a shared map,
-automatic global relocalization, and distinct vehicle roles. The team reports that both vehicles
-drove autonomously on the physical track and that yahboom overtook the lead vehicle, chanky.
-Video is retained separately. The source archive predates the successful runs, and the exact
+The [December 3 research journal](2026-12-03-research-journal.pdf) records bidirectional
+ESP-NOW packet reception over USB-connected ESP32-C3 boards. The December 10 laboratory
+integration paired that link with a shared map, automatic global relocalization, and distinct
+vehicle roles. The team reports that both vehicles drove autonomously on the physical track
+and that yahboom overtook the lead vehicle, chanky. Video is retained separately. The source archive predates the successful runs, and the exact
 software revision used for those runs has yet to be captured.
 
 | Layer | December 10 laboratory integration |
@@ -24,7 +24,28 @@ approximately 10 Hz LiDAR and 50 Hz IMU after resolving the VESC serial conflict
 signal strength around −69 to −77 dBm during the recorded test. The matching score measures
 scan agreement. The archive reports 39 unit tests and 20/20 isolated integration checks.
 
+## Forward centerline file comparison
+
+The two archived copies of `map_20261210_1737_centerline.csv` contain the same `x,y` header
+and the same 500 coordinate pairs in the same order. The offline comparison read both
+files directly from their original archives and compared each coordinate as an exact decimal.
+
+| Archive copy | Line endings, including header | Size | Archived bridge `cl_id` |
+| --- | --- | ---: | --- |
+| chanky | 501 CRLF line endings | 19,821 bytes | `0xb5b5` |
+| yahboom | 501 LF line endings | 19,320 bytes | `0x4298` |
+
+Replacing CRLF with LF in memory made the two byte streams identical. The 501 extra
+carriage returns account for the entire size difference. The archived V2V bridge computes
+its 16-bit centerline ID from the raw file bytes, which produced different IDs for the
+two copies. When the bridge detects different IDs, its track-relative gap calculation
+is suppressed. The exact centerline files and bridge revisions used in the successful field
+run remain to be confirmed.
+
 ## Source changes and rationale
+
+Yiming Lu pushed the December 3 update to GitHub directly from the race car's
+Jetson terminal. The December 10 integration was developed on a shared computer.
 
 The weekly diff is anchored to embedded chanky commit `35dc532` in the [December 10 source
 archive](https://github.com/satellist/two-vehicle-communication/tree/2a69cca106c95f322631173e47b8550495098f59).

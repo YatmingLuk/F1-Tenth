@@ -322,10 +322,12 @@ steps. A vehicle that already cloned it into that path can check its revision wi
    and check that both receive peer packets. Stop both link tests before starting the
    bridges, since they use the same USB ports.
 3. Load the same frozen map on both vehicles and verify their poses. Use the
-   centerline generated from that map on both vehicles. Compare `md5sum` output for
-   the two CSVs, then pass the file explicitly on each car. The launch default is
-   the workspace's `waypoints.csv`. The on-car setup check reported `98d69a53` for that
-   file, whereas the repository copy has hash prefix `a6e57129`.
+   centerline generated from that map on both vehicles. Compare raw CSV hashes, then pass
+   the selected file explicitly on each car. The files can have identical coordinates while
+   their line endings change the archived bridge's `cl_id`. See the [December 10 centerline
+   comparison](research/2026-12-10-research-journal.md#forward-centerline-file-comparison).
+   The launch default is the workspace's `waypoints.csv`. The earlier on-car setup check
+   reported MD5 prefix `98d69a53` for that file, while the repository copy had prefix `a6e57129`.
 
    ```bash
    ros2 launch car_v2v v2v.launch.py centerline_csv:=/path/to/shared-centerline.csv
@@ -348,9 +350,11 @@ ros2 run car_v2v v2v_bridge --ros-args \
   -r /odom:=/vesc/odom
 ```
 
-The on-car setup output confirmed the Humble build, package discovery, and the local
-ESP32 firmware response. End-to-end packet exchange and ROS peer-state validation on
-this pair of vehicles remain to be checked.
+On December 3, both cars received ESP-NOW packets from each other. The on-car setup
+also confirmed the Humble build, package discovery, and the ESP32 firmware response.
+The [December 3 research journal](research/2026-12-03-research-journal.pdf) records the
+two-way link test. Shared-frame ROS peer pose, track-relative gap accuracy, and link
+reliability across repeated driving trials remain separate validation tasks.
 
 ## Troubleshooting quick reference
 
