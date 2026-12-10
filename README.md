@@ -3,9 +3,9 @@
 This repository contains our ROS 2 F1Tenth vehicle stack for localization, mapping,
 trajectory generation, vehicle control, and autonomous-racing experiments. Cartographer uses
 the VESC IMU and Hokuyo LiDAR to publish vehicle pose and an occupancy grid for RViz 2.
-The latest milestone verified frozen-map loading and offline pose initialization. A static field
-scan showed that track changes made the previous map ambiguous, so the two-vehicle design now
-uses a shared master map version for each field session.
+On December 10, the team used a common master map and centerline, demonstrated automatic
+global relocalization and ESP-NOW communication, and reported successful autonomous driving
+on both vehicles and an on-track overtake. See the [December 10 research record](#december-10-two-vehicle-integration).
 
 ## LiDAR-IMU localization
 
@@ -21,24 +21,23 @@ uses a shared master map version for each field session.
 The implementation details and validation results are documented in
 [LiDAR-IMU Cartographer integration](docs/IMU_LIDAR_CARTOGRAPHER.md).
 
-## Expected system architecture
+## System architecture
 
-![Expected ROS 2 architecture for the F1Tenth vehicle](docs/assets/f1tenth-architecture.png)
+![F1TENTH ROS 2 architecture showing sensing, planning, vehicle control, and the lab overtaking path](docs/assets/f1tenth-architecture.png)
 
-The diagram shows the intended end-to-end architecture, from LiDAR-based mapping and
-waypoint generation to pure pursuit, overtaking decisions, VESC control, and the physical car.
+The schematic shows the expected flow from LiDAR–IMU localization and waypoint generation
+through pure pursuit to VESC control. The dashed connector marks the lab overtaking path.
 The current sensor, localization, low-speed odometry, USB-identification, and
 Cartographer-derived motion-estimation changes were validated on the physical vehicle under
 Linux. The current estimator also projects map-frame velocity onto the vehicle body axis to
-publish signed forward speed. Higher-level autonomous behavior and synchronized VESC
-calibration/fusion remain the next stage.
+publish signed forward speed. Synchronized VESC calibration and validation against an
+independent speed reference remain follow-up work.
 
 On November 6, a debug test traced the distant Pure Pursuit target to a centerline from a
 different mapping session. On November 13, the team confirmed the centerline and localized
 pose used the same map origin and orientation and overlaid the same track region. The
 [map workflow](docs/OPERATIONS.md#5-save-a-same-session-map) ties saved map files and
-centerline generation to the state used for localization. Closed-loop driving validation
-remains pending. The [November 13 technical note](docs/research/2026-11-13-research-journal.md)
+centerline generation to the state used for localization. The [November 13 technical note](docs/research/2026-11-13-research-journal.md)
 records the preliminary design for sharing localization and speed between two vehicles.
 
 One vehicle creates the master map for a field session. Both vehicles use the same map version
@@ -83,6 +82,20 @@ and link health under `/v2v/*`. Start the bridge separately when running two-veh
 experiments. Overtaking decisions and actuation remain outside this bridge.
 
 See [V2V bringup and validation](docs/OPERATIONS.md#8-bring-up-two-vehicle-communication).
+
+### December 10 two-vehicle integration
+
+| Layer | Field integration |
+| --- | --- |
+| Common map | Both cars localized in the same frozen Cartographer map and used corresponding centerlines. The archived PBStream, PGM, YAML, and reverse centerline are byte-identical. All 500 forward-centerline coordinate pairs match after parsing. |
+| Perception and motion | Hokuyo LiDAR and VESC IMU feed Cartographer. The automatic global relocalizer initializes pose from a scan and the occupancy grid. The motion estimator publishes speed and heading from Cartographer TF. This update fixes a startup error caused by the inherited read-only `Node.publishers` property. |
+| V2V and console | Each car has its own ROS graph and exchanges state through ESP32-C3 boards over ESP-NOW. The lab console displays local and peer state, link health, and pose validity. The lab bridge temporarily withholds its pose-valid flag after a localization jump. |
+| Vehicle roles | Chanky led and followed the shared centerline. Yahboom planned and performed the overtake. Each car's role-specific behavior ran in its own workspace. |
+
+The lab snapshot includes the console, automatic relocalizer, and role packages. This repository
+update contains the research record and the estimator fix, with the published V2V dependency
+using the revision integrated on December 3. See the
+[technical note](docs/research/2026-12-10-research-journal.md) for source paths, results, and open issues.
 
 ## Repository layout
 
@@ -194,13 +207,19 @@ quantitative localization accuracy and controller performance for future tests.
 On November 20, the vehicle sustained approximately 10 Hz LiDAR and 50 Hz IMU streams,
 updated Cartographer submaps and published live `map -> base_link`. The laboratory occupancy
 grid measured 95 × 181 cells at 0.05 m per cell, with origin near `(-1.40, -4.30)` m. This
-verified the mapping pipeline. The final master map will be recorded in a fresh field session.
+verified the mapping pipeline and informed the later shared master map.
 
 On November 27, the historical map loaded as frozen trajectory 0 with 1,011 nodes and no
 active trajectory. The 239 × 240 grid was published at 0.05 m per cell. In a separate field
 recording, 232 of 546 persistent LiDAR endpoints fell in areas unknown to the older map and
-two candidate poses remained 2.85 m apart. Real-data relocalization, a complete map for the
-changed layout and two-vehicle validation remain pending. See the [November 27 technical note](docs/research/2026-11-27-research-journal.md).
+two candidate poses remained 2.85 m apart. Those observations motivated a fresh map and
+further field testing. See the [November 27 technical note](docs/research/2026-11-27-research-journal.md).
+
+On December 10, the chanky archive recorded successful global relocalization and a LiDAR
+matching score of 0.99. The team subsequently reported autonomous driving on both cars and
+a successful real-track overtake. The archive predates those runs. Pose and speed accuracy,
+repeatability, and communication reliability remain to be measured. A recorded relocalization
+crash and stale console indicator still need follow-up.
 
 ## Research record
 
@@ -218,6 +237,8 @@ their original record dates when they were prepared later in the same weekly cyc
 | **2026-11-13** | [PDF](docs/research/2026-11-13-research-journal.pdf) · [Technical note](docs/research/2026-11-13-research-journal.md) | — | Centerline and localization synchronization; two-vehicle state-sharing plan |
 | **2026-11-20** | [PDF](docs/research/2026-11-20-research-journal.pdf) · [Technical note](docs/research/2026-11-20-research-journal.md) | — | Vehicle mapping checks and preparation for a shared master map |
 | **2026-11-27** | [PDF](docs/research/2026-11-27-research-journal.pdf) · [Technical note](docs/research/2026-11-27-research-journal.md) | [Patch](docs/research/2026-11-27-code-diff.patch) | Frozen-map relocalization, offline pose initialization, and versioned field maps |
+| **2026-12-03** | [PDF](docs/research/2026-12-03-research-journal.pdf) | [Integration commit](https://github.com/YatmingLuk/F1-Tenth/commit/97b1c2c) | ESP32-C3 integration and bidirectional ESP-NOW field validation |
+| **2026-12-10** | [PDF](docs/research/2026-12-10-research-journal.pdf) · [Technical note](docs/research/2026-12-10-research-journal.md) | [Estimator fix](docs/research/2026-12-10-research-journal.md#estimator-fix) | Shared-map relocalization, two-car autonomous driving, and on-track overtaking |
 
 See the [research archive index](docs/research/README.md) for the naming convention and the
 complete record list.
