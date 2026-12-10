@@ -50,8 +50,9 @@ Jetson terminal. The December 10 integration was developed on a shared computer.
 The weekly diff is anchored to embedded chanky commit `35dc532` in the [December 10 source
 archive](https://github.com/satellist/two-vehicle-communication/tree/2a69cca106c95f322631173e47b8550495098f59).
 That earlier chanky commit already has the V2V bridge, console, and global relocalizer as
-workspace packages. The public repository carries its V2V bridge as a submodule, so the
-archived working tree and the public history have different layouts.
+workspace packages. The December 3 public integration pinned the V2V submodule to
+`cb58bc4`. The second-stage repository update tracks the archived chanky V2V package directly
+under `src/car_v2v`, alongside `car_console`, `car_relocalize`, and `car_lead`.
 
 | Archive path | Change and reason |
 | --- | --- |
@@ -61,9 +62,10 @@ archived working tree and the public history have different layouts.
 | `src/car_lead/` | Introduce a separate lead-vehicle package with state reporting, command supervision, and tests. |
 | `src/vesc/vesc_driver/params/vesc_config.yaml` | Use a stable host-side device identity in the lab, because USB enumeration could assign the VESC's previous serial index to the ESP32. |
 
-The console, role-control and localization packages, bridge validity changes, and vehicle-specific
-serial defaults above describe the laboratory snapshot. This update publishes the research
-record and estimator fix. The public V2V bridge continues to use its pinned upstream revision.
+The first-stage update published the journal and estimator fix. The second-stage update
+imports the team-validated chanky lab snapshot for the modules above, including its VESC port
+setting. The original two-car archives preserve the lab workspace and the map and centerline
+assets. The exact deployment revisions used in the successful field run are still pending.
 
 ### Estimator fix
 

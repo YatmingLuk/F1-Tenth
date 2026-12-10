@@ -92,10 +92,11 @@ See [V2V bringup and validation](docs/OPERATIONS.md#8-bring-up-two-vehicle-commu
 | V2V and console | Each car has its own ROS graph and exchanges state through ESP32-C3 boards over ESP-NOW. The lab console displays local and peer state, link health, and pose validity. The lab bridge temporarily withholds its pose-valid flag after a localization jump. |
 | Vehicle roles | Chanky led and followed the shared centerline. Yahboom planned and performed the overtake. Each car's role-specific behavior ran in its own workspace. |
 
-The lab snapshot includes the console, automatic relocalizer, and role packages. This repository
-update contains the research record and the estimator fix, with the published V2V dependency
-using the revision integrated on December 3. See the
-[technical note](docs/research/2026-12-10-research-journal.md) for source paths, results, and open issues.
+The December 10 chanky snapshot supplies the updated V2V bridge, console, automatic
+relocalizer, lead-vehicle package, and stable VESC device setting. The V2V package is tracked
+directly under `src/car_v2v`. Yahboom runs its overtaking package in a separate workspace.
+See the [technical note](docs/research/2026-12-10-research-journal.md) for source provenance,
+field results, and open validation questions.
 
 ## Repository layout
 
@@ -106,7 +107,10 @@ using the revision integrated on December 3. See the
 | `src/my_cartographer_config` | Cartographer mapping and frozen-map launches, 2D configurations, and offline pose initialization |
 | `src/vehicle_state_estimator` | Cartographer pose-derived speed, velocity components, movement direction, heading, and signed forward speed |
 | `src/car_control` | Drive bridge, waypoint logging, and pure pursuit |
-| `src/car_v2v` | Pinned upstream ROS 2 bridge, ESP32-C3 firmware, and link test |
+| `src/car_v2v` | December 10 ROS 2 bridge, pose diagnostics, shared-map transfer, ESP32-C3 firmware, and link test |
+| `src/car_console` | PyQt console for localization, link diagnostics, and lead-vehicle status and controls |
+| `src/car_relocalize` | Scan-based global initialization on a frozen Cartographer map |
+| `src/car_lead` | Chanky lead-vehicle supervision and ROS drive bridge |
 | `src/map_to_centerline` | Centerline extraction from a saved map |
 | `docs/OPERATIONS.md` | Build, launch, validation, mapping, and driving commands |
 | `docs/IMU_LIDAR_CARTOGRAPHER.md` | Sensor-fusion changes, rationale, results, and limits |
@@ -125,7 +129,6 @@ using the revision integrated on December 3. See the
 
 ```bash
 cd ~/newf1_ws
-git submodule update --init --recursive
 source /opt/ros/humble/setup.bash
 colcon build
 source install/setup.bash
@@ -152,9 +155,9 @@ The estimator publishes `/cartographer_velocity/speed`, `/vx`, `/vy`,
 `1.0 s` pose-history window and a `0.005 m/s` deadband. `forward_speed` is the map-frame
 velocity projected onto the vehicle heading, so forward and reverse motion have opposite signs.
 
-If `vesc_port` is omitted or empty, the driver keeps the YAML-configured port (currently
-`/dev/ttyACM1`). Find the stable device name with `ls -l /dev/serial/by-id/` and verify it
-before launch. If starting the driver separately, pass `start_vesc:=false` to robot bringup;
+If `vesc_port` is omitted or empty, the driver uses the YAML setting `/dev/sensors/vesc`,
+which requires the race car's udev rule. On another host, pass its verified
+`/dev/serial/by-id/` device path explicitly. If starting the driver separately, pass `start_vesc:=false` to robot bringup;
 do not run two VESC drivers against the same device.
 
 For a wheel-speed odometry comparison beside Cartographer, run:
