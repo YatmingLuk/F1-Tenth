@@ -28,6 +28,9 @@ carry a slightly later date than the PDF for the same weekly cycle.
 | **2026-11-27** | [PDF](2026-11-27-research-journal.pdf) · [Technical note](2026-11-27-research-journal.md) | [Patch](2026-11-27-code-diff.patch) | Frozen-map relocalization, offline pose initialization, and versioned field maps |
 | **2026-12-03** | [PDF](2026-12-03-research-journal.pdf) | [Integration commit](https://github.com/YatmingLuk/F1-Tenth/commit/97b1c2c) | ESP32-C3 integration and bidirectional ESP-NOW field validation |
 | **2026-12-10** | [PDF](2026-12-10-research-journal.pdf) · [Technical note](2026-12-10-research-journal.md) | [Estimator fix](2026-12-10-research-journal.md#estimator-fix) | Shared-map relocalization, two-car autonomous driving, and on-track overtaking |
+| **2026-12-15** | [Research record](2026-12-15-research-journal.md) | — | Fall closeout, vehicle-specific changes, and offline and field results |
+
+[Fall technical summary](2026-fall-technical-summary.md) · [December 13 reported simulation aggregate](evidence/2026-12-13-reported-simulation-summary.csv)
 
 The October 4 patch predates the weekly naming convention and is retained as the integration
 baseline associated with the October 1 journal.

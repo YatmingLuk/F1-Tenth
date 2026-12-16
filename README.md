@@ -7,6 +7,21 @@ On December 10, the team used a common master map and centerline, demonstrated a
 global relocalization and ESP-NOW communication, and reported successful autonomous driving
 on both vehicles and an on-track overtake. See the [December 10 research record](#december-10-two-vehicle-integration).
 
+## Fall 2026 research outcomes
+
+The team integrated LiDAR–IMU localization, frozen maps and centerlines, and ESP-NOW peer
+state across two F1TENTH vehicles. The December 10 research journal records autonomous
+driving on both cars and an on-track overtake. In the later December 15 Yahboom report,
+the rear car passed an almost stationary lead car and recorded zero passes in the
+representative moving-lead segment. In the December 13 offline comparison, the weighted
+policy reduced reported path selection time from 6.3 to 0.7 ms. Successful overtakes fell
+from 10 to 4 and episodes with collisions rose from 10 to 14.
+
+The semester record identifies the source snapshots and evidence available for each result.
+[Fall technical summary](docs/research/2026-fall-technical-summary.md) ·
+[December 15 research record](docs/research/2026-12-15-research-journal.md) ·
+[Version record](VERSION_RECORD.md) · [Changelog](CHANGELOG.md)
+
 ## LiDAR-IMU localization
 
 - VESC IMU published as `sensor_msgs/msg/Imu` on `/sensors/imu/raw` at approximately 50 Hz.
@@ -97,6 +112,18 @@ relocalizer, lead-vehicle package, and stable VESC device setting. The V2V packa
 directly under `src/car_v2v`. Yahboom runs its overtaking package in a separate workspace.
 See the [technical note](docs/research/2026-12-10-research-journal.md) for source provenance,
 field results, and open validation questions.
+
+### Semester-end vehicle roles
+
+| Workstream | End-of-semester contributions |
+| --- | --- |
+| Chanky lead car | Published lead supervision, console, VESC configuration, and global relocalization. The December 15 reference adds a constant-cruise experiment and an optional route inset with geometry checks. |
+| Yahboom rear car | Separate overtaking workspace with candidate selection, vehicle calibration, recovery, rear console, and ROS bag recording. The final reference records the stationary and moving lead-car cases. |
+| Shared system | Frozen-map and centerline identity, bidirectional V2V, and a common pose reference for the two roles. The lead inset uses the shared reference for V2V. |
+
+The architecture diagram above depicts the published baseline and the lab overtaking path.
+The December 15 code remains in the corresponding reference snapshots pending supervisor review.
+[Source versions](VERSION_RECORD.md) · [Architecture comparison](docs/research/2026-fall-technical-summary.md#architecture-across-the-semester)
 
 ## Repository layout
 
@@ -242,11 +269,16 @@ their original record dates when they were prepared later in the same weekly cyc
 | **2026-11-27** | [PDF](docs/research/2026-11-27-research-journal.pdf) · [Technical note](docs/research/2026-11-27-research-journal.md) | [Patch](docs/research/2026-11-27-code-diff.patch) | Frozen-map relocalization, offline pose initialization, and versioned field maps |
 | **2026-12-03** | [PDF](docs/research/2026-12-03-research-journal.pdf) | [Integration commit](https://github.com/YatmingLuk/F1-Tenth/commit/97b1c2c) | ESP32-C3 integration and bidirectional ESP-NOW field validation |
 | **2026-12-10** | [PDF](docs/research/2026-12-10-research-journal.pdf) · [Technical note](docs/research/2026-12-10-research-journal.md) | [Estimator fix](docs/research/2026-12-10-research-journal.md#estimator-fix) | Shared-map relocalization, two-car autonomous driving, and on-track overtaking |
+| **2026-12-15** | [Research record](docs/research/2026-12-15-research-journal.md) | — | Fall closeout, vehicle-specific changes, and offline and field results |
 
 See the [research archive index](docs/research/README.md) for the naming convention and the
 complete record list.
 
 ## Contributors
 
-Developed by the F1Tenth project team. LiDAR-IMU integration, Cartographer configuration,
-validation, and repository documentation were prepared by Yiming Lu.
+The F1Tenth project team developed the two-car system. Yiming Lu prepared LiDAR-IMU
+integration, Cartographer configuration, validation, and repository documentation. The
+Chanky workstream developed lead-vehicle integration and its console. The Yahboom
+workstream developed rear-vehicle overtaking, calibration and experiment recording.
+The two workstreams contributed to the shared-map and V2V integration.
+[Semester contributions](docs/research/2026-fall-technical-summary.md#contributions-by-workstream)
