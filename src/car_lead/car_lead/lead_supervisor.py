@@ -16,12 +16,12 @@
     偏離中心線太遠、正前方有障礙（雷達）、雷達沒有資料、偵測到車子在倒退（換算值正負號反了）
 
 其餘由速度策略決定目標速度（policy.py），再經過加減速限制，轉向照 Pure Pursuit：
-    巡航、對方超車中降速、對方離線時平順停車 / 降速
+    巡航、對方離線時平順停車；不會因為對方跟車或超車而降速、讓車
 
 另外：
-    /v2v/ego_state  把本車狀態送給對方（0 正常、2 讓路中、255 停止），對方 GUI 看得到
+    /v2v/ego_state  把本車狀態送給對方（0 正常、255 停止），對方 GUI 看得到
     /lead/status    JSON，給 GUI 顯示
-    /lead/config    JSON，GUI 即時調整巡航速度 / 讓路設定（不用重開）
+    /lead/config    JSON，GUI 即時調整巡航速度等設定（不用重開）
 """
 import collections
 import json
@@ -39,8 +39,7 @@ from sensor_msgs.msg import LaserScan
 from std_msgs.msg import Bool, String, UInt8
 import tf2_ros
 
-from .policy import (PolicyConfig, Ramp, SpeedPolicy, V2V_NORMAL, V2V_STOP, V2V_YIELDING,
-                     front_min_range, wrap_angle)
+from .policy import (PolicyConfig, Ramp, SpeedPolicy, V2V_NORMAL, V2V_STOP, front_min_range, wrap_angle)
 
 try:
     from car_v2v.track import Track
@@ -52,8 +51,7 @@ try:
 except ImportError:
     VescStateStamped = None
 
-MODE_ZH = {'idle': '未啟用', 'cruise': '巡航', 'yield': '讓路（降速）', 'peer_slow': '對方離線，降速',
-           'peer_stop': '對方離線，停車', 'blocked': '停車（安全）'}
+MODE_ZH = {'idle': '未啟用', 'cruise': '巡航', 'peer_stop': '對方離線，停車', 'blocked': '停車（安全）'}
 # 可以用 /lead/config 即時改的節點參數（策略參數見 policy.PolicyConfig）
 LIVE_NODE_KEYS = ('front_stop_dist', 'max_offtrack')
 
@@ -87,9 +85,7 @@ class LeadSupervisor(Node):
         p('core_topic', '/sensors/core')
         p('speed_to_erpm_gain', 4614.0)  # 只用來顯示實測車速
         d = PolicyConfig()
-        for name in ('cruise_speed', 'max_speed', 'accel', 'decel', 'peer_lost_mode', 'peer_lost_speed',
-                     'peer_recover_s', 'yield_enable', 'yield_on_request', 'yield_factor',
-                     'yield_min_speed', 'yield_gap_behind', 'yield_gap_ahead', 'yield_hold_s'):
+        for name in ('cruise_speed', 'max_speed', 'accel', 'decel', 'peer_lost_mode', 'peer_recover_s'):
             p(name, getattr(d, name))
 
         g = lambda n: self.get_parameter(n).value  # noqa: E731
@@ -291,7 +287,7 @@ class LeadSupervisor(Node):
                 self.stops_left = self.stop_burst
                 self.latched = ''
         pose_ok = self.update_pose(now)
-        target, mode, reason = self.policy.update(now, *self.peer_inputs(now))
+        target, mode, reason = self.policy.update(now, *self.peer_inputs(now)[:2])
 
         if not enabled:
             if self.stops_left > 0:
@@ -341,8 +337,6 @@ class LeadSupervisor(Node):
     def ego_state(self):
         if not self.enabled:
             return V2V_NORMAL
-        if self.mode == 'yield':
-            return V2V_YIELDING
         if self.mode in ('blocked', 'peer_stop'):
             return V2V_STOP
         return V2V_NORMAL

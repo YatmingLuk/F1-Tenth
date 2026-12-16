@@ -33,16 +33,8 @@ ARGS = [
     ('wheelbase', '0.33', float, '軸距 m'),
     ('max_steering', '0.42', float, '最大轉角 rad（Pure Pursuit 和橋接用同一個值）'),
     # 雙車
-    ('peer_lost_mode', 'stop', str, '對方離線 / 地圖不一致時：stop 平順停車、slow 降速、ignore 不管（單車測試）'),
-    ('peer_lost_speed', '0.3', float, 'peer_lost_mode=slow 時的速度 m/s'),
+    ('peer_lost_mode', 'stop', str, '對方離線 / 地圖不一致時：stop 平順停車、ignore 不管（單車測試）'),
     ('peer_recover_s', '1.0', float, '通訊恢復後連續正常多久才回到巡航'),
-    ('yield_enable', 'true', bool, '對方超車中時降速'),
-    ('yield_on_request', 'false', bool, '對方跟車 / 準備超車時也降速'),
-    ('yield_factor', '0.7', float, '降速到巡航速度的幾成'),
-    ('yield_min_speed', '0.25', float, '降速下限 m/s'),
-    ('yield_gap_behind', '2.5', float, '對方在後方幾公尺內才降速'),
-    ('yield_gap_ahead', '1.0', float, '對方超到前方幾公尺內仍維持降速'),
-    ('yield_hold_s', '2.0', float, '條件消失後再維持降速幾秒'),
     # 安全
     ('pose_max_age', '0.3', float, '定位超過幾秒沒更新就停車'),
     ('max_offtrack', '0.5', float, '離中心線超過幾公尺就停車；0 = 不檢查'),
@@ -87,8 +79,7 @@ def generate_launch_description():
         package='car_lead', executable='lead_supervisor', name='lead_supervisor', output='screen',
         parameters=[params(
             'centerline_csv', 'cruise_speed', 'max_speed', 'accel', 'decel', 'peer_lost_mode',
-            'peer_lost_speed', 'peer_recover_s', 'yield_enable', 'yield_on_request', 'yield_factor',
-            'yield_min_speed', 'yield_gap_behind', 'yield_gap_ahead', 'yield_hold_s', 'pose_max_age',
+            'peer_recover_s', 'pose_max_age',
             'max_offtrack', 'heading_max_deg', 'front_stop_dist', 'front_half_angle_deg', 'reverse_guard',
             'speed_to_erpm_gain')])
     return LaunchDescription(decl + [bridge, pursuit, supervisor])
