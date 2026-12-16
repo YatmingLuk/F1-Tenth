@@ -3,7 +3,7 @@
 會發布的指令只有：
     「緊急停止」      /commands/motor/speed = 0
     「啟用自走」開關  /lead/enable（持續送 True；car_lead 的 lead_supervisor 收不到就停車）
-    自走設定          /lead/config（巡航速度、讓路設定）
+    自走設定          /lead/config（巡航速度等）
 """
 import collections
 import json

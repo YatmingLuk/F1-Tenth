@@ -11,7 +11,7 @@
     自走      ros2 launch car_lead lead.launch.py …（分頁 ③，見 lead_tab.py）
 GUI 自己會發布的只有：
     緊急停止  /commands/motor/speed = 0
-    啟用自走  /lead/enable（持續訊號；GUI 關掉或當掉車子就停）和 /lead/config（速度 / 讓路設定）
+    啟用自走  /lead/enable（持續訊號；GUI 關掉或當掉車子就停）和 /lead/config（速度等設定）
 """
 import collections
 import datetime
@@ -42,7 +42,7 @@ TITLES = {'robot': '感測器', 'loc': '定位', 'reloc': '找位置', 'vel': '�
           'lead': '自走', 'gui': 'GUI'}
 OK, WARN, BAD, GRAY = '#2ecc71', '#f39c12', '#e74c3c', '#888'
 # 雙車通訊的狀態碼（car_v2v/protocol.py）。本車 = 前車（car_lead 送出）；對方 = 後車（car_overtake 送出）
-EGO_STATE_ZH = {'NORMAL': '正常', 'YIELDING': '讓路中（降速）', 'STOP': '停止'}
+EGO_STATE_ZH = {'NORMAL': '正常', 'STOP': '停止'}
 PEER_STATE_ZH = {0: '巡航', 1: '跟車 / 準備超車', 2: '讓路', 3: '超車中', 4: '超車完成，回正', 255: '停止'}
 # (參數, 標籤, 預設, 最小, 最大, 說明)：通訊節點的進階參數，預設值會從 config/v2v.yaml 讀
 V2V_ADV = [
@@ -654,7 +654,9 @@ class Console(QMainWindow):
     def _on_map_selected(self, *_):
         p = self.map_combo.currentData()
         self.map_info = None
+        self.map_grid = None
         self.map_view.clear_map()
+        self.map_view.set_inset_line(None)
         self.map_view.set_waypoints([])
         if not p:
             self.lbl_mapinfo.setText(colored('還沒有地圖。到「② 雙車通訊」啟動通訊節點，請對方把地圖傳過來。', WARN))
@@ -666,6 +668,7 @@ class Console(QMainWindow):
             self.lbl_mapinfo.setText(colored(f'✘ 這份地圖不能用：{e}', BAD))
             return
         self.map_info = m
+        self.map_grid = g
         self.cfg.setValue('map', m['pbstream'])
         self.map_view.set_map(np.ascontiguousarray(np.flipud(g.img)), g.res, g.ox, g.oy)
         txt = f'{m["pbstream"].replace(os.path.expanduser("~"), "~", 1)}<br>{g.w * g.res:.1f} × {g.h * g.res:.1f} m　'

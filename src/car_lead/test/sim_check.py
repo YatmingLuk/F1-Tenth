@@ -205,11 +205,12 @@ def main():
         C('對方上線（巡航）時照常走', abs(sim.cmd[0] - CRUISE) < 0.01 and sim.mode() == 'cruise',
           f'{sim.cmd[0]:.2f} m/s mode={sim.mode()}')
 
-        # ---- 對方超車中：降速
-        sim.peer = {'map_match': True, 'state': 3, 'gap': -1.0}
+        # ---- 對方超車中：維持巡航，不降速、不讓車
+        sim.config(yield_enable=True, yield_on_request=True)    # 舊 GUI 送來的設定也不能生效
+        sim.peer, t_ot = {'map_match': True, 'state': 3, 'gap': -1.0}, time.monotonic()
         sim.run(1.5)
-        C('對方超車中時降速到 0.7 倍', abs(sim.cmd[0] - 0.28) < 0.01 and sim.mode() == 'yield'
-          and sim.ego_log[-1][1] == 2, f'{sim.cmd[0]:.2f} m/s mode={sim.mode()} 狀態碼={sim.ego_log[-1][1]}')
+        C('對方超車中時不降速、不讓車', min(sim.speeds(t_ot)) >= CRUISE - 0.01 and sim.mode() == 'cruise'
+          and sim.ego_log[-1][1] == 0, f'{sim.cmd[0]:.2f} m/s mode={sim.mode()} 狀態碼={sim.ego_log[-1][1]}')
 
         # ---- 對方離線：平順停車
         sim.peer, t4 = None, time.monotonic()

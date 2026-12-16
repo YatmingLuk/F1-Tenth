@@ -22,6 +22,7 @@ class MapView(QWidget):
         self._pose = None           # (x, y, yaw)
         self._scan = None           # Nx2 numpy
         self._waypoints = []
+        self._inset = None          # 往內圈縮後的自走路線 (點列, 顏色)
         self._zoom = 1.0
         self._pan = QPointF(0, 0)
         self._drag = None
@@ -83,6 +84,11 @@ class MapView(QWidget):
 
     def set_waypoints(self, pts):
         self._waypoints = list(pts)
+        self.update()
+
+    def set_inset_line(self, pts, color='#ff9f1c'):
+        """顯示往內圈縮後的自走路線；pts=None 清除。"""
+        self._inset = None if pts is None or len(pts) < 2 else (pts, color)
         self.update()
 
     # ------------------------------------------------------------------ 座標轉換
@@ -167,6 +173,13 @@ class MapView(QWidget):
                 l = QPointF(a.x() + L * 0.6 * math.cos(ang + 2.5), a.y() + L * 0.6 * math.sin(ang + 2.5))
                 r = QPointF(a.x() + L * 0.6 * math.cos(ang - 2.5), a.y() + L * 0.6 * math.sin(ang - 2.5))
                 p.drawPolygon(QPolygonF([tip, l, r]))
+
+        # 往內圈縮後的自走路線（封閉）
+        if self._inset is not None:
+            ipts, icolor = self._inset
+            p.setPen(QPen(QColor(icolor), 3))
+            p.setBrush(Qt.NoBrush)
+            p.drawPolygon(QPolygonF([self._w2s(x, y, frame, vt) for x, y in ipts]))
 
         # 超車候選路徑（綠 = 可行、暗紅虛線 = 被排除）+ 選中的路徑（洋紅粗線）
         for pts, ok in self._candidates:

@@ -11,11 +11,14 @@
 """
 import os
 
+import numpy as np
 from PyQt5.QtCore import Qt
 from PyQt5.QtWidgets import (
     QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog, QGridLayout, QGroupBox, QHBoxLayout, QLabel,
     QLineEdit, QMessageBox, QPushButton, QVBoxLayout, QWidget,
 )
+
+from car_lead.inset import inset_line, min_radius, wall_distance, write_csv
 
 OK, WARN, BAD, GRAY, BLUE = '#2ecc71', '#f39c12', '#e74c3c', '#888', '#3498db'
 
@@ -27,18 +30,16 @@ SPEED = [
      '硬上限，巡航速度不會超過它。改了要重新啟動自走程式。'),
     ('accel', '加速度上限', 0.3, 0.05, 2.0, 0.05, 2, ' m/s²', '起步、恢復巡航時每秒最多加多少速度。'),
     ('decel', '減速度上限', 0.5, 0.1, 3.0, 0.05, 2, ' m/s²',
-     '降速、平順停車時每秒最多減多少速度。後車是用這台的車速往前預測的，不要太大（建議 0.5）。'
+     '平順停車、調低巡航速度時每秒最多減多少速度。後車是用這台的車速往前預測的，不要太大（建議 0.5）。'
      '安全停車（障礙、定位失效）不受這個限制，會立刻停。'),
     ('lookahead', '前視距離', 0.5, 0.2, 2.0, 0.05, 2, ' m',
      'Pure Pursuit 的前視距離。太小會左右擺，太大會切彎。改了要重新啟動自走程式。'),
+    ('inset', '往內圈縮', 0.0, 0.0, 0.8, 0.05, 2, ' m',
+     '自走路線從中心線往內圈平行移多少；0 = 走原本的中心線。地圖上的橘線就是縮完的路線。'
+     '只改自走路線，雙車通訊還是用原本的中心線算賽道進度。改了要重新啟動自走程式。'),
 ]
+WALL_MIN, WALL_WARN = 0.15, 0.25     # m，內縮後的路線離牆：小於 MIN 不准啟動、小於 WARN 提醒（車寬約 0.3 m）
 DUO = [
-    ('yield_factor', '降速到巡航的', 0.7, 0.3, 1.0, 0.05, 2, ' 倍', '對方超車中時，速度降到巡航速度的幾成。'),
-    ('yield_min_speed', '降速下限', 0.25, 0.0, 1.0, 0.05, 2, ' m/s', '再怎麼降也不低於這個速度。'),
-    ('yield_gap_behind', '對方在後方', 2.5, 0.5, 10.0, 0.5, 1, ' m 內才降速', '沿中心線的距離。'),
-    ('yield_gap_ahead', '對方超到前方', 1.0, 0.0, 5.0, 0.5, 1, ' m 內仍降速', '等對方回到中心線再恢復。'),
-    ('yield_hold_s', '條件消失後再維持', 2.0, 0.0, 10.0, 0.5, 1, ' 秒', '避免速度來回切換。'),
-    ('peer_lost_speed', '離線時降速到', 0.3, 0.0, 1.0, 0.05, 2, ' m/s', '只有「對方離線時」選「降速」才用到。'),
     ('peer_recover_s', '通訊恢復後確認', 1.0, 0.0, 5.0, 0.5, 1, ' 秒', '連續正常這麼久才回到巡航。'),
 ]
 SAFE = [
@@ -61,12 +62,11 @@ CHASSIS = [
     ('drive_timeout', '看門狗', 0.25, 0.1, 2.0, 0.05, 2, ' 秒', '橋接超過這麼久沒收到指令就送停車。'),
 ]
 # 可以邊跑邊改（/lead/config）；其他的要重新啟動自走程式
-LIVE = {'cruise_speed', 'accel', 'decel', 'yield_factor', 'yield_min_speed', 'yield_gap_behind',
-        'yield_gap_ahead', 'yield_hold_s', 'peer_lost_speed', 'peer_recover_s', 'front_stop_dist',
+LIVE = {'cruise_speed', 'accel', 'decel', 'peer_recover_s', 'front_stop_dist',
         'max_offtrack'}
-LOST_MODES = [('stop', '平順停車（雙車測試用）'), ('slow', '降速繼續走'), ('ignore', '不管（單車測試用）')]
+LOST_MODES = [('stop', '平順停車（雙車測試用）'), ('ignore', '不管（單車測試用）')]
 PEER_STATE_ZH = {0: '巡航', 1: '跟車 / 準備超車', 2: '讓路', 3: '超車中', 4: '超車完成，回正', 255: '停止'}
-MODE_COLOR = {'idle': GRAY, 'cruise': OK, 'yield': BLUE, 'peer_slow': WARN, 'peer_stop': WARN, 'blocked': BAD}
+MODE_COLOR = {'idle': GRAY, 'cruise': OK, 'peer_stop': WARN, 'blocked': BAD}
 BTN_OFF = 'font-size: 16px; font-weight: bold; padding: 10px;'
 BTN_ON = BTN_OFF + ' background: #1e8449; color: white;'
 
@@ -140,17 +140,16 @@ class LeadTab(QWidget):
         h.addWidget(self.csv, 1)
         h.addWidget(self.btn_csv)
         grid.addLayout(h, r + 1, 0, 1, 4)
+        self.lbl_inset = QLabel('')
+        self.lbl_inset.setWordWrap(True)
+        self.lbl_inset.setTextFormat(Qt.RichText)
+        grid.addWidget(self.lbl_inset, r + 2, 0, 1, 4)
         v.addWidget(g)
 
         # ---- 2. 雙車行為
         g, grid = self._spin_group('2. 雙車行為（對方 = 負責超車的後車）', DUO)
         r = grid.rowCount()
-        self.chk_yield = self._check('yield_enable', '對方超車中時平順降速', 'true',
-                                     '後車的狀態是「超車中」而且在附近時降速。只降速，不會橫向讓路：'
-                                     '後車把這台當成沿中心線行駛來規劃路線。')
-        self.chk_request = self._check('yield_on_request', '對方跟車（準備超車）時就先降速', 'false')
-        grid.addWidget(self.chk_yield, r, 0, 1, 2)
-        grid.addWidget(self.chk_request, r, 2, 1, 2)
+        grid.addWidget(QLabel('前車維持巡航速度：對方跟車或超車時都不降速、不讓車。'), r, 0, 1, 4)
         grid.addWidget(QLabel('對方離線 / 地圖不一致時'), r + 1, 0)
         self.lost = QComboBox()
         for key, name in LOST_MODES:
@@ -205,8 +204,10 @@ class LeadTab(QWidget):
 
     # ================================================================ 參數
     def _changed(self, key):
-        if key in LIVE or key in ('yield_enable', 'yield_on_request', 'peer_lost_mode'):
+        if key in LIVE or key == 'peer_lost_mode':
             self.dirty = True
+        if key == 'inset':
+            self.refresh_inset()
         self._show_pending()
 
     def centerline(self):
@@ -222,6 +223,7 @@ class LeadTab(QWidget):
         self.btn_csv.setEnabled(not use_map)
         if use_map:
             self.csv.setText(self.centerline() or '（這份地圖沒有附中心線）')
+        self.refresh_inset()
         self._show_pending()
 
     def browse_csv(self):
@@ -229,20 +231,82 @@ class LeadTab(QWidget):
         p, _ = QFileDialog.getOpenFileName(self, '選中心線', start, 'CSV (*.csv)')
         if p:
             self.csv.setText(p)
+            self.refresh_inset()
             self._show_pending()
+
+    def inset_route(self):
+        """算出往內圈縮後的路線。回傳 (點列, 離牆最近 m 或 None)；沒有中心線或縮太多時丟 ValueError / OSError。"""
+        path = self.centerline()
+        if not path or not os.path.isfile(path):
+            raise ValueError('還沒有中心線')
+        src = np.genfromtxt(path, delimiter=',', skip_header=1, usecols=(0, 1))
+        inset = self.spins['inset'].value()
+        line = inset_line(src, inset)
+        g = getattr(self.con, 'map_grid', None)
+        wall = None
+        if g is not None:
+            rows, cols = np.nonzero(g.occ)
+            walls = np.column_stack([g.ox + (cols + 0.5) * g.res, g.oy + (rows + 0.5) * g.res])
+            # 中間每 0.1 m 也檢查：整條線越過內牆之後離牆反而變遠，不能當成安全
+            lines = [line] + [inset_line(src, v) for v in np.arange(0.1, inset, 0.1)]
+            dist = [wall_distance(q, walls) for q in lines]
+            wall = None if None in dist else min(dist)
+        return line, wall
+
+    def refresh_inset(self):
+        """更新內縮後的路線預覽（地圖上的線）和離牆距離。"""
+        inset = self.spins['inset'].value()
+        view = getattr(self.con, 'map_view', None)
+        line, color = None, OK
+        if inset <= 0:
+            txt = '往內圈縮 0：走原本的中心線。'
+        else:
+            try:
+                line, wall = self.inset_route()
+                txt = f'往內圈縮 {inset * 100:.0f} cm（地圖上的線）：'
+                if wall is None:
+                    color, note = WARN, '沒有地圖，算不出離牆距離'
+                else:
+                    color = BAD if wall < WALL_MIN else WARN if wall < WALL_WARN else OK
+                    note = f'路線離牆最近 {wall * 100:.0f} cm' + (
+                        '，太近，不能啟動' if wall < WALL_MIN else '，很近，車身可能擦牆' if wall < WALL_WARN else '')
+                txt += colored(note, color, True) + f'　最小轉彎半徑 {min_radius(line):.2f} m'
+            except (ValueError, OSError) as e:
+                txt = colored(f'✘ {e}', BAD, True)
+        self.lbl_inset.setText(txt)
+        if view is not None:
+            view.set_inset_line(line, '#ff9f1c' if color != BAD else BAD)
+
+    def write_route(self):
+        """把內縮後的路線寫成 CSV 給自走程式用（原本的中心線檔不動）。回傳路徑；不能用時跳提示並回傳 None。"""
+        src, inset = self.centerline(), self.spins['inset'].value()
+        if inset <= 0:
+            return src
+        try:
+            line, wall = self.inset_route()
+            if wall is not None and wall < WALL_MIN:
+                raise ValueError(f'往內圈縮 {inset:.2f} m 後，路線離牆最近只有 {wall:.2f} m'
+                                 f'（至少要 {WALL_MIN:.2f} m）。把「往內圈縮」調小。')
+            folder = os.path.expanduser('~/.cache/car_lead')
+            os.makedirs(folder, exist_ok=True)
+            stem = os.path.splitext(os.path.basename(src))[0]
+            path = os.path.join(folder, f'{stem}_inset{round(inset * 100):02d}cm.csv')
+            write_csv(path, line)
+            return path
+        except (ValueError, OSError) as e:
+            QMessageBox.warning(self, '往內圈縮', str(e))
+            return None
 
     def values(self):
         d = {k: round(s.value(), 4) for k, s in self.spins.items()}
-        d.update(yield_enable=self.chk_yield.isChecked(), yield_on_request=self.chk_request.isChecked(),
-                 reverse_guard=self.chk_reverse.isChecked(), invert_steering=self.chk_invert.isChecked(),
+        d.update(reverse_guard=self.chk_reverse.isChecked(), invert_steering=self.chk_invert.isChecked(),
                  peer_lost_mode=self.lost.currentData(), centerline_csv=self.centerline())
         return d
 
     def live_config(self):
         d = self.values()
         out = {k: d[k] for k in LIVE}
-        out.update(yield_enable=d['yield_enable'], yield_on_request=d['yield_on_request'],
-                   peer_lost_mode=d['peer_lost_mode'])
+        out.update(peer_lost_mode=d['peer_lost_mode'])
         out['cruise_speed'] = min(out['cruise_speed'], self.started.get('max_speed', d['max_speed']))
         return out
 
@@ -261,8 +325,7 @@ class LeadTab(QWidget):
         names.update(reverse_guard='倒退偵測', invert_steering='轉向左右相反', centerline_csv='中心線',
                      speed_to_erpm_gain='ERPM 換算值')
         diff = [names.get(k, k) for k, val in now.items()
-                if k not in LIVE and k not in ('yield_enable', 'yield_on_request', 'peer_lost_mode')
-                and self.started.get(k) != val]
+                if k not in LIVE and k != 'peer_lost_mode' and self.started.get(k) != val]
         self.lbl_pending.setText(colored(
             f'還沒生效（要停止再啟動自走程式）：{"、".join(diff)}', WARN, True) if diff else '')
 
@@ -304,9 +367,15 @@ class LeadTab(QWidget):
             return
         if con.map_info and csv != con.map_info.get('centerline'):
             con.log('gui', '⚠ 自走用的中心線跟地圖附的不是同一條：送給對方的賽道進度 / 橫向偏移會對不上')
+        route = self.write_route()
+        if route is None:
+            return
         self.save()
         self.started = dict(d, speed_to_erpm_gain=gain)
-        args = dict(self.started, start_bridge=start_bridge)
+        args = dict(self.started, start_bridge=start_bridge, centerline_csv=route)
+        inset = args.pop('inset')
+        if inset > 0:
+            con.log('gui', f'自走路線：中心線往內圈縮 {inset:.2f} m（{route}）')
         cmd = ['ros2', 'launch', 'car_lead', 'lead.launch.py']
         for k, val in args.items():
             cmd.append(f'{k}:={"true" if val is True else "false" if val is False else val}')
@@ -328,7 +397,8 @@ class LeadTab(QWidget):
             d = self.values()
             lost = dict(LOST_MODES)[d['peer_lost_mode']]
             if not self.con._ask(
-                    f'車子會沿中心線自己開，巡航 {d["cruise_speed"]:.2f} m/s。\n\n'
+                    f'車子會沿中心線自己開，巡航 {d["cruise_speed"]:.2f} m/s'
+                    f'{"，往內圈縮 %.2f m" % self.started["inset"] if self.started.get("inset") else ""}。\n\n'
                     f'• 車頭朝中心線的方向（順時針），前方淨空\n'
                     f'• 對方離線時：{lost}\n'
                     f'• 隨時可以按「緊急停止」或取消這個按鈕\n\n確定啟用？'):
