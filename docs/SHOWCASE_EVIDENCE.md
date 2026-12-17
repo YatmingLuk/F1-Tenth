@@ -16,7 +16,7 @@ Checksums cover file bytes. For existing Git records the index uses the stored b
 | --- | --- |
 | Joint deck, 42 slides | Slides 2–6 cover the platform, 7–16 perception, 17–26 control and 27–36 planning. Slides 40–41 discuss results and limits. The original remains offline. |
 | Sensing deck, 10 slides | Standalone sensing presentation, retained offline. Separate control and planning decks and signed individual reports were unavailable. |
-| Embedded media | Slide 36 is simulation. Slides 38, 39 and 42 are demo slots. The [slide 42 poster](media/track.png) is the proposed thumbnail. No video is linked or bundled. |
+| Embedded media | Slide 36 is a historical simulation replay retained offline. Slides 38, 39 and 42 contain the [three physical track demos](#track-footage). |
 | [Final sensing journal](research/2026-12-17-final-semester-journal.pdf) | Pages 2–5 cover measurements, pp. 6–7 cover the displays and archived software, and pp. 8–9 cover outcomes and sources. |
 
 ## Offline checks
@@ -34,6 +34,20 @@ The [test index](research/evidence/offline-checks.csv) distinguishes current off
 | [Later tests](research/2026-12-15-research-journal.md) | Chanky geometry checks and two integration checks. Yahboom field excerpts and unit tests. | Reported by the two workspaces. The rear car’s 17 bags were unavailable. The first trace includes startup recovery and a stop. The moving-lead trace contains zero passes. |
 
 The November journal also reports four skipped tests and eleven lint failures in wider checks. A passing subset does not establish workspace-wide validation. The local [offline checker](research/evidence/check_tables.py) uses the Python standard library to check transcribed values, units and table consistency. It does not replay the simulation or load ROS.
+
+## Track footage
+
+The joint presentation includes three views of the indoor experiment. The map inset in the first two clips is part of the source footage. We cannot verify its synchronization with the camera.
+
+| Source | Public copy | What to look for |
+| --- | --- | --- |
+| Slide 38 · `media2.mp4` | [Short run · 29.83 s](media/track-demo-38.mp4?raw=true) | The cars approach the bend together and take different lines. |
+| Slide 39 · `media3.mp4` | [Extended run · 80.17 s](media/track-demo-39.mp4?raw=true) | The [README loop](media/track-preview.webp) shows 00:03–00:12 at 12 frames per second. |
+| Slide 42 · `media4.mp4` | [Wide view · 95.53 s](media/track-demo-42.mp4?raw=true) | The camera shows more of the circuit. The original includes a segment labeled 4×. [Still image](media/track.png) |
+
+The public copies retain the presentation sequence at 1280 × 720, encoded as H.264 at 30 frames per second. We blurred the laptop displays and removed audio and source metadata. Durations refer to the exported video tracks. The [manifest](research/evidence/manifest.csv) records separate hashes for the originals and public copies.
+
+The clips illustrate vehicle behavior. Without run IDs, synchronized logs or a deployment record, they cannot establish a pass rate, validate a particular revision or identify the [December 10 demonstration](research/2026-12-10-research-journal.md) or either [December 15 segment](research/2026-12-15-research-journal.md).
 
 ## Media
 
@@ -56,4 +70,4 @@ Two December 3 records also differ. The three-page repository PDF confirms packe
 
 ## Documentation and rights
 
-The [three team summaries](research/2026-fall-technical-summary.md) identify their sources. The joint deck includes a historical simulation replay on slide 36 and demos on slides 38, 39 and 42. No video is distributed here. Clip-to-run matching, participant consent, authorship and reproduction rights require confirmation. No license for the entire project is inferred from individual packages. Keep the original media, full consoles, raw deployment data and signed reports under team custody until cleared.
+The [three team summaries](research/2026-fall-technical-summary.md) identify their sources. The portfolio includes only the three edited track videos and the short loop described above. The team retains the source footage and soundtracks. Publication here grants no additional rights to reuse the recordings. No license for the entire project is inferred from individual packages. Keep the original media, full consoles, raw deployment data and signed reports under team custody until cleared.

@@ -27,10 +27,10 @@ docs/research/2026-12-17-final-semester-journal.pdf,2026-12-17,portfolio-v2,Fina
 docs/research/2026-fall-technical-summary.md,2026-12-17,portfolio-v2,Final journal / joint presentation / pinned snapshots,See evidence register and version record,8838,28c1750cb9ecdd06b8163c231a1c350bb41c6831d7647e9a16189984af74dcb0
 docs/research/2026-12-15-research-journal.md,2026-12-17,portfolio-v2,Final journal / joint presentation / pinned snapshots,See evidence register and version record,5399,ce8eb63407d5f45df96d5d510f5f95981a7e108cdff613d3c1e91808be9e9bb9
 CHANGELOG.md,2026-12-17,portfolio-v2,Final journal / joint presentation / pinned snapshots,See evidence register and version record,4441,2a5427ac80df98e7deb7131698a3d626ebade0632ad71a2a002a2f860d510323
-VERSION_RECORD.md,2026-12-17,portfolio-v2,Final journal / joint presentation / pinned snapshots,See evidence register and version record,6641,6b86859c706978b5e0f0a462726141e0adbf919b423bc57b4049a87c6892a0c3
-docs/SHOWCASE_EVIDENCE.md,2026-12-17,portfolio-v3,Final journal / joint presentation / pinned snapshots,See evidence register and version record,8261,2cd475a82fb68becee7122a39c201ecb6261fcb5c488a5142f8962bf247990fd
-docs/research/README.md,2026-12-17,portfolio-v2,Final journal / joint presentation / pinned snapshots,See evidence register and version record,4235,e4a2e6ccdb2674a918948f633b599b1d9ee59d0d0235362f9b5029cfab7f39ac
-README.md,2026-12-17,portfolio-v3,Final journal / joint presentation / pinned snapshots,See evidence register and version record,8863,7612def2e6a50ddf1005a3c3d613ae338aa91f32d8c01b31dc79d7e944dffd11
+VERSION_RECORD.md,2026-12-17,portfolio-v4,Final journal / joint presentation / pinned snapshots,See evidence register and version record,6998,da30bde82e4e08abfdb299e99103549aa198b5534a84364ed402b767ad3c3ff2
+docs/SHOWCASE_EVIDENCE.md,2026-12-17,portfolio-v4,Final journal / joint presentation / pinned snapshots,See evidence register and version record,9700,5c6dd79ba2a1d380b437250846f856525fd235dc13b399025a5a7d012db536e6
+docs/research/README.md,2026-12-17,portfolio-v4,Final journal / joint presentation / pinned snapshots,See evidence register and version record,4503,23d82e8fdb815d6b734862a39bfd93bbb931ae7d5f9b741a99a8888679f33a2b
+README.md,2026-12-17,portfolio-v4,Final journal / joint presentation / pinned snapshots,See evidence register and version record,9334,1645f7ba29cd2655ecf9be20fdea65dfc676932215717f38701ef102284a0cf1
 docs/research/evidence/check_tables.py,2026-12-17,portfolio-v2,Offline data audit,See evidence register and version record,2353,2244e1a33fdeddf7cf69381f531e659814b2e4813224c413c0e1a119bfe8403c
 docs/research/evidence/2026-12-10-map-comparison.csv,2026-12-10,joint@86e735f,two original vehicle archives,bytes and file identifiers / session 1737,1025,e3dfb18e74469f7bb91670cd6c3dc885a0071109adaa434819658a48640379be
 docs/research/evidence/2026-12-13-reported-simulation-summary.csv,2026-12-13,Chanky@8591712,root README table / same CSV as 19e0af2,"ms, overtakes, collision episodes / 132 total",303,ef14d05a87dc1513d662d5b58e0f403e53bfca41d7f82ca381fc6d4d575a907b
@@ -64,7 +64,7 @@ docs/media/chanky-gui.png,2026-12-15,portfolio-v2,Team supplied GUI screenshot,R
 docs/media/yahboom-gui.png,2026-12-15,portfolio-v2,Team supplied GUI screenshot,Redacted console view,1503222,375a1407bb73ac8c21c6ea8bed7bae9e2383486852b2142d09b2c476ed015f01
 docs/perception/README.md,2026-12-17,portfolio-v2,"Joint presentation, journals and pinned workspaces",Editorial research documentation,5550,664b4314cb681a4d883c4322b5a52d13389d21bcd17cbf2811796972eed5ce49
 docs/planning/README.md,2026-12-17,portfolio-v3,"Joint presentation, journals and pinned workspaces",Editorial research documentation,4436,49fcdd39f09395c57b39a9683635604e9c8f9a63e409c0176e2a9a59f9879435
-docs/releases/v1.0.0-fall2026.md,2026-12-17,portfolio-v2,"Joint presentation, journals and pinned workspaces",Editorial research documentation,3388,7f2260376afe30f92f6bc8c2932f1e9b8566bdfce3ce4ed8e4bdc13f9ec80764
+docs/releases/v1.0.0-fall2026.md,2026-12-17,portfolio-v4,"Joint presentation, journals and pinned workspaces",Editorial research documentation,3488,fa99d56adfb389f5f5fae213058b9bd39eb1eebce419774b58dbf1c478384d59
 docs/research/evidence/offline-checks.csv,2026-12-17,portfolio-v2,local unit tests and reports,"counts, offline only",712,7321af2ad017f7262345796e1d6de3d4a0e738d88e326fe8e914e9cb6a0a0389
 chanky GUI / original held offline,2026-12-15,original,team capture,private,579131,353ec773b2e8ed11a96131bedb372cd02f07dcc4eec3920e8aa112dc2e4deb2c
 yahboom GUI / original held offline,2026-12-15,original,team capture,private,572700,b220bd9cfeef9e825d3db83046621611b3a82c3fe13b99e9e1b7ea74f893d587
@@ -72,3 +72,7 @@ Joint deck slide 36 / media1.mp4 held offline,2026-12-17 review,joint presentati
 Joint deck slide 38 / media2.mp4 held offline,2026-12-17 review,joint presentation,"demo, exact trial unknown",29.83 seconds / original not distributed,12035716,6d03b01a8cc44ba6f1d922acb1fd3540dbeb933df5c323a3c41b6904576b0ec3
 Joint deck slide 39 / media3.mp4 held offline,2026-12-17 review,joint presentation,"demo, exact trial unknown",80.18 seconds / original not distributed,32032907,60b6743f7b9cdb8574fb2d5c7c4e2ce55f7f6b912c3eac846bfecedee3b7bbf1
 Joint deck slide 42 / media4.mp4 held offline,2026-12-17 review,joint presentation,"demo, exact trial unknown",95.56 seconds / original not distributed,44088579,1f5cc8eeafd02ba65bf225f6ddacc9cc58b5dbd0baf64e619281bd522332b1d1
+docs/media/track-demo-38.mp4,unknown,portfolio-v4,Joint deck slide 38 / media2.mp4,29.83 s / 720p30 / muted / display blurred / run unassigned,2346471,393bd641402af61961d8544b732b534a495079941901ee643903b3ea164a7ab0
+docs/media/track-demo-39.mp4,unknown,portfolio-v4,Joint deck slide 39 / media3.mp4,80.17 s / 720p30 / muted / display blurred / run unassigned,6686230,541035b7ef87855bb1a6c9239f828d6e55b5876bb31658db0f2ad20cde1a97b3
+docs/media/track-demo-42.mp4,unknown,portfolio-v4,Joint deck slide 42 / media4.mp4,95.53 s / 720p30 / muted / display blurred / run unassigned / includes 4x,6401076,85fcf549c1133d0d5eb0bece352af4b3a4d66537c5348d1db9b5f9d2a2a9609d
+docs/media/track-preview.webp,unknown,portfolio-v4,track-demo-39.mp4 / 00:03-00:12,9 s / 768x432 / 12 fps / looping,1178526,f1252c3fee07996199d7f9f77c3e24939485b01bd9837c6fc1386fcffe8e8e52
