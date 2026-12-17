@@ -42,10 +42,10 @@ The joint presentation includes three views of the indoor experiment. The map in
 | Source | Public copy | What to look for |
 | --- | --- | --- |
 | Slide 38 · `media2.mp4` | [Short run · 29.83 s](media/track-demo-38.mp4?raw=true) | The cars approach the bend together and take different lines. |
-| Slide 39 · `media3.mp4` | [Extended run · 80.17 s](media/track-demo-39.mp4?raw=true) | The [README replay](media/overtake-2x.webp) shows the outside pass at 00:25.5–00:43.5, played at 2× speed. |
+| Slide 39 · `media3.mp4` | [Extended run · 80.17 s](media/track-demo-39.mp4?raw=true) | The [README replay](media/outside-pass.webp) shows the outside pass at 00:25.5–00:43.5, played at 2× speed. |
 | Slide 42 · `media4.mp4` | [Wide view · 95.53 s](media/track-demo-42.mp4?raw=true) | The camera shows more of the circuit. The original includes a segment labeled 4×. [Still image](media/track.png) |
 
-The nine-second replay uses a continuous excerpt from the slide 39 MP4. The cyan pointer follows the passing car by visual inspection. The clock shows the position in the source clip. Both annotations were added for the replay. They do not represent measured telemetry.
+The nine-second replay uses a continuous excerpt from the slide 39 MP4. The cyan triangle identifies the passing car by visual inspection. The marker carries no telemetry data. The caption gives the source interval and playback speed.
 
 The three MP4s retain the presentation sequence at 1280 × 720, encoded as H.264 at 30 frames per second. We blurred the laptop displays and removed audio and source metadata. Durations refer to the exported video tracks. The [manifest](research/evidence/manifest.csv) records separate hashes for the originals and public copies.
 
