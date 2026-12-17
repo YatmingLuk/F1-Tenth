@@ -16,9 +16,9 @@
 
 On **December 10**, the team reported autonomous driving on both cars and a completed overtake. The final presentation describes Yahboom returning to the centerline without contact. A later moving-lead test exposed how hard it was to repeat that maneuver.
 
-[![Two F1TENTH cars round the indoor bend with a track overlay. Select for the extended MP4.](docs/media/track-preview.webp)](docs/media/track-demo-39.mp4?raw=true)
+[![At 2× speed, the car marked in cyan closes the gap, passes on the outside and pulls ahead. Select for the full MP4.](docs/media/overtake-2x.webp)](docs/media/track-demo-39.mp4?raw=true)
 
-*Both cars enter the bend and take different lines on exit. This nine-second loop comes from slide 39 of the team presentation.*
+*Watch the cyan marker. The trailing car takes the outside line, draws level and exits the bend ahead. This 2× replay shows 00:25.5–00:43.5 of the extended run.*
 
 **Download the track demos** · [Short run · 0:30](docs/media/track-demo-38.mp4?raw=true) · [Extended run · 1:20](docs/media/track-demo-39.mp4?raw=true) · [Wide view · 1:36](docs/media/track-demo-42.mp4?raw=true)
 
