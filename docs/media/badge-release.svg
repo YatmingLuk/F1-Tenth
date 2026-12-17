@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="24" viewBox="0 0 168 24" role="img">
+  <title>Release · v1.0.0-fall2026</title>
+  <rect width="168" height="24" fill="#0c243d"/>
+  <rect x="64" width="104" height="24" fill="#00777c"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="white" text-anchor="middle">
+    <text x="32" y="16.4" font-weight="700">Release</text>
+    <text x="116" y="16.4">v1.0.0-fall2026</text>
+  </g>
+</svg>
