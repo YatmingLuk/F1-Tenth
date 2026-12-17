@@ -2,7 +2,7 @@
 
 **National Taiwan University · Department of Mechanical Engineering**
 
-![ROS 2 Humble](docs/media/badge-ros.svg) ![Cartographer SLAM](docs/media/badge-slam.svg) ![ESP-NOW V2V](docs/media/badge-v2v.svg) ![Frenet planning](docs/media/badge-path.svg)
+[![Release v1.0.0-fall2026](docs/media/badge-release.svg)](https://github.com/YatmingLuk/F1-Tenth/releases/tag/v1.0.0-fall2026) ![ROS 2 Humble](docs/media/badge-ros.svg) ![Cartographer SLAM](docs/media/badge-slam.svg) ![ESP-NOW V2V](docs/media/badge-v2v.svg) ![Frenet planning](docs/media/badge-path.svg)
 
 ![The two F1TENTH cars on the indoor course](docs/media/cars.jpg)
 
