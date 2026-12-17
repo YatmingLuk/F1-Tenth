@@ -1,0 +1,4 @@
+experiment_date,metric,unit,previous_policy,weighted_cost_policy,evidence_granularity
+2026-12-13,successful_overtakes,overtakes,10,4,source_reported_aggregate
+2026-12-13,episodes_with_collision,episodes,10,14,source_reported_aggregate
+2026-12-13,path_selection_time,ms,6.3,0.7,source_reported_aggregate

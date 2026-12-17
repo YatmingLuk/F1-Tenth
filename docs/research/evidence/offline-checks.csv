@@ -1,0 +1,9 @@
+check,revision,scope,result,provenance
+test_initial_pose.py,a88f51e,pure math and CLI formatting,5/5 passed,local offline rerun
+test_motion_math.py,a88f51e,pose and speed math,5/5 passed,local offline rerun
+check_tables.py,portfolio-v2,summary tables,4 tables passed,local consistency check
+November workspace,2026-11-27 journal,workspace-wide checks,4 skips and 11 lint failures,reported only
+Chanky unit tests,8591712,lead workspace,17 passed,reported only
+Chanky simulation A,8591712,integration,18/20 and shutdown exception,reported only
+Chanky simulation B,8591712,integration,19/20 and shutdown exception,reported only
+Yahboom unit tests,3330b67,rear workspace,38/39 with performance failure,reported only

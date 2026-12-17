@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="532" viewBox="0 0 900 532" role="img"><title>Two independent ROS 2 systems share geometry and exchange vehicle state</title><rect width="100%" height="100%" fill="#0c243d"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="450" y="43" font-size="30" fill="white" font-weight="700" text-anchor="middle">One session map and centerline</text>
+<text x="450" y="78" font-size="23" fill="#c2d7e6" font-weight="400" text-anchor="middle">LiDAR + IMU   /   local pose   /   speed and heading</text>
+<rect x="32" y="105" width="394" height="67" fill="#1d3d58"/>
+<text x="229" y="147" font-size="23" fill="#64e5e1" font-weight="700" text-anchor="middle">CHANKY    /    LEAD</text>
+<rect x="228" y="172" width="2" height="26" fill="#64e5e1"/>
+<rect x="474" y="105" width="394" height="67" fill="#1d3d58"/>
+<text x="671" y="147" font-size="23" fill="#64e5e1" font-weight="700" text-anchor="middle">YAHBOOM    /    FOLLOWER</text>
+<rect x="670" y="172" width="2" height="26" fill="#64e5e1"/>
+<rect x="32" y="198" width="836" height="77" fill="#64e5e1"/>
+<text x="450" y="230" font-size="26" fill="#0c243d" font-weight="700" text-anchor="middle">↔    ESP-NOW vehicle state exchange    ↔</text>
+<text x="450" y="258" font-size="21" fill="#0c243d" font-weight="400" text-anchor="middle">Pose, speed, track position and validity flags</text>
+<rect x="228" y="275" width="2" height="24" fill="#64e5e1"/>
+<rect x="32" y="299" width="394" height="94" fill="#f1f6fa"/>
+<text x="229" y="337" font-size="26" fill="#0c243d" font-weight="700" text-anchor="middle">Track the reference</text>
+<text x="229" y="371" font-size="22" fill="#00777c" font-weight="400" text-anchor="middle">Lead speed supervision</text>
+<rect x="670" y="275" width="2" height="24" fill="#64e5e1"/>
+<rect x="474" y="299" width="394" height="94" fill="#f1f6fa"/>
+<text x="671" y="337" font-size="26" fill="#0c243d" font-weight="700" text-anchor="middle">Evaluate passing paths</text>
+<text x="671" y="371" font-size="22" fill="#00777c" font-weight="400" text-anchor="middle">Follow, pass or return</text>
+<rect x="32" y="410" width="394" height="96" fill="#1d3d58"/><text x="229" y="448" font-size="26" fill="#64e5e1" font-weight="700" text-anchor="middle">car_console</text><text x="229" y="482" font-size="21" fill="white" text-anchor="middle">Pose checks and lead route</text>
+<rect x="474" y="410" width="394" height="96" fill="#1d3d58"/><text x="671" y="448" font-size="26" fill="#64e5e1" font-weight="700" text-anchor="middle">car_gui</text><text x="671" y="482" font-size="21" fill="white" text-anchor="middle">Telemetry and passing paths</text>
+</g></svg>

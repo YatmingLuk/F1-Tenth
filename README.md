@@ -1,252 +1,115 @@
-# F1Tenth Autonomous Racing Platform
+# F1TENTH 2026 Fall · Two-Car Autonomous Racing
 
-This repository contains our ROS 2 F1Tenth vehicle stack for localization, mapping,
-trajectory generation, vehicle control, and autonomous-racing experiments. Cartographer uses
-the VESC IMU and Hokuyo LiDAR to publish vehicle pose and an occupancy grid for RViz 2.
-On December 10, the team used a common master map and centerline, demonstrated automatic
-global relocalization and ESP-NOW communication, and reported successful autonomous driving
-on both vehicles and an on-track overtake. See the [December 10 research record](#december-10-two-vehicle-integration).
+**National Taiwan University · Mechanical Engineering**
 
-## LiDAR-IMU localization
+![ROS 2 Humble](docs/media/badge-ros.svg) ![Cartographer SLAM](docs/media/badge-slam.svg) ![ESP-NOW V2V](docs/media/badge-v2v.svg) ![Frenet planning](docs/media/badge-path.svg)
 
-- VESC IMU published as `sensor_msgs/msg/Imu` on `/sensors/imu/raw` at approximately 50 Hz.
-- Hokuyo LiDAR published as `sensor_msgs/msg/LaserScan` on `/scan` at approximately 10 Hz.
-- Static transforms connect `base_link` to the `imu` and `laser` sensor frames.
-- Cartographer consumes both sensor streams and publishes `map -> odom -> base_link` TF (the composed transform gives vehicle pose).
-- The occupancy grid is published on `/map` at 1 Hz for real-time RViz 2 visualization.
-- VESC acceleration and angular velocity are converted to ROS-standard units: m/s^2 and rad/s.
-- VESC odometry applies a configurable `speed_deadband` of `0.05 m/s`; set it to `0.0` for low-speed comparison runs.
-- The VESC launch file accepts a `port` override so the vehicle can use a stable `/dev/serial/by-id/...` device path.
+![The two F1TENTH cars on the indoor course](docs/media/cars.jpg)
 
-The implementation details and validation results are documented in
-[LiDAR-IMU Cartographer integration](docs/IMU_LIDAR_CARTOGRAPHER.md).
+[Demo](#real-world-demonstration) · [Results](#key-research-results) · [Architecture](#system-architecture) · [Consoles](#dual-vehicle-graphical-user-interface) · [Teams](#three-team-contributions) · [Archive](#repository-and-research-archive)
 
-## System architecture
+## Project Overview
 
-![F1TENTH ROS 2 architecture showing sensing, planning, vehicle control, and the lab overtaking path](docs/assets/f1tenth-architecture.png)
+**Can a faster car decide when to follow, where to pass and when to return to the racing line?** Three teams built a two-car experiment on an indoor track. Chanky set the pace. Yahboom used the lead car’s radio messages to predict its motion and compare alternative paths.
 
-The schematic shows the expected flow from LiDAR–IMU localization and waypoint generation
-through pure pursuit to VESC control. The dashed connector marks the lab overtaking path.
-The current sensor, localization, low-speed odometry, USB-identification, and
-Cartographer-derived motion-estimation changes were validated on the physical vehicle under
-Linux. The current estimator also projects map-frame velocity onto the vehicle body axis to
-publish signed forward speed. Synchronized VESC calibration and validation against an
-independent speed reference remain follow-up work.
+## Real-World Demonstration
 
-On November 6, a debug test traced the distant Pure Pursuit target to a centerline from a
-different mapping session. On November 13, the team confirmed the centerline and localized
-pose used the same map origin and orientation and overlaid the same track region. The
-[map workflow](docs/OPERATIONS.md#5-save-a-same-session-map) ties saved map files and
-centerline generation to the state used for localization. The [November 13 technical note](docs/research/2026-11-13-research-journal.md)
-records the preliminary design for sharing localization and speed between two vehicles.
+On **December 10**, the team reported autonomous driving on both cars and a completed overtake. The final presentation describes Yahboom returning to the centerline without contact. A later moving-lead test exposed how hard it was to repeat that maneuver.
 
-One vehicle creates the master map for a field session. Both vehicles use the same map version
-and frozen PBStream to establish their common `map` frame. The PGM/YAML pair and centerline
-come from that same state. See the [field mapping procedure](docs/OPERATIONS.md#prepare-the-field-master-map)
-and [frozen-map launch and pose initialization](docs/OPERATIONS.md#load-and-check-a-frozen-map).
+![Two cars taking different parts of the indoor bend, from the joint presentation](docs/media/track.png)
 
-### Localization data flow
+*Demo still from slide 42 of the joint presentation. The video remains with the team pending permission. The recording has no verified link to a specific run.*
 
-```mermaid
-flowchart LR
-    USB[VESC USB device] --> DRIVER[vesc_driver_node]
-    DRIVER -->|/sensors/imu/raw| CARTO[Cartographer]
-    DRIVER -->|/sensors/core| ODOM[Optional vesc_to_odom_node]
-    HOKUYO[One urg_node_driver] -->|/scan| CARTO
-    TF[Static TF: base_link to imu/laser] --> CARTO
-    ODOM -->|/vesc/odom, publish_tf=false| COMPARE[Velocity comparison]
-    CARTO -->|map to base_link pose| STATE[vehicle_state_estimator]
-    STATE -->|speed, vx, vy, direction, heading, forward speed| MOTION[Motion topics]
-    CARTO -->|/map| RVIZ[RViz 2]
-    CARTO -->|map to odom to base_link TF| RVIZ
-```
+[December 10 field record](docs/research/2026-12-10-research-journal.md) · [December 15 field excerpts](docs/research/2026-12-15-research-journal.md#yahboom-rear-car-experiment)
 
-### Runtime ownership and configuration
+## Key Research Results
 
-| Component | Current responsibility |
-| --- | --- |
-| `vesc_driver_node` | Started by `robot.launch.py` by default; opens the configured VESC USB device and publishes `/sensors/core` and ROS-unit IMU data on `/sensors/imu/raw` |
-| `urg_node_driver` | Runs once through `robot.launch.py` and publishes `/scan` at approximately 10 Hz |
-| Static TF publishers | Publish `base_link -> imu` and `base_link -> laser` |
-| Cartographer | Consumes `/scan` and `/sensors/imu/raw` and owns the dynamic `map -> odom -> base_link` transform |
-| `cartographer_velocity` | Differentiates `map -> base_link` over a 1.0 s window and publishes speed, map-frame velocity components, movement direction, heading, and signed forward speed |
-| `vesc_to_odom_node` | Optional comparison source; uses configurable `speed_deadband` and must run with `publish_tf:=false` beside Cartographer |
+- **One shared track reference.** All 500 centerline coordinate pairs matched across the December 10 archives. Different line endings still produced different file IDs.
+- **12 synthetic localization trials.** The study recorded 25,354 transforms. With an initial offset of 500 mm and 10°, final planar error was 11.44 mm in simulation.
+- **132 planning episodes.** Selection time fell from 6.3 to 0.7 ms. The weighted planner completed fewer passes and recorded more collision episodes.
 
-### Two-vehicle communication
+## System Architecture
 
-The two Jetsons exchange vehicle state through USB-connected ESP32-C3 boards using
-ESP-NOW. Each Jetson runs its own ROS graph on a distinct `ROS_DOMAIN_ID`. The
-`v2v_bridge` reads the local `map -> base_link` pose and optional wheel odometry,
-projects the pose onto a shared centerline, and publishes the received vehicle state
-and link health under `/v2v/*`. Start the bridge separately when running two-vehicle
-experiments. Overtaking decisions and actuation remain outside this bridge.
+![A shared map and ESP-NOW link connect two ROS 2 systems, each with a dedicated console and driving role](docs/media/dual-system.svg)
 
-See [V2V bringup and validation](docs/OPERATIONS.md#8-bring-up-two-vehicle-communication).
+Each Jetson runs a separate ROS 2 graph. Both cars localize on the same session map and exchange state over ESP-NOW. Chanky tracks a reference path. Yahboom evaluates possible passes. Each vehicle handles its own steering and speed control.
 
-### December 10 two-vehicle integration
+### Key Features
 
-| Layer | Field integration |
-| --- | --- |
-| Common map | Both cars localized in the same frozen Cartographer map and used corresponding centerlines. The archived PBStream, PGM, YAML, and reverse centerline are byte-identical. All 500 forward-centerline coordinate pairs match after parsing. |
-| Perception and motion | Hokuyo LiDAR and VESC IMU feed Cartographer. The automatic global relocalizer initializes pose from a scan and the occupancy grid. The motion estimator publishes speed and heading from Cartographer TF. This update fixes a startup error caused by the inherited read-only `Node.publishers` property. |
-| V2V and console | Each car has its own ROS graph and exchanges state through ESP32-C3 boards over ESP-NOW. The lab console displays local and peer state, link health, and pose validity. The lab bridge temporarily withholds its pose-valid flag after a localization jump. |
-| Vehicle roles | Chanky led and followed the shared centerline. Yahboom planned and performed the overtake. Each car's role-specific behavior ran in its own workspace. |
+- **Perception** combines LiDAR and IMU localization with a separate comparison of drivetrain and pose-derived speed.
+- **Coordination** exchanges pose, speed and track progress along with validity flags so each car can interpret its peer’s state.
+- **Two graphical consoles** bring the map, peer position, diagnostics and role-specific tools into a single view on each vehicle.
 
-The December 10 chanky snapshot supplies the updated V2V bridge, console, automatic
-relocalizer, lead-vehicle package, and stable VESC device setting. The V2V package is tracked
-directly under `src/car_v2v`. Yahboom runs its overtaking package in a separate workspace.
-See the [technical note](docs/research/2026-12-10-research-journal.md) for source provenance,
-field results, and open validation questions.
+## Dual-Vehicle Graphical User Interface
 
-## Repository layout
+The team moved from separate ROS 2 terminals to two integrated PyQt consoles. Operators could compare the local pose and peer marker against the centerline, inspect automatic relocalization and trace warnings in the same window.
 
-| Path | Purpose |
-| --- | --- |
-| `src/vesc` | VESC driver, messages, and Ackermann bridge |
-| `src/my_robot_bringup` | Configurable VESC and Hokuyo launch and static sensor transforms |
-| `src/my_cartographer_config` | Cartographer mapping and frozen-map launches, 2D configurations, and offline pose initialization |
-| `src/vehicle_state_estimator` | Cartographer pose-derived speed, velocity components, movement direction, heading, and signed forward speed |
-| `src/car_control` | Drive bridge, waypoint logging, and pure pursuit |
-| `src/car_v2v` | December 10 ROS 2 bridge, pose diagnostics, shared-map transfer, ESP32-C3 firmware, and link test |
-| `src/car_console` | PyQt console for localization, link diagnostics, and lead-vehicle status and controls |
-| `src/car_relocalize` | Scan-based global initialization on a frozen Cartographer map |
-| `src/car_lead` | Chanky lead-vehicle supervision and ROS drive bridge |
-| `src/map_to_centerline` | Centerline extraction from a saved map |
-| `docs/OPERATIONS.md` | Build, launch, validation, mapping, and driving commands |
-| `docs/IMU_LIDAR_CARTOGRAPHER.md` | Sensor-fusion changes, rationale, results, and limits |
-| `docs/research` | Weekly research journals, original PDFs, and code-diff archive |
+| Chanky · Lead | Yahboom · Follower |
+| :--- | :--- |
+| [![Chanky console with sensor badges, shared map, pose comparison and log](docs/media/chanky-gui.png)](docs/media/chanky-gui.png) | [![Yahboom console with map assets, pose candidate, peer marker and diagnostic output](docs/media/yahboom-gui.png)](docs/media/yahboom-gui.png) |
+| `car_console` | `car_gui` |
 
-## Requirements
+*December 15 · Select either screenshot for the full view. Dark bars hide workspace details, identifiers and operating settings.*
 
-- Ubuntu with ROS 2 Humble
-- Cartographer ROS
-- Hokuyo `urg_node`
-- `tf2_ros`, `sensor_msgs`, `nav2_map_server`, and RViz 2
-- For V2V, one ESP32-C3 with compatible firmware per vehicle, plus PySerial and NumPy
-- A configured VESC and Hokuyo LiDAR connected to the F1Tenth vehicle
+**Chanky** combines sensor rates, link health and pose quality with lead-route supervision. The green map badge agrees with the peer, yet the orange warning shows that the running lead process still references another map.
 
-## Build
+**Yahboom** brings together localization, monitoring, route assets and overtaking diagnostics. Its log distinguishes successful asset generation from pending validation.
 
-```bash
-cd ~/newf1_ws
-source /opt/ros/humble/setup.bash
-colcon build
-source install/setup.bash
-```
+[Explore both interfaces and their data sources](docs/gui/README.md)
 
-## Quick start
+## Three-Team Contributions
 
-Use separate terminals for the main processes:
+- **[Perception](docs/perception/README.md)** · Diagnosed frame errors, estimated motion, established the shared map and checked pose quality.
+- **[Control](docs/control/README.md)** · Integrated chassis electronics, path tracking, bidirectional communication and delay compensation.
+- **[Planning](docs/planning/README.md)** · Generated candidate paths, screened for collisions and compared overtaking policies.
 
-```bash
-# Terminal 1: VESC, LiDAR, and sensor transforms
-VESC_PORT='/dev/serial/by-id/<verified-vesc-id>'
-ros2 launch my_robot_bringup robot.launch.py vesc_port:="$VESC_PORT"
+The consoles and track demonstration brought all three streams together. [Team records and attribution](docs/research/2026-fall-technical-summary.md#team-records)
 
-# Terminal 2: LiDAR-IMU Cartographer
-ros2 launch my_cartographer_config cartographer.launch.py
+## Experimental Results
 
-# Terminal 3: Cartographer-derived vehicle motion
-ros2 launch vehicle_state_estimator cartographer_velocity.launch.py
-```
+### From sensor checks to the track
 
-The estimator publishes `/cartographer_velocity/speed`, `/vx`, `/vy`,
-`/movement_direction`, `/heading`, and `/forward_speed`. Its validated defaults are a
-`1.0 s` pose-history window and a `0.005 m/s` deadband. `forward_speed` is the map-frame
-velocity projected onto the vehicle heading, so forward and reverse motion have opposite signs.
+- **[October sensor checks](docs/research/2026-10-01-research-journal.pdf)** · Chanky’s LiDAR recovered to about 10 Hz after removing a duplicate driver. The IMU ran at about 50 Hz.
+- **[November static scan](docs/research/2026-11-27-research-journal.md)** · 232 of 546 endpoints fell in unknown regions of an older map. Two plausible fits were 2.85 m apart.
+- **[December 3 radio test](docs/research/2026-12-03-research-journal.pdf)** · Both cars received messages. Most displayed readings were near 22 ms. The timing field was unspecified.
+- **[December 10 relocalization](docs/research/2026-12-10-research-journal.md)** · The archive reports a 0.99 scan agreement score. Physical position error remains unmeasured.
+- **[December 15 field excerpts](docs/research/2026-12-15-research-journal.md)** · Five changes of order in 93 s with a nearly stationary lead, one during startup. **Zero passes in 121 s** behind a lead moving at about 0.65 m/s.
 
-If `vesc_port` is omitted or empty, the driver uses the YAML setting `/dev/sensors/vesc`,
-which requires the race car's udev rule. On another host, pass its verified
-`/dev/serial/by-id/` device path explicitly. If starting the driver separately, pass `start_vesc:=false` to robot bringup;
-do not run two VESC drivers against the same device.
+### Faster selection, fewer passes
 
-For a wheel-speed odometry comparison beside Cartographer, run:
+![Earlier and weighted policy results. Time fell from 6.3 to 0.7 ms, passes from 10 to 4, and collision episodes rose from 10 to 14.](docs/media/planning-results.svg)
 
-```bash
-ros2 run vesc_ackermann vesc_to_odom_node --ros-args \
-  --params-file vesc_odom_calibrated.yaml \
-  -p speed_deadband:=0.05 \
-  -p publish_tf:=false \
-  -p use_servo_cmd_to_calc_angular_velocity:=false \
-  -r odom:=/vesc/odom
-```
+The benchmark counted successful overtakes as events and collisions by episode. Without the episode ledger, we cannot calculate a paired success rate or establish why the outcomes changed.
 
-The parameter file must contain the measured `speed_to_erpm_gain` and
-`speed_to_erpm_offset`. Use `speed_deadband:=0.0` only for the low-speed comparison run. Keeping
-`publish_tf:=false` prevents the comparison node from competing with Cartographer for the
-`odom -> base_link` transform.
+[Planning analysis](docs/planning/README.md) · [Reported totals](docs/research/evidence/2026-12-13-reported-simulation-summary.csv)
 
-Before each command, run `source ~/newf1_ws/install/setup.bash`. Do not start a second
-`urg_node` manually while `robot.launch.py` is running; duplicate drivers caused the LiDAR
-rate to fall from approximately 10 Hz to an intermittent 0.06-0.17 Hz during testing.
+## Research Timeline
 
-See [Vehicle operations](docs/OPERATIONS.md) for SSH setup, ROS domain configuration,
-RViz checks, map saving, centerline generation, teleoperation, and pure pursuit.
+- **October** · Restored sensor streams, compared two speed estimates and assembled the second car.
+- **November** · Diagnosed map mismatch, tested frozen-map initialization and moved passing decisions from simulation into ROS 2.
+- **December 3–10** · Verified bidirectional reception, brought shared-map monitoring into the field and demonstrated autonomous driving and overtaking.
+- **December 13–15** · Compared planners offline and documented both final consoles, including lead-route previews and rear-car planning diagnostics.
+- **December 17** · Consolidated the technical record and distinguished the demonstration from the later software snapshots.
 
-## Validation snapshot
+## Repository and Research Archive
 
-| Signal | Observed rate | Status |
-| --- | ---: | --- |
-| VESC IMU | 49.993-50.001 Hz | Stable |
-| Hokuyo LiDAR | 10.002-10.005 Hz | Stable after duplicate driver removal |
-| Occupancy grid `/map` | 1.000 Hz | Stable |
-| Cartographer-derived speed | 0.426-0.726 m/s for the reported moving samples in the powered test | Responsive during remote-controlled driving |
-| Direction-heading agreement | Within +/-10 degrees for 13 of 15 displayed powered-test samples | Internally consistent; no external ground truth |
-| Signed forward speed | Approximately +0.29 and -0.33 m/s during manual forward/reverse checks | Forward and reverse signs verified |
-| VESC comparison | VESC about -0.158 to -0.295 m/s while Cartographer forward speed was positive | Sign mismatch identified; comparison not synchronized |
+This repository contains the [Chanky workspace](src/car_lead/README.md). The [Yahboom workspace](https://github.com/satellist/20261215__car_final/tree/3330b670845c1ffbf5ada0e94e7f6cc66ab56bad/20261210_car/f1tenth-main) remains separate.
 
-Cartographer was observed subscribing to both `/scan` and `/sensors/imu/raw`, while the
-`map -> base_link` transform updated continuously. The documented sensor, TF, frequency,
-deadband, USB-port, and pose-derived motion changes were validated on the vehicle under Linux.
-The powered test establishes functional, real-time consistency, not absolute accuracy: no
-independent ground truth was recorded. Synchronized comparison, forward-sign alignment, and
-calibration of the provisional VESC gain `4614.0` remain next-stage work.
-
-In the November 6 investigation, IMU and LiDAR returned at approximately 49.99 Hz and 9.97 Hz.
-The November 13 single-vehicle check confirmed normal sensor and localization operation and
-corrected centerline alignment. The report records a qualitative overlay check and leaves
-quantitative localization accuracy and controller performance for future tests.
-
-On November 20, the vehicle sustained approximately 10 Hz LiDAR and 50 Hz IMU streams,
-updated Cartographer submaps and published live `map -> base_link`. The laboratory occupancy
-grid measured 95 × 181 cells at 0.05 m per cell, with origin near `(-1.40, -4.30)` m. This
-verified the mapping pipeline and informed the later shared master map.
-
-On November 27, the historical map loaded as frozen trajectory 0 with 1,011 nodes and no
-active trajectory. The 239 × 240 grid was published at 0.05 m per cell. In a separate field
-recording, 232 of 546 persistent LiDAR endpoints fell in areas unknown to the older map and
-two candidate poses remained 2.85 m apart. Those observations motivated a fresh map and
-further field testing. See the [November 27 technical note](docs/research/2026-11-27-research-journal.md).
-
-On December 10, the chanky archive recorded successful global relocalization and a LiDAR
-matching score of 0.99. The team subsequently reported autonomous driving on both cars and
-a successful real-track overtake. The archive predates those runs. Pose and speed accuracy,
-repeatability, and communication reliability remain to be measured. A recorded relocalization
-crash and stale console indicator still need follow-up.
-
-## Research record
-
-Research Journal files follow one naming rule: `YYYY-MM-DD-research-journal.{md,pdf}`.
-PDF names use the journal's report date. Repository Markdown notes and code-diff snapshots retain
-their original record dates when they were prepared later in the same weekly cycle.
-
-| Report date | Research Journal | Code diff | Main focus |
-| :--- | :--- | :--- | :--- |
-| **2026-10-01** | [PDF](docs/research/2026-10-01-research-journal.pdf) | [Integration patch](docs/research/2026-10-04-integration-code-diff.patch) | Initial VESC IMU and LiDAR-Cartographer integration |
-| **2026-10-08** | [PDF](docs/research/2026-10-08-research-journal.pdf) · [Technical note (Oct 10)](docs/research/2026-10-10-research-journal.md) | [Patch (Oct 10)](docs/research/2026-10-10-code-diff.patch) | VESC telemetry, low-speed odometry visibility, and the calibration plan |
-| **2026-10-15** | [PDF](docs/research/2026-10-15-research-journal.pdf) · [Technical note](docs/research/2026-10-15-research-journal.md) | [Patch](docs/research/2026-10-15-code-diff.patch) | Cartographer motion estimator and low-speed filter tuning |
-| **2026-10-23** | [PDF](docs/research/2026-10-23-research-journal.pdf) · [Technical note](docs/research/2026-10-23-research-journal.md) | [Patch](docs/research/2026-10-23-code-diff.patch) | Powered validation, signed forward speed, and the VESC calibration plan |
-| **2026-11-06** | [PDF](docs/research/2026-11-06-research-journal.pdf) · [Technical note](docs/research/2026-11-06-research-journal.md) | [Patch](docs/research/2026-11-06-code-diff.patch) | Centerline recovery, localization, and map-coordinate alignment |
-| **2026-11-13** | [PDF](docs/research/2026-11-13-research-journal.pdf) · [Technical note](docs/research/2026-11-13-research-journal.md) | — | Centerline and localization synchronization; two-vehicle state-sharing plan |
-| **2026-11-20** | [PDF](docs/research/2026-11-20-research-journal.pdf) · [Technical note](docs/research/2026-11-20-research-journal.md) | — | Vehicle mapping checks and preparation for a shared master map |
-| **2026-11-27** | [PDF](docs/research/2026-11-27-research-journal.pdf) · [Technical note](docs/research/2026-11-27-research-journal.md) | [Patch](docs/research/2026-11-27-code-diff.patch) | Frozen-map relocalization, offline pose initialization, and versioned field maps |
-| **2026-12-03** | [PDF](docs/research/2026-12-03-research-journal.pdf) | [Integration commit](https://github.com/YatmingLuk/F1-Tenth/commit/97b1c2c) | ESP32-C3 integration and bidirectional ESP-NOW field validation |
-| **2026-12-10** | [PDF](docs/research/2026-12-10-research-journal.pdf) · [Technical note](docs/research/2026-12-10-research-journal.md) | [Estimator fix](docs/research/2026-12-10-research-journal.md#estimator-fix) | Shared-map relocalization, two-car autonomous driving, and on-track overtaking |
-
-See the [research archive index](docs/research/README.md) for the naming convention and the
-complete record list.
+- [Ten weekly journals and patches](docs/research/README.md) · [Final Semester Research Journal](docs/research/2026-12-17-final-semester-journal.pdf)
+- [Team synthesis](docs/research/2026-fall-technical-summary.md) · [Data, tests and media](docs/SHOWCASE_EVIDENCE.md) · [Checksums](docs/research/evidence/manifest.csv)
+- [Version record](VERSION_RECORD.md) · [Changelog](CHANGELOG.md) · [Release notes draft](docs/releases/v1.0.0-fall2026.md)
+- [Engineering diagram](docs/assets/f1tenth-architecture.png) · [Lab operations](docs/OPERATIONS.md) · [Original engineering README](https://github.com/YatmingLuk/F1-Tenth/blob/a88f51e0521eefe687f385516ef5567198722ed1/README.md)
 
 ## Contributors
 
-Developed by the F1Tenth project team. LiDAR-IMU integration, Cartographer configuration,
-validation, and repository documentation were prepared by Yiming Lu.
+- **Perception** · Yiming Lu and Chen Pin Jui. Yiming Lu also documented the LiDAR–IMU integration, Cartographer configuration and validation in this repository.
+- **Control** · 陳亦星 and 鄭瀚.
+- **Planning** · F1TENTH planning team.
+
+The three teams jointly integrated and demonstrated the vehicles. The source materials identify the planning group collectively.
+
+## Limitations
+
+The project lacks independent pose and speed ground truth, a measured radio loss distribution and enough matched trials to establish passing reliability. The team has yet to identify the exact software revisions used in the successful run. The December 15 screenshots document the interfaces at that time. They cannot verify the deployment used on December 10.
+
+[Back to overview](#project-overview)

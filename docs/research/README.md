@@ -2,6 +2,20 @@
 
 This directory stores the weekly research record in a predictable, date-first format.
 
+## Semester closeout
+
+[Portfolio](../../README.md) · [Team summaries](2026-fall-technical-summary.md) · [Version record](../../VERSION_RECORD.md) · [Evidence and charts](../SHOWCASE_EVIDENCE.md)
+
+- **December 17** · [Final Semester Research Journal](2026-12-17-final-semester-journal.pdf), sensing team reading edition with map-only console views.
+- **December 15** · [Vehicle snapshots and offline comparison](2026-12-15-research-journal.md), including the moving-lead case and failed checks.
+- **Evidence files** · [SHA-256 index](evidence/manifest.csv) and [offline consistency checks](evidence/check_tables.py).
+
+## Technical reports and source material
+
+[Perception](../perception/README.md) · [Control](../control/README.md) · [Planning](../planning/README.md) · [Dual-vehicle GUI](../gui/README.md) · [Draft release notes](../releases/v1.0.0-fall2026.md)
+
+The individual pages are research summaries prepared from the records. See the [presentation index](../SHOWCASE_EVIDENCE.md#presentation-index), [offline checks](evidence/offline-checks.csv) and [data availability](../SHOWCASE_EVIDENCE.md#data-availability) for the original material, derived tables and remaining gaps.
+
 ## Naming convention
 
 | Artifact | File name |

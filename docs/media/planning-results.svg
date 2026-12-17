@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="494" viewBox="0 0 880 494" role="img"><title>December 13 offline comparison, earlier versus weighted policy</title><rect width="100%" height="100%" fill="#f1f6fa"/><g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="880" height="69" fill="#0c243d"/>
+<text x="30" y="43" font-size="29" fill="white" font-weight="700" text-anchor="start">Offline planning</text>
+<text x="550" y="43" font-size="22" fill="#64e5e1" font-weight="700" text-anchor="start">132 episodes   /   13 Dec 2026</text>
+<rect x="32" y="94" width="23" height="18" fill="#37536f"/>
+<text x="66" y="111" font-size="22" fill="#0c243d" font-weight="700" text-anchor="start">Earlier policy</text>
+<rect x="307" y="94" width="23" height="18" fill="#00777c"/>
+<text x="341" y="111" font-size="22" fill="#0c243d" font-weight="700" text-anchor="start">Weighted cost</text>
+<rect x="30" y="140" width="820" height="1" fill="#b3cbd9"/>
+<text x="30" y="189" font-size="23" fill="#0c243d" font-weight="700" text-anchor="start">Selection time</text>
+<text x="30" y="219" font-size="21" fill="#425e74" font-weight="400" text-anchor="start">milliseconds</text>
+<rect x="284" y="164" width="423.0" height="23" fill="#37536f"/>
+<text x="719.0" y="184" font-size="23" fill="#0c243d" font-weight="700" text-anchor="start">6.3</text>
+<rect x="284" y="198" width="47.0" height="23" fill="#00777c"/>
+<text x="343.0" y="218" font-size="23" fill="#0c243d" font-weight="700" text-anchor="start">0.7</text>
+<rect x="30" y="254" width="820" height="1" fill="#b3cbd9"/>
+<text x="30" y="303" font-size="23" fill="#0c243d" font-weight="700" text-anchor="start">Successful passes</text>
+<text x="30" y="333" font-size="21" fill="#425e74" font-weight="400" text-anchor="start">overtakes</text>
+<rect x="284" y="278" width="313.3333333333333" height="23" fill="#37536f"/>
+<text x="609.3333333333333" y="298" font-size="23" fill="#0c243d" font-weight="700" text-anchor="start">10</text>
+<rect x="284" y="312" width="125.33333333333333" height="23" fill="#00777c"/>
+<text x="421.3333333333333" y="332" font-size="23" fill="#0c243d" font-weight="700" text-anchor="start">4</text>
+<rect x="30" y="368" width="820" height="1" fill="#b3cbd9"/>
+<text x="30" y="417" font-size="23" fill="#0c243d" font-weight="700" text-anchor="start">Runs with a collision</text>
+<text x="30" y="447" font-size="21" fill="#425e74" font-weight="400" text-anchor="start">episodes</text>
+<rect x="284" y="392" width="313.3333333333333" height="23" fill="#37536f"/>
+<text x="609.3333333333333" y="412" font-size="23" fill="#0c243d" font-weight="700" text-anchor="start">10</text>
+<rect x="284" y="426" width="438.6666666666667" height="23" fill="#00777c"/>
+<text x="734.6666666666667" y="446" font-size="23" fill="#0c243d" font-weight="700" text-anchor="start">14</text></g></svg>

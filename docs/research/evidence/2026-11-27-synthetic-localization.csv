@@ -1,0 +1,7 @@
+condition,repetitions,initial_xy_mm,initial_yaw_deg,final_xy_mm,final_abs_yaw_deg,last_5s_xy_p95_mm
+correct_seed,2,0,0,11.50,0.895,12.0
+old_world_seed,2,100,0,11.50,0.895,12.0
+offset_seed,2,500,10,11.44,0.889,12.1
+imu_gravity_perturbation,2,0.87,0,16.20,0.901,17.5
+nonzero_reference,2,approx_0,0,6.87,0.368,6.87
+optimization_and_cross_trajectory_constraints_disabled,2,0,0,8.84,0.063,8.29
