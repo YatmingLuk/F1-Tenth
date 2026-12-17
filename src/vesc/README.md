@@ -1,6 +1,6 @@
 # Veddar VESC Interface
 
-![ROS2 CI Workflow](https://github.com/f1tenth/vesc/workflows/ROS2%20CI%20Workflow/badge.svg)
+[![VESC license, BSD 3-Clause](../../docs/media/badge-vesc-license.svg)](LICENSE)
 
 Packages to interface with Veddar VESC motor controllers. See https://vesc-project.com/ for details
 

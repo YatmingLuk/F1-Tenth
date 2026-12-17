@@ -14,7 +14,7 @@ This directory stores the weekly research record in a predictable, date-first fo
 
 ## Technical reports and source material
 
-[Perception](../perception/README.md) · [Control](../control/README.md) · [Planning](../planning/README.md) · [Dual-vehicle GUI](../gui/README.md) · [Draft release notes](../releases/v1.0.0-fall2026.md)
+[Perception](../perception/README.md) · [Control](../control/README.md) · [Planning](../planning/README.md) · [Dual-vehicle GUI](../gui/README.md) · [Release notes](../releases/v1.0.0-fall2026.md)
 
 The individual pages are research summaries prepared from the records. See the [presentation index](../SHOWCASE_EVIDENCE.md#presentation-index), [offline checks](evidence/offline-checks.csv) and [data availability](../SHOWCASE_EVIDENCE.md#data-availability) for the original material, derived tables and remaining gaps.
 

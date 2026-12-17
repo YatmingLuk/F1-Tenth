@@ -3,9 +3,9 @@
 <package format="3">
   <name>my_robot_bringup</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>ROS 2 launch files for the VESC driver, Hokuyo scanner and static transforms.</description>
   <maintainer email="chanky@todo.todo">chanky</maintainer>
-  <license>TODO: License declaration</license>
+  <license>NOASSERTION</license>
 
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>

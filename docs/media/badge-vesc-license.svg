@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="24" viewBox="0 0 156 24" role="img">
+  <title>VESC license · BSD 3-Clause</title>
+  <rect width="156" height="24" fill="#0c243d"/>
+  <rect x="60" width="96" height="24" fill="#00777c"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="white" text-anchor="middle">
+    <text x="30" y="16.4" font-weight="700">License</text>
+    <text x="108" y="16.4">BSD 3-Clause</text>
+  </g>
+</svg>

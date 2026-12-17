@@ -20,8 +20,8 @@ setup(
     zip_safe=True,
     maintainer='chanky',
     maintainer_email='chanky@todo.todo',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    description='Cartographer 2D mapping and frozen-map localization configuration for the Hokuyo sensor.',
+    license='NOASSERTION',
     extras_require={
         'test': [
             'pytest',

@@ -2,11 +2,18 @@
 
 Entries distinguish the code on F1-Tenth's main branch from changes in the two vehicle snapshots. The dates refer to research milestones. The linked merges identify the published code.
 
+## v1.0.0-fall2026 | Research archive
+
+- [PR #15](https://github.com/YatmingLuk/F1-Tenth/pull/15) assembled the three teams’ research and both console views. [PR #16](https://github.com/YatmingLuk/F1-Tenth/pull/16) revised the architecture and planning figures.
+- [PR #17](https://github.com/YatmingLuk/F1-Tenth/pull/17) added three silent track videos. [PR #18](https://github.com/YatmingLuk/F1-Tenth/pull/18) added a borderless 2× replay of the outside pass. [PR #19](https://github.com/YatmingLuk/F1-Tenth/pull/19) consolidated the homepage credit under SOLab.
+- The [licensing guide](LICENSE.md) records package terms, firmware notices and media rights. Four packages now explicitly record the lack of a confirmed license. The VESC documentation uses a local license badge in place of an unavailable upstream CI badge.
+- The [offline checks](docs/SHOWCASE_EVIDENCE.md#offline-checks) cover seven test files and four evidence tables. Vehicle behavior, firmware, launch files, calibration and ROS package versions are unchanged from the Chanky integration.
+
 ## 2026-12-17 | Semester archive
 
 The [team synthesis](docs/research/2026-fall-technical-summary.md) and [evidence register](docs/SHOWCASE_EVIDENCE.md) connect the final sensing journal with the control and planning presentations. The archive separates field reports, simulation and repository history.
 
-The portfolio now includes independent [perception](docs/perception/README.md), [control](docs/control/README.md) and [planning](docs/planning/README.md) reports, the [console comparison](docs/gui/README.md), a test index and [draft release notes](docs/releases/v1.0.0-fall2026.md).
+The portfolio now includes independent [perception](docs/perception/README.md), [control](docs/control/README.md) and [planning](docs/planning/README.md) reports, the [console comparison](docs/gui/README.md), a test index and [release notes](docs/releases/v1.0.0-fall2026.md).
 
 ## 2026-12-15 | Fall closeout
 

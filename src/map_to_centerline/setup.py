@@ -15,8 +15,8 @@ setup(
     zip_safe=True,
     maintainer='root',
     maintainer_email='root@todo.todo',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    description='Extract a track centerline from an occupancy map and export waypoints.',
+    license='NOASSERTION',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [

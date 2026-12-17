@@ -1,9 +1,10 @@
 # F1TENTH Fall 2026 version record
 
-Status as of 2026-12-17. References identify the revisions inspected during the semester closeout.
+The [v1.0.0-fall2026 research archive](docs/releases/v1.0.0-fall2026.md) identifies the semester portfolio. The table records source revisions inspected on December 17. A source revision alone cannot identify a field deployment.
 
 | Role | Revision | Evidence and scope |
 | --- | --- | --- |
+| Archive preparation base | `e934d8a7896a638fc64515cc3c4ea0db1c4de88c` | [PR #19](https://github.com/YatmingLuk/F1-Tenth/pull/19) added the SOLab credit after the portfolio, figures, videos and replay in PRs #15–18. |
 | Portfolio base | `a88f51e0521eefe687f385516ef5567198722ed1` | [PR #14](https://github.com/YatmingLuk/F1-Tenth/pull/14) integrated Chanky. The tree matches the 17-file change at 83e9997. The baseline contains 35 commits and ten weekly PDFs. |
 | December 10 integration | `6b2a8c2d9106449f7f4bd5ff537381f328af8f0d` | `main` contains the three PR #11 commits and the PR #12 Chanky software import. At this historical revision, the [PR #13](https://github.com/YatmingLuk/F1-Tenth/pull/13) baseline contained 33 commits and 25 files under `docs/research/`. |
 | Chanky final reference | `85917125b55791bd44576a2c5ee164d5f5a28e94` | The one-commit snapshot identifies the Chanky lead-route and console changes. The wrapper README describes both cars, although this tree contains only Chanky and shared-map files. |
@@ -22,7 +23,13 @@ The December 10 archive also records a Cartographer abort after repeated request
 
 The root README of the Chanky snapshot also covers the other car. The nested workspace notes identify what belongs to each vehicle. Compared with the Chanky workspace, the published base matches 240 paths exactly. Fourteen files differ, including package metadata, the estimator and VESC settings. Two operational notes occur only in the snapshot. Three December research files occur only in the published tree. This comparison excludes the wrapper and separate maps directory.
 
-The portfolio reuses the aggregate CSV and adapts the technical notes from proposal 19e0af2. Its baseline predates the Chanky merge. No new deployment files are part of this documentation update.
+The portfolio preserves the aggregate CSV and adapts the technical notes from the closed [PR #13](https://github.com/YatmingLuk/F1-Tenth/pull/13) at `19e0af2`. That proposal predates the Chanky merge.
+
+## Archive scope
+
+The Chanky source and launcher at `e934d8a` match `a88f51e`. The archive preparation changes package descriptions and license fields in four packages, replaces a VESC README badge and adds [license notices](LICENSE.md). Runtime logic, settings, launch files, board image and package versions remain unchanged. The archive includes the Chanky workspace. Yahboom remains a separate source reference.
+
+The [manifest](docs/research/evidence/manifest.csv) records SHA-256 over Git file bytes for indexed records, alongside separate hashes for external and offline sources. Editorial labels such as `portfolio-v8` identify document revisions. The manifest excludes itself and does not cover the entire software tree. Use the Git revision for full source identity.
 
 ## Demonstration footage
 
@@ -30,7 +37,7 @@ The [three public track videos](docs/SHOWCASE_EVIDENCE.md#track-footage) derive 
 
 ## Console evidence
 
-The [paired GUI records](docs/gui/README.md) come from two December 15 captures supplied by the team. The Chanky code comparison uses the portfolio base and Yahboom uses 3330b67. The snapshots corroborate interface behavior, but the captures do not identify the exact binaries. The archive preserves only redacted derivatives in the candidate. The original journal and original images remain in local custody.
+The [paired GUI records](docs/gui/README.md) come from two December 15 captures supplied by the team. The Chanky code comparison uses the portfolio base and Yahboom uses 3330b67. The snapshots corroborate interface behavior, but the captures do not identify the exact binaries. The public archive contains redacted derivatives. The original journal and original images remain in local custody.
 
 ## Archive identity and dependencies
 

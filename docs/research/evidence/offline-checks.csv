@@ -7,3 +7,5 @@ Chanky unit tests,8591712,lead workspace,17 passed,reported only
 Chanky simulation A,8591712,integration,18/20 and shutdown exception,reported only
 Chanky simulation B,8591712,integration,19/20 and shutdown exception,reported only
 Yahboom unit tests,3330b67,rear workspace,38/39 with performance failure,reported only
+Semester offline suite,e934d8a,seven unchanged test files including the two earlier math suites,55 passed and 2 skipped for missing maps,local offline rerun
+check_tables.py,e934d8a,four research tables,4 tables passed,local consistency rerun
