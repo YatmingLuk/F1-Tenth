@@ -8,6 +8,8 @@ This directory stores the weekly research record in a predictable, date-first fo
 
 - **December 17** · [Final Semester Research Journal](2026-12-17-final-semester-journal.pdf), sensing team reading edition with map-only console views.
 - **December 15** · [Vehicle snapshots and offline comparison](2026-12-15-research-journal.md), including the moving-lead case and failed checks.
+- **December 13** · [Offline planning comparison](evidence/2026-12-13-reported-simulation-summary.csv), reported totals across 132 episodes.
+- **Track demos** · [Three recordings and source notes](../SHOWCASE_EVIDENCE.md#track-footage), with no confirmed run dates.
 - **Evidence files** · [SHA-256 index](evidence/manifest.csv) and [offline consistency checks](evidence/check_tables.py).
 
 ## Technical reports and source material

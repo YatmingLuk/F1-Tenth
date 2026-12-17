@@ -16,9 +16,13 @@
 
 On **December 10**, the team reported autonomous driving on both cars and a completed overtake. The final presentation describes Yahboom returning to the centerline without contact. A later moving-lead test exposed how hard it was to repeat that maneuver.
 
-![Two cars taking different parts of the indoor bend, from the joint presentation](docs/media/track.png)
+[![Two F1TENTH cars round the indoor bend with a track overlay. Select for the extended MP4.](docs/media/track-preview.webp)](docs/media/track-demo-39.mp4?raw=true)
 
-*Demo still from slide 42 of the joint presentation. The video remains with the team pending permission. The recording has no verified link to a specific run.*
+*Both cars enter the bend and take different lines on exit. This nine-second loop comes from slide 39 of the team presentation.*
+
+**Download the track demos** · [Short run · 0:30](docs/media/track-demo-38.mp4?raw=true) · [Extended run · 1:20](docs/media/track-demo-39.mp4?raw=true) · [Wide view · 1:36](docs/media/track-demo-42.mp4?raw=true)
+
+The silent clips show the physical cars. The wide view includes a marked 4× segment. We could not match the recordings to specific runs or software versions. [Footage and sources](docs/SHOWCASE_EVIDENCE.md#track-footage)
 
 [December 10 field record](docs/research/2026-12-10-research-journal.md) · [December 15 field excerpts](docs/research/2026-12-15-research-journal.md#yahboom-rear-car-experiment)
 
