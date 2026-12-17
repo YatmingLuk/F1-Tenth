@@ -1,0 +1,10 @@
+record_date,scope,signal,value,unit,qualifier,source
+2026-10-01,Chanky,Hokuyo_scan,10,Hz,approximate after duplicate node removal,2026-10-01-research-journal.pdf
+2026-10-01,Chanky,VESC_IMU,50,Hz,approximate,2026-10-01-research-journal.pdf
+2026-11-26,static_scan,scan_rate,9.961,Hz,143 scans over 14.26 seconds,2026-11-27-research-journal.pdf
+2026-11-26,old_map,unknown_endpoints,232,points,out of 546,2026-11-27-research-journal.pdf
+2026-11-26,old_map,fit_separation,2.85,m,two candidate fits,2026-11-27-research-journal.pdf
+2026-12-03,bidirectional_link,display_reading,22,ms,approximate typical observation with unknown timing field,2026-12-03-research-journal.pdf
+2026-12-10,Chanky,relocalization_score,0.99,dimensionless,reported scan agreement only,2026-12-10-research-journal.md
+2026-12-15,Yahboom,behind_to_ahead,5,transitions,93 s almost stationary lead including one during startup recovery,2026-12-15-research-journal.md
+2026-12-15,Yahboom,passes,0,passes,121 s moving lead at approximately 0.65 m/s,2026-12-15-research-journal.md
