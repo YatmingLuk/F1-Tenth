@@ -3,9 +3,9 @@
 <package format="3">
   <name>my_cartographer_config</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Cartographer 2D mapping and frozen-map localization configuration for the Hokuyo sensor.</description>
   <maintainer email="chanky@todo.todo">chanky</maintainer>
-  <license>TODO: License declaration</license>
+  <license>NOASSERTION</license>
 
   <exec_depend>ament_index_python</exec_depend>
   <exec_depend>cartographer_ros</exec_depend>

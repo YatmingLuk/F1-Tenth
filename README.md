@@ -103,7 +103,7 @@ This repository contains the [Chanky workspace](src/car_lead/README.md). The [Ya
 
 - [Ten weekly journals and patches](docs/research/README.md) · [Final Semester Research Journal](docs/research/2026-12-17-final-semester-journal.pdf)
 - [Team synthesis](docs/research/2026-fall-technical-summary.md) · [Data, tests and media](docs/SHOWCASE_EVIDENCE.md) · [Checksums](docs/research/evidence/manifest.csv)
-- [Version record](VERSION_RECORD.md) · [Changelog](CHANGELOG.md) · [Release notes draft](docs/releases/v1.0.0-fall2026.md)
+- [Version record](VERSION_RECORD.md) · [Changelog](CHANGELOG.md) · [Release notes](docs/releases/v1.0.0-fall2026.md) · [Licensing and reuse](LICENSE.md)
 - [Engineering diagram](docs/assets/f1tenth-architecture.png) · [Lab operations](docs/OPERATIONS.md) · [Original engineering README](https://github.com/YatmingLuk/F1-Tenth/blob/a88f51e0521eefe687f385516ef5567198722ed1/README.md)
 
 ## Contributors

@@ -15,8 +15,8 @@ setup(
     zip_safe=True,
     maintainer='chanky',
     maintainer_email='chanky@todo.todo',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    description='Waypoint logging, Pure Pursuit path tracking and an Ackermann-to-VESC bridge.',
+    license='NOASSERTION',
     extras_require={
         'test': [
             'pytest',

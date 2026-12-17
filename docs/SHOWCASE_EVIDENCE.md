@@ -6,7 +6,7 @@ Checksums cover file bytes. For existing Git records the index uses the stored b
 
 ## Data availability
 
-- **Available source material.** The repository preserves ten weekly PDFs. The team also supplied the original final journal, two full console screenshots, the joint presentation with four embedded clips and a separate sensing deck. Source files held offline have hashes in the [index](research/evidence/manifest.csv). The journal in this candidate is a reading edition.
+- **Available source material.** The repository preserves ten weekly PDFs. The team also supplied the original final journal, two full console screenshots, the joint presentation with four embedded clips and a separate sensing deck. Source files held offline have hashes in the [index](research/evidence/manifest.csv). The public final journal is a reading edition.
 - **Derived evidence.** The November CSV transcribes rounded condition summaries. The field CSV collates observations from dated records. The December 10 file comparison comes from direct byte and coordinate checks on both archives. The December 13 table preserves the reported totals. The chart uses those three rows.
 - **Unavailable for independent replay.** The original 12 reports and 25,354 TF entries, synchronized ground truth, packet timestamp definitions, complete episode ledger, 17 field bags and successful deployment IDs have not been recovered.
 
@@ -21,7 +21,9 @@ Checksums cover file bytes. For existing Git records the index uses the stored b
 
 ## Offline checks
 
-The [test index](research/evidence/offline-checks.csv) distinguishes current offline checks from results quoted by the workspaces. The [pose tests](../src/my_cartographer_config/test/test_initial_pose.py) and [motion tests](../src/vehicle_state_estimator/test/test_motion_math.py) each passed five cases. Four table checks passed. No GUI, vehicle, radio, ROS node or simulated drive was run for this review.
+The [test index](research/evidence/offline-checks.csv) separates local results from workspace reports. On Windows with Python 3.9.13, pytest 8.4.2 and NumPy 2.0.2, **55 tests passed and two skipped**. The [relocalization tests](../src/car_relocalize/test/test_relocalize.py) could not find their map files. No GUI, vehicle, radio, ROS node or simulated drive was run for this review.
+
+The suite covered [initial pose](../src/my_cartographer_config/test/test_initial_pose.py), [motion estimation](../src/vehicle_state_estimator/test/test_motion_math.py), [lead policy](../src/car_lead/test/test_policy.py), [route geometry](../src/car_lead/test/test_inset.py), [V2V messages](../src/car_v2v/test/test_protocol.py), [map transfer](../src/car_v2v/test/test_map_xfer.py) and relocalization. The [table checker](research/evidence/check_tables.py) also confirmed four aggregate tables. The original simulations were not rerun.
 
 ## Experiments
 
