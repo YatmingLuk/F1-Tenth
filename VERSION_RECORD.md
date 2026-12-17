@@ -5,7 +5,7 @@ Status as of 2026-12-17. References identify the revisions inspected during the 
 | Role | Revision | Evidence and scope |
 | --- | --- | --- |
 | Portfolio base | `a88f51e0521eefe687f385516ef5567198722ed1` | [PR #14](https://github.com/YatmingLuk/F1-Tenth/pull/14) integrated Chanky. The tree matches the 17-file change at 83e9997. The baseline contains 35 commits and ten weekly PDFs. |
-| December 10 integration | `6b2a8c2d9106449f7f4bd5ff537381f328af8f0d` | `main` contains the three PR #11 commits and the PR #12 Chanky software import. This was the base of the earlier documentation proposal. |
+| December 10 integration | `6b2a8c2d9106449f7f4bd5ff537381f328af8f0d` | `main` contains the three PR #11 commits and the PR #12 Chanky software import. At this historical revision, the [PR #13](https://github.com/YatmingLuk/F1-Tenth/pull/13) baseline contained 33 commits and 25 files under `docs/research/`. |
 | Chanky final reference | `85917125b55791bd44576a2c5ee164d5f5a28e94` | The one-commit snapshot identifies the Chanky lead-route and console changes. The wrapper README describes both cars, although this tree contains only Chanky and shared-map files. |
 | Yahboom final reference | `3330b670845c1ffbf5ada0e94e7f6cc66ab56bad` | The one-commit rear-car snapshot supplies the later December 15 field report and Yahboom-specific code. |
 | Joint earlier reference | `86e735f0802338ddfee0b779c43f476815b3bd3a` | The three-commit shared snapshot contains both workspaces and the original December 10 archives. Its December 13 simulation table also appears in the Chanky final wrapper README. |
@@ -23,6 +23,10 @@ The December 10 archive also records a Cartographer abort after repeated request
 The root README of the Chanky snapshot also covers the other car. The nested workspace notes identify what belongs to each vehicle. Compared with the Chanky workspace, the published base matches 240 paths exactly. Fourteen files differ, including package metadata, the estimator and VESC settings. Two operational notes occur only in the snapshot. Three December research files occur only in the published tree. This comparison excludes the wrapper and separate maps directory.
 
 The portfolio reuses the aggregate CSV and adapts the technical notes from proposal 19e0af2. Its baseline predates the Chanky merge. No new deployment files are part of this documentation update.
+
+## Demonstration footage
+
+The [three public track videos](docs/SHOWCASE_EVIDENCE.md#track-footage) derive from slides 38, 39 and 42. The presentation supplies no run IDs linking these clips to a specific deployment. The simulation on slide 36 is separate.
 
 ## Console evidence
 
