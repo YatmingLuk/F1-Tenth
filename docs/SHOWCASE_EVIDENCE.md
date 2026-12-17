@@ -47,8 +47,8 @@ The [manifest](research/evidence/manifest.csv) identifies source versions and fi
 | [Old-map overlay](media/lidar_map_comparison.jpg) | Supplied ZIP, Nov 26 static scan reported Nov 27, reproduced as Fig. 3 in the final journal. |
 | [Console crops](media/dual_vehicle_map.jpg) | Supplied ZIP, Dec 15 map panels corresponding to the two views on p. 6. Displayed markers do not independently measure position error. |
 | [Delay compensation](media/prediction.png) and [five paths](media/paths.png) | Control slide 22 and planning slide 28. An explanatory illustration and a simulated path selection. |
-| [System diagram](media/dual-system.svg) | Portfolio schematic based on joint slides 6 and 26 and the two vehicle workspaces. |
-| [Planning chart](media/planning-results.svg) | Drawn from the aggregate CSV. Zero baseline, independent time scale, common count scale. |
+| [System diagram](media/vehicle-architecture.svg) | Based on joint slides 6 and 26, the vehicle workspaces and the [Chanky motion study](perception/README.md). Track geometry, car positions and paths are illustrative. |
+| [Planning chart](media/planning-comparison.svg) | Drawn from the aggregate CSV. Zero baseline, independent time scale, common count scale. |
 
 The reading edition of the [final sensing journal](research/2026-12-17-final-semester-journal.pdf) substitutes the two map panels for the original workstation screenshots on p. 6. The original file remains in the team archive. The source list refers to other authors’ weekly versions as well. In particular, its six-page December 10 citation differs from the five-page weekly PDF here. The repository retains its own weekly versions unchanged.
 

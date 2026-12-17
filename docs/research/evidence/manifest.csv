@@ -28,9 +28,9 @@ docs/research/2026-fall-technical-summary.md,2026-12-17,portfolio-v2,Final journ
 docs/research/2026-12-15-research-journal.md,2026-12-17,portfolio-v2,Final journal / joint presentation / pinned snapshots,See evidence register and version record,5399,ce8eb63407d5f45df96d5d510f5f95981a7e108cdff613d3c1e91808be9e9bb9
 CHANGELOG.md,2026-12-17,portfolio-v2,Final journal / joint presentation / pinned snapshots,See evidence register and version record,4441,2a5427ac80df98e7deb7131698a3d626ebade0632ad71a2a002a2f860d510323
 VERSION_RECORD.md,2026-12-17,portfolio-v2,Final journal / joint presentation / pinned snapshots,See evidence register and version record,6641,6b86859c706978b5e0f0a462726141e0adbf919b423bc57b4049a87c6892a0c3
-docs/SHOWCASE_EVIDENCE.md,2026-12-17,portfolio-v2,Final journal / joint presentation / pinned snapshots,See evidence register and version record,8166,9bf527423c26fb863e2b14c6fe53f2a67eadba4260cf70b6198cac54d9f0290e
+docs/SHOWCASE_EVIDENCE.md,2026-12-17,portfolio-v3,Final journal / joint presentation / pinned snapshots,See evidence register and version record,8261,2cd475a82fb68becee7122a39c201ecb6261fcb5c488a5142f8962bf247990fd
 docs/research/README.md,2026-12-17,portfolio-v2,Final journal / joint presentation / pinned snapshots,See evidence register and version record,4235,e4a2e6ccdb2674a918948f633b599b1d9ee59d0d0235362f9b5029cfab7f39ac
-README.md,2026-12-17,portfolio-v2,Final journal / joint presentation / pinned snapshots,See evidence register and version record,8794,dfcfc55a4c639475bce2c6190b7f17f05a07640d27a7dacaed5d431fd219cc7e
+README.md,2026-12-17,portfolio-v3,Final journal / joint presentation / pinned snapshots,See evidence register and version record,8863,7612def2e6a50ddf1005a3c3d613ae338aa91f32d8c01b31dc79d7e944dffd11
 docs/research/evidence/check_tables.py,2026-12-17,portfolio-v2,Offline data audit,See evidence register and version record,2353,2244e1a33fdeddf7cf69381f531e659814b2e4813224c413c0e1a119bfe8403c
 docs/research/evidence/2026-12-10-map-comparison.csv,2026-12-10,joint@86e735f,two original vehicle archives,bytes and file identifiers / session 1737,1025,e3dfb18e74469f7bb91670cd6c3dc885a0071109adaa434819658a48640379be
 docs/research/evidence/2026-12-13-reported-simulation-summary.csv,2026-12-13,Chanky@8591712,root README table / same CSV as 19e0af2,"ms, overtakes, collision episodes / 132 total",303,ef14d05a87dc1513d662d5b58e0f403e53bfca41d7f82ca381fc6d4d575a907b
@@ -41,12 +41,12 @@ docs/media/badge-ros.svg,2026-12-17,portfolio-v2,project architecture and stack,
 docs/media/badge-slam.svg,2026-12-17,portfolio-v2,project architecture and stack,schematic or label,512,e183d5bfe4393fccd88ee8511506b3558ced92b17713be62c95f1e815baff2fa
 docs/media/badge-v2v.svg,2026-12-17,portfolio-v2,project architecture and stack,schematic or label,498,b29951bf9cb82f8c3826312649683933b39f29a6d42ce58715880c43b686ddbf
 docs/media/cars.jpg,unknown,joint presentation 42 slides,slide 2 / image4.jpg,physical vehicles,1114887,acabfabe0c33b7952a6bf193bd3fbfe809f47d5da2d6091a8408754b62465e97
-docs/media/dual-system.svg,2026-12-17,portfolio-v2,project architecture and stack,schematic or label,2681,b408b5bf4c18492b22ed92539e9089c35f874568aeac104b71ba111b8ee0f760
+docs/media/vehicle-architecture.svg,2026-12-17,portfolio-v3,project architecture and stack,schematic or label,10575,500c25bb9981ea1baf70623916b12f069b364bee415dbf4f671ff176e4e9c44f
 docs/media/dual_vehicle_map.jpg,2026-12-15,showcase draft ZIP,final journal p. 6,two console crops,114227,059fb8e9eab963d7666b721f4ae092b7f7b60a44b806d5ab09e347f7e403f1e0
 docs/media/early_occupancy_map.jpg,2026-10,showcase draft ZIP,final journal Fig. 2,early map,19524,6b16ce4ca43fb266e41b4bc02524ec7655445ca33067391d4889d74f53b3026e
 docs/media/lidar_map_comparison.jpg,2026-11-26,showcase draft ZIP,November 27 journal,old map vs static scan,183585,166848715bb7d3a8624ca53e6d2bd51548a200df07932861d01f5fb7b52c70d1
 docs/media/paths.png,unknown,joint presentation 42 slides,slide 28 / image26.png,simulation example,187828,7d184cc160adbdda05749a07dbca2d6226fb23ea4157644f8762174187076460
-docs/media/planning-results.svg,2026-12-17,portfolio-v2,2026-12-13-reported-simulation-summary.csv,time in ms and event counts,2865,5ef069433b66df7e0cb896db124dae90b1f612877fc9b26f51d2f0e094da3ec7
+docs/media/planning-comparison.svg,2026-12-17,portfolio-v3,2026-12-13-reported-simulation-summary.csv,time in ms and event counts,7101,64c68e038f8a7fdbae83ac61457a4b90c0cc7991744177ec9961d6cbb6905778
 docs/media/prediction.png,unknown,joint presentation 42 slides,slide 22 / image21.png,delay schematic,122165,4bdd4c9689fc208352f1402d660b1476fd96d4101047ba22cfaed137a7814e0e
 docs/media/track.png,unknown,joint presentation 42 slides,slide 42 / image46.png,demo poster / run unassigned,458569,ca18a16af61e67a848b66a110267a89002c38efa496e7f6f0c590ba1866679ff
 Chanky snapshot / README.md,2026-12-15,85917125b55791bd44576a2c5ee164d5f5a28e94,external Git blob / see VERSION_RECORD.md,reported results,9164,21d7f003424e678c34f18b91c2b710ae615e4c9a0cff4ecb76fde48f97252f7c
@@ -63,7 +63,7 @@ docs/gui/README.md,2026-12-17,portfolio-v2,"Joint presentation, journals and pin
 docs/media/chanky-gui.png,2026-12-15,portfolio-v2,Team supplied GUI screenshot,Redacted console view,1741998,d3bacb285cce7b4b581872f278a90526b836d9e645a89b45d18e82789c733372
 docs/media/yahboom-gui.png,2026-12-15,portfolio-v2,Team supplied GUI screenshot,Redacted console view,1503222,375a1407bb73ac8c21c6ea8bed7bae9e2383486852b2142d09b2c476ed015f01
 docs/perception/README.md,2026-12-17,portfolio-v2,"Joint presentation, journals and pinned workspaces",Editorial research documentation,5550,664b4314cb681a4d883c4322b5a52d13389d21bcd17cbf2811796972eed5ce49
-docs/planning/README.md,2026-12-17,portfolio-v2,"Joint presentation, journals and pinned workspaces",Editorial research documentation,4433,eb24b3be650dd6f8efb33ad239a4ad9ec564e6c4f9458cdfaebd76fc24ab8251
+docs/planning/README.md,2026-12-17,portfolio-v3,"Joint presentation, journals and pinned workspaces",Editorial research documentation,4436,49fcdd39f09395c57b39a9683635604e9c8f9a63e409c0176e2a9a59f9879435
 docs/releases/v1.0.0-fall2026.md,2026-12-17,portfolio-v2,"Joint presentation, journals and pinned workspaces",Editorial research documentation,3388,7f2260376afe30f92f6bc8c2932f1e9b8566bdfce3ce4ed8e4bdc13f9ec80764
 docs/research/evidence/offline-checks.csv,2026-12-17,portfolio-v2,local unit tests and reports,"counts, offline only",712,7321af2ad017f7262345796e1d6de3d4a0e738d88e326fe8e914e9cb6a0a0389
 chanky GUI / original held offline,2026-12-15,original,team capture,private,579131,353ec773b2e8ed11a96131bedb372cd02f07dcc4eec3920e8aa112dc2e4deb2c

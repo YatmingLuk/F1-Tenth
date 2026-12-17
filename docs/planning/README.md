@@ -30,7 +30,7 @@ In the ESP example on slide 35, the native and conservative policies chose C5. T
 
 The snapshot reports **132 episodes**, each 90 s, across 11 maps, three lead speeds (0.3, 0.4 and 0.5 m/s) and two seeds. This gives 66 scenario combinations. An episode ledger would be needed to confirm pairings and denominators for each policy.
 
-![Reported time, passes and collision episodes for the two policies](../media/planning-results.svg)
+![Reported time, passes and collision episodes for the two policies](../media/planning-comparison.svg)
 
 | Metric | Earlier | Weighted |
 | --- | ---: | ---: |

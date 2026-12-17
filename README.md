@@ -1,6 +1,6 @@
-# F1TENTH 2026 Fall · Two-Car Autonomous Racing
+# F1TENTH · Two-Car Autonomous Racing
 
-**National Taiwan University · Mechanical Engineering**
+**National Taiwan University · Department of Mechanical Engineering**
 
 ![ROS 2 Humble](docs/media/badge-ros.svg) ![Cartographer SLAM](docs/media/badge-slam.svg) ![ESP-NOW V2V](docs/media/badge-v2v.svg) ![Frenet planning](docs/media/badge-path.svg)
 
@@ -30,9 +30,9 @@ On **December 10**, the team reported autonomous driving on both cars and a comp
 
 ## System Architecture
 
-![A shared map and ESP-NOW link connect two ROS 2 systems, each with a dedicated console and driving role](docs/media/dual-system.svg)
+![A shared map and ESP-NOW link connect two ROS 2 systems, each with a dedicated console and driving role](docs/media/vehicle-architecture.svg)
 
-Each Jetson runs a separate ROS 2 graph. Both cars localize on the same session map and exchange state over ESP-NOW. Chanky tracks a reference path. Yahboom evaluates possible passes. Each vehicle handles its own steering and speed control.
+*Figure 1. Each Jetson runs its own ROS 2 graph and controls its own vehicle. The cars share a track reference and exchange state over ESP-NOW. The track, vehicle positions and candidate paths are schematic.*
 
 ### Key Features
 
@@ -77,9 +77,11 @@ The consoles and track demonstration brought all three streams together. [Team r
 
 ### Faster selection, fewer passes
 
-![Earlier and weighted policy results. Time fell from 6.3 to 0.7 ms, passes from 10 to 4, and collision episodes rose from 10 to 14.](docs/media/planning-results.svg)
+![Earlier and weighted policy results. Time fell from 6.3 to 0.7 ms, passes from 10 to 4, and collision episodes rose from 10 to 14.](docs/media/planning-comparison.svg)
 
-The benchmark counted successful overtakes as events and collisions by episode. Without the episode ledger, we cannot calculate a paired success rate or establish why the outcomes changed.
+*Figure 2. Offline planning results across 132 episodes. Each successful pass counts as one event. An episode counts once even if it includes multiple collisions.*
+
+Without the episode ledger, we cannot calculate a paired success rate or establish why the outcomes changed.
 
 [Planning analysis](docs/planning/README.md) · [Reported totals](docs/research/evidence/2026-12-13-reported-simulation-summary.csv)
 
