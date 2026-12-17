@@ -108,11 +108,7 @@ This repository contains the [Chanky workspace](src/car_lead/README.md). The [Ya
 
 ## Contributors
 
-- **Perception** · Yiming Lu and Chen Pin Jui. Yiming Lu also documented the LiDAR–IMU integration, Cartographer configuration and validation in this repository.
-- **Control** · 陳亦星 and 鄭瀚.
-- **Planning** · F1TENTH planning team.
-
-The three teams jointly integrated and demonstrated the vehicles. The source materials identify the planning group collectively.
+SOLab, Department of Mechanical Engineering, National Taiwan University
 
 ## Limitations
 
