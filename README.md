@@ -1,3 +1,5 @@
+<div align="center">
+
 # F1TENTH · Two-Car Autonomous Racing
 
 **National Taiwan University · Department of Mechanical Engineering**
@@ -6,7 +8,9 @@
 
 ![The two F1TENTH cars on the indoor course](docs/media/cars.jpg)
 
-[Demo](#real-world-demonstration) · [Results](#key-research-results) · [Architecture](#system-architecture) · [Consoles](#dual-vehicle-graphical-user-interface) · [Teams](#three-team-contributions) · [Archive](#repository-and-research-archive)
+[Demo](#real-world-demonstration) · [Results](#key-research-results) · [Architecture](#system-architecture) · [Consoles](#dual-vehicle-graphical-user-interface) · [Teams](#three-team-contributions) · [Timeline](#research-timeline) · [Archive](#repository-and-research-archive)
+
+</div>
 
 ## Project Overview
 
@@ -28,9 +32,10 @@ The silent clips show the physical cars. The wide view includes a marked 4× seg
 
 ## Key Research Results
 
-- **One shared track reference.** All 500 centerline coordinate pairs matched across the December 10 archives. Different line endings still produced different file IDs.
-- **12 synthetic localization trials.** The study recorded 25,354 transforms. With an initial offset of 500 mm and 10°, final planar error was 11.44 mm in simulation.
-- **132 planning episodes.** Selection time fell from 6.3 to 0.7 ms. The weighted planner completed fewer passes and recorded more collision episodes.
+| One shared track reference | 12 synthetic localization trials | 132 planning episodes |
+| :---: | :---: | :---: |
+| **500 of 500**<br>centerline coordinate pairs matched | **11.44 mm**<br>final planar error in simulation | **6.3 → 0.7 ms**<br>path selection time |
+| Compared across the December 10 archives. Different line endings still produced different file IDs. | The study recorded 25,354 transforms. The initial offset was 500 mm and 10°. | The weighted planner completed fewer passes and recorded more collision episodes. |
 
 ## System Architecture
 
@@ -91,20 +96,60 @@ Without the episode ledger, we cannot calculate a paired success rate or establi
 
 ## Research Timeline
 
-- **October** · Restored sensor streams, compared two speed estimates and assembled the second car.
-- **November** · Diagnosed map mismatch, tested frozen-map initialization and moved passing decisions from simulation into ROS 2.
-- **December 3–10** · Verified bidirectional reception, brought shared-map monitoring into the field and demonstrated autonomous driving and overtaking.
-- **December 13–15** · Compared planners offline and documented both final consoles, including lead-route previews and rear-car planning diagnostics.
-- **December 17** · Consolidated the technical record and distinguished the demonstration from the later software snapshots.
+| Period | Milestone |
+| :--- | :--- |
+| **October** | Restored sensor streams, compared two speed estimates and assembled the second car. |
+| **November** | Diagnosed map mismatch, tested frozen-map initialization and moved passing decisions from simulation into ROS 2. |
+| **December&nbsp;3–&#8288;10** | Verified bidirectional reception, brought shared-map monitoring into the field and demonstrated autonomous driving and overtaking. |
+| **December&nbsp;13–&#8288;15** | Compared planners offline and documented both final consoles, including lead-route previews and rear-car planning diagnostics. |
+| **December&nbsp;17** | Consolidated the technical record and distinguished the demonstration from the later software snapshots. |
 
 ## Repository and Research Archive
 
 This repository contains the [Chanky workspace](src/car_lead/README.md). The [Yahboom workspace](https://github.com/satellist/20261215__car_final/tree/3330b670845c1ffbf5ada0e94e7f6cc66ab56bad/20261210_car/f1tenth-main) remains separate.
 
-- [Ten weekly journals and patches](docs/research/README.md) · [Final Semester Research Journal](docs/research/2026-12-17-final-semester-journal.pdf)
-- [Team synthesis](docs/research/2026-fall-technical-summary.md) · [Data, tests and media](docs/SHOWCASE_EVIDENCE.md) · [Checksums](docs/research/evidence/manifest.csv)
-- [Version record](VERSION_RECORD.md) · [Changelog](CHANGELOG.md) · [Release notes](docs/releases/v1.0.0-fall2026.md) · [Licensing and reuse](LICENSE.md)
-- [Engineering diagram](docs/assets/f1tenth-architecture.png) · [Lab operations](docs/OPERATIONS.md) · [Original engineering README](https://github.com/YatmingLuk/F1-Tenth/blob/a88f51e0521eefe687f385516ef5567198722ed1/README.md)
+| Record | Contents |
+| :--- | :--- |
+| **Journals** | [Ten weekly journals and patches](docs/research/README.md) · [Final Semester Research Journal](docs/research/2026-12-17-final-semester-journal.pdf) |
+| **Evidence** | [Team synthesis](docs/research/2026-fall-technical-summary.md) · [Data, tests and media](docs/SHOWCASE_EVIDENCE.md) · [Checksums](docs/research/evidence/manifest.csv) |
+| **Versions** | [Version record](VERSION_RECORD.md) · [Changelog](CHANGELOG.md) · [Release notes](docs/releases/v1.0.0-fall2026.md) · [Licensing and reuse](LICENSE.md) |
+| **Engineering** | [Engineering diagram](docs/assets/f1tenth-architecture.png) · [Lab operations](docs/OPERATIONS.md) · [Original engineering README](https://github.com/YatmingLuk/F1-Tenth/blob/a88f51e0521eefe687f385516ef5567198722ed1/README.md) |
+
+<details>
+<summary><b>ROS 2 packages in this workspace</b></summary>
+
+<br>
+
+| Package | Role |
+| :--- | :--- |
+| [`car_console`](src/car_console) | PyQt console that starts the sensors, localizes on the shared map and opens the two-car link. It launches existing programs and holds no control logic. |
+| [`car_lead`](src/car_lead) | Safety arbitration and two-car coordination for the lead car: enable switch, watchdog, speed policy and status broadcast. |
+| [`car_relocalize`](src/car_relocalize) | Global relocalization from a single LiDAR scan, handed to Cartographer as the starting pose. |
+| [`car_v2v`](src/car_v2v) | ESP32-C3 and ESP-NOW link carrying position, speed, track progress and overtaking negotiation state. |
+| [`car_control`](src/car_control) | Waypoint logging, Pure Pursuit path tracking and an Ackermann-to-VESC bridge. |
+| [`map_to_centerline`](src/map_to_centerline) | Centerline extraction from an occupancy map and waypoint export. |
+| [`vehicle_state_estimator`](src/vehicle_state_estimator) | Planar vehicle motion estimated from Cartographer TF poses. |
+| [`my_cartographer_config`](src/my_cartographer_config) | Cartographer 2D mapping and frozen-map localization configuration for the Hokuyo sensor. |
+| [`my_robot_bringup`](src/my_robot_bringup) | Launch files for the VESC driver, Hokuyo scanner and static transforms. |
+| [`vesc`](src/vesc) | Third-party VESC driver suite from the F1TENTH Foundation under BSD 3-Clause. |
+| [`transport_drivers`](src/transport_drivers) | Third-party ROS 2 transport drivers under Apache License 2.0. |
+
+</details>
+
+<details>
+<summary><b>Build and open the Chanky console</b></summary>
+
+<br>
+
+The launcher expects ROS 2 Humble, PyQt5, pyserial and a display on the vehicle computer.
+
+```bash
+./start_console.sh --build   # colcon build, then ros2 run car_console car_console
+```
+
+[Console guide](src/car_console/README.md) (Traditional Chinese) · [Step-by-step lab operations](docs/OPERATIONS.md)
+
+</details>
 
 ## Contributors
 
