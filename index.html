@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>F1TENTH two-car autonomous racing</title>
+<title>PASS: Planning and State Sharing for Two-Car Autonomous Overtaking</title>
 <meta name="author" content="Yiming Lu, Kai-Sheng Wei, Han Zheng, Yi-Hsing Chen, Chen-Shuo Hsu, Yun Hung, Chen Pin Jui">
 <meta name="description" content="Two 1/10-scale cars on an indoor track: Cartographer localization, ESP-NOW state sharing and Frenet path planning on ROS 2. Demonstration, results, field record and limitations.">
-<meta property="og:title" content="F1TENTH two-car autonomous racing">
+<meta property="og:title" content="PASS: Planning and State Sharing for Two-Car Autonomous Overtaking">
 <meta property="og:description" content="Can a faster car decide when to follow, where to pass and when to return to the racing line?">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://yatmingluk.github.io/F1-Tenth/assets/social-preview.jpg">
@@ -76,6 +76,7 @@ header .follow-car { color: var(--follow-field); }
 /* hero, on the open field */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px 56px; align-items: start; padding-block: clamp(20px, 4vw, 40px) clamp(36px, 6vw, 60px); }
 .hero h1 { grid-column: 1 / -1; max-width: 17em; font-size: clamp(2.5rem, 5.4vw, 4.25rem); line-height: 1; letter-spacing: -.004em; }
+.hero .paper { grid-column: 1 / -1; margin-bottom: -14px; max-width: 30em; font: 600 clamp(1.25rem, 2.2vw, 1.75rem)/1.15 var(--display); letter-spacing: .01em; color: var(--ink); }
 .hero .sub { max-width: 32em; font-size: 1.1875rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 9px 20px; border: 2px solid var(--ink); border-radius: 4px; font: 600 1.0625rem/1.2 var(--body); text-decoration: none; color: var(--ink); background: transparent; }
@@ -194,6 +195,7 @@ footer a { color: var(--ink); }
   </div>
 
   <div class="hero" id="top">
+    <p class="paper">PASS: Planning and State Sharing for Two-Car Autonomous Overtaking</p>
     <h1>Can a faster car decide when to follow, where to pass and when to return to the racing line?</h1>
     <div class="byline">
       <ul aria-label="Authors">
@@ -206,7 +208,7 @@ footer a { color: var(--ink); }
       <div class="actions">
         <a class="btn primary" href="#demo">Watch the pass</a>
         <a class="btn" href="https://github.com/YatmingLuk/F1-Tenth">Read the code</a>
-        <a class="btn" href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/2026-12-17-final-semester-journal.pdf">Open the final journal</a>
+        <a class="btn" href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/2026-12-18-joint-final-journal.pdf">Read the final report</a>
       </div>
     </div>
     <figure class="map">
@@ -372,7 +374,7 @@ footer a { color: var(--ink); }
     <h2 id="h-archive">Repository and research archive</h2>
     <p class="prose">The repository contains the <a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/src/car_lead/README.md"><span class="lead-car">Chanky</span> workspace</a>. The <a href="https://github.com/satellist/20261215__car_final/tree/3330b670845c1ffbf5ada0e94e7f6cc66ab56bad/20261210_car/f1tenth-main"><span class="follow-car">Yahboom</span> workspace</a> remains separate.</p>
     <ul class="archive">
-      <li><b>Journals</b><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/README.md">Ten weekly journals and patches</a></span><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/2026-12-17-final-semester-journal.pdf">Final semester research journal</a></span></li>
+      <li><b>Journals</b><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/README.md">Ten weekly journals and patches</a></span><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/2026-12-18-joint-final-journal.pdf">Final project report</a></span><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/2026-12-17-final-semester-journal.pdf">Sensing team journal</a></span></li>
       <li><b>Evidence</b><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/2026-fall-technical-summary.md">Team synthesis</a></span><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/SHOWCASE_EVIDENCE.md">Data, tests and media</a></span><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/evidence/manifest.csv">Checksums</a></span></li>
       <li><b>Versions</b><span><a href="https://github.com/YatmingLuk/F1-Tenth/releases/tag/v1.0.0-fall2026">Release v1.0.0-fall2026</a></span><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/VERSION_RECORD.md">Version record</a></span><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/CHANGELOG.md">Changelog</a></span></li>
       <li><b>Engineering</b><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/OPERATIONS.md">Lab operations</a></span><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/assets/f1tenth-architecture.png">Engineering diagram</a></span></li>
