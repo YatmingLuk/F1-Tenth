@@ -18,7 +18,7 @@ Checksums cover file bytes. For existing Git records the index uses the stored b
 | Sensing deck, 10 slides | Standalone sensing presentation, retained offline. Separate control and planning decks and signed individual reports were unavailable. |
 | Embedded media | Slide 36 is a historical simulation replay retained offline. Slides 38, 39 and 42 contain the [three physical track demos](#track-footage). |
 | [Final sensing journal](research/2026-12-17-final-semester-journal.pdf) | Pages 2–5 cover measurements, pp. 6–7 cover the displays and archived software, and pp. 8–9 cover outcomes and sources. |
-| [Joint final report](research/2026-12-18-joint-final-journal.pdf) | Fifteen pages in paper form on the three workstreams and the track experiment. A retrospective synthesis of the records in this register, with no new tests. It reuses the media listed below, adds one redrawn decision diagram and cites seven external references. |
+| [Joint final report](research/joint-final-journal.pdf) | Fifteen pages in paper form on the three workstreams and the track experiment. A retrospective synthesis of the records in this register, with no new tests. It reuses the media listed below, adds one redrawn decision diagram and cites seven external references. |
 
 ## Offline checks
 
