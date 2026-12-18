@@ -1,9 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="168" height="24" viewBox="0 0 168 24" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="24" viewBox="0 0 164 24" role="img">
   <title>Release · v1.0.0-fall2026</title>
-  <rect width="168" height="24" fill="#0c243d"/>
-  <rect x="64" width="104" height="24" fill="#00777c"/>
-  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="white" text-anchor="middle">
-    <text x="32" y="16.4" font-weight="700">Release</text>
-    <text x="116" y="16.4">v1.0.0-fall2026</text>
+  <clipPath id="c"><rect width="164" height="24" rx="6"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect width="65" height="24" fill="#465f73"/>
+    <rect x="65" width="99" height="24" fill="#18558a"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle">
+    <text x="32.5" y="16.4" font-weight="700" fill="#ffffff">Release</text>
+    <text x="114.5" y="16.4" fill="#ffffff">v1.0.0-fall2026</text>
   </g>
 </svg>
