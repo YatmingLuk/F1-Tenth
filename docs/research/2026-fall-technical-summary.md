@@ -1,6 +1,6 @@
 # Fall 2026 · From one car to a shared track
 
-[Project](../../README.md) · [Evidence](../SHOWCASE_EVIDENCE.md) · [Version history](../../VERSION_RECORD.md)
+[Project](../../README.md) · [Joint final report](2026-12-18-joint-final-journal.pdf) · [Evidence](../SHOWCASE_EVIDENCE.md) · [Version history](../../VERSION_RECORD.md)
 
 ## Team records
 

@@ -6,7 +6,7 @@ Checksums cover file bytes. For existing Git records the index uses the stored b
 
 ## Data availability
 
-- **Available source material.** The repository preserves ten weekly PDFs. The team also supplied the original final journal, two full console screenshots, the joint presentation with four embedded clips and a separate sensing deck. Source files held offline have hashes in the [index](research/evidence/manifest.csv). The public final journal is a reading edition.
+- **Available source material.** The repository preserves ten weekly PDFs. The team also supplied the original final journal, two full console screenshots, the joint presentation with four embedded clips and a separate sensing deck. Source files held offline have hashes in the [index](research/evidence/manifest.csv). The public sensing journal is a reading edition.
 - **Derived evidence.** The November CSV transcribes rounded condition summaries. The field CSV collates observations from dated records. The December 10 file comparison comes from direct byte and coordinate checks on both archives. The December 13 table preserves the reported totals. The chart uses those three rows.
 - **Unavailable for independent replay.** The original 12 reports and 25,354 TF entries, synchronized ground truth, packet timestamp definitions, complete episode ledger, 17 field bags and successful deployment IDs have not been recovered.
 
@@ -18,6 +18,7 @@ Checksums cover file bytes. For existing Git records the index uses the stored b
 | Sensing deck, 10 slides | Standalone sensing presentation, retained offline. Separate control and planning decks and signed individual reports were unavailable. |
 | Embedded media | Slide 36 is a historical simulation replay retained offline. Slides 38, 39 and 42 contain the [three physical track demos](#track-footage). |
 | [Final sensing journal](research/2026-12-17-final-semester-journal.pdf) | Pages 2–5 cover measurements, pp. 6–7 cover the displays and archived software, and pp. 8–9 cover outcomes and sources. |
+| [Joint final report](research/2026-12-18-joint-final-journal.pdf) | Fifteen pages in paper form on the three workstreams and the track experiment. A retrospective synthesis of the records in this register, with no new tests. It reuses the media listed below, adds one redrawn decision diagram and cites seven external references. |
 
 ## Offline checks
 

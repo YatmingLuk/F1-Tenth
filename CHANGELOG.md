@@ -9,6 +9,10 @@ Entries distinguish the code on F1-Tenth's main branch from changes in the two v
 - The [licensing guide](LICENSE.md) records package terms, firmware notices and media rights. Four packages now explicitly record the lack of a confirmed license. The VESC documentation uses a local license badge in place of an unavailable upstream CI badge.
 - The [offline checks](docs/SHOWCASE_EVIDENCE.md#offline-checks) cover seven test files and four evidence tables. Vehicle behavior, firmware, launch files, calibration and ROS package versions are unchanged from the Chanky integration.
 
+## 2026-12-18 | Joint final report
+
+The [joint final report](docs/research/2026-12-18-joint-final-journal.pdf), *PASS: Planning and State Sharing for Two-Car Autonomous Overtaking*, presents the perception, control and planning workstreams and the track experiment as one paper. It replaces the sensing-team journal as the final document linked from the portfolio. The [sensing journal](docs/research/2026-12-17-final-semester-journal.pdf) stays in the archive. No code, launch file or calibration value changed.
+
 ## 2026-12-17 | Semester archive
 
 The [team synthesis](docs/research/2026-fall-technical-summary.md) and [evidence register](docs/SHOWCASE_EVIDENCE.md) connect the final sensing journal with the control and planning presentations. The archive separates field reports, simulation and repository history.
