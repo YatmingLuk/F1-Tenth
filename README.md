@@ -1,28 +1,24 @@
+<h1 align="center"><a href="https://yatmingluk.github.io/F1-Tenth/"><img src="docs/media/banner.svg" width="100%" alt="F1TENTH · Two-Car Autonomous Racing. SOLab, Department of Mechanical Engineering, National Taiwan University."></a></h1>
+
 <div align="center">
 
-# F1TENTH · Two-Car Autonomous Racing
+Yiming Lu, Kai-Sheng Wei, Han Zheng, Yi-Hsing Chen, Chen-Shuo Hsu, Yun Hung, Chen Pin Jui
 
-**National Taiwan University · Department of Mechanical Engineering**
+**[Project page](https://yatmingluk.github.io/F1-Tenth/)** · [Demo](#demonstration) · [Results](#key-results) · [System](#system) · [Consoles](#consoles) · [Field record](#field-record) · [Run it](#build-and-run) · [Archive](#research-archive)
 
 [![Release v1.0.0-fall2026](docs/media/badge-release.svg)](https://github.com/YatmingLuk/F1-Tenth/releases/tag/v1.0.0-fall2026) ![ROS 2 Humble](docs/media/badge-ros.svg) ![Cartographer SLAM](docs/media/badge-slam.svg) ![ESP-NOW V2V](docs/media/badge-v2v.svg) ![Frenet planning](docs/media/badge-path.svg)
 
-![The two F1TENTH cars on the indoor course](docs/media/cars.jpg)
-
-[Demo](#real-world-demonstration) · [Results](#key-research-results) · [Architecture](#system-architecture) · [Consoles](#dual-vehicle-graphical-user-interface) · [Teams](#three-team-contributions) · [Timeline](#research-timeline) · [Archive](#repository-and-research-archive)
-
 </div>
-
-## Project Overview
 
 **Can a faster car decide when to follow, where to pass and when to return to the racing line?** Three teams built a two-car experiment on an indoor track. Chanky set the pace. Yahboom used the lead car’s radio messages to predict its motion and compare alternative paths.
 
-## Real-World Demonstration
-
-On **December 10**, the team reported autonomous driving on both cars and a completed overtake. The final presentation describes Yahboom returning to the centerline without contact. A later moving-lead test exposed how hard it was to repeat that maneuver.
+## Demonstration
 
 [![At 2× speed, the car marked in cyan closes the gap, passes on the outside and pulls ahead. Select for the full MP4.](docs/media/outside-pass.webp)](docs/media/track-demo-39.mp4?raw=true)
 
 **Outside pass.** *The car marked in cyan takes the lead (00:25.5–00:43.5, 2× speed).*
+
+On **December 10**, the team reported autonomous driving on both cars and a completed overtake. The final presentation describes Yahboom returning to the centerline without contact. A later moving-lead test exposed how hard it was to repeat that maneuver.
 
 **Download the track demos** · [Short run · 0:30](docs/media/track-demo-38.mp4?raw=true) · [Extended run · 1:20](docs/media/track-demo-39.mp4?raw=true) · [Wide view · 1:36](docs/media/track-demo-42.mp4?raw=true)
 
@@ -30,18 +26,26 @@ The silent clips show the physical cars. The wide view includes a marked 4× seg
 
 [December 10 field record](docs/research/2026-12-10-research-journal.md) · [December 15 field excerpts](docs/research/2026-12-15-research-journal.md#yahboom-rear-car-experiment)
 
-## Key Research Results
+## Key Results
 
 | One shared track reference | 12 synthetic localization trials | 132 planning episodes |
 | :---: | :---: | :---: |
 | **500 of 500**<br>centerline coordinate pairs matched | **11.44 mm**<br>final planar error in simulation | **6.3 → 0.7 ms**<br>path selection time |
 | Compared across the December 10 archives. Different line endings still produced different file IDs. | The study recorded 25,354 transforms. The initial offset was 500 mm and 10°. | The weighted planner completed fewer passes and recorded more collision episodes. |
 
-## System Architecture
+![Earlier and weighted policy results. Time fell from 6.3 to 0.7 ms, passes from 10 to 4, and collision episodes rose from 10 to 14.](docs/media/planning-comparison.svg)
+
+*Figure 1. Offline planning results across 132 episodes. Each successful pass counts as one event. An episode counts once even if it includes multiple collisions.*
+
+Without the episode ledger, we cannot calculate a paired success rate or establish why the outcomes changed.
+
+[Planning analysis](docs/planning/README.md) · [Reported totals](docs/research/evidence/2026-12-13-reported-simulation-summary.csv)
+
+## System
 
 ![A shared map and ESP-NOW link connect two ROS 2 systems, each with a dedicated console and driving role](docs/media/vehicle-architecture.svg)
 
-*Figure 1. Each Jetson runs its own ROS 2 graph and controls its own vehicle. The cars share a track reference and exchange state over ESP-NOW. The track, vehicle positions and candidate paths are schematic.*
+*Figure 2. Each Jetson runs its own ROS 2 graph and controls its own vehicle. The cars share a track reference and exchange state over ESP-NOW. The track, vehicle positions and candidate paths are schematic.*
 
 ### Key Features
 
@@ -49,7 +53,16 @@ The silent clips show the physical cars. The wide view includes a marked 4× seg
 - **Coordination** exchanges pose, speed and track progress along with validity flags so each car can interpret its peer’s state.
 - **Two graphical consoles** bring the map, peer position, diagnostics and role-specific tools into a single view on each vehicle.
 
-## Dual-Vehicle Graphical User Interface
+| [Perception](docs/perception/README.md) | [Control](docs/control/README.md) | [Planning](docs/planning/README.md) |
+| :--- | :--- | :--- |
+| <img src="docs/media/lidar_map_comparison.jpg" width="250" alt="November 26 LiDAR endpoints compared with the older map"> | <img src="docs/media/prediction.png" width="250" alt="Control team’s diagram of a received pose and the projected vehicle position during a delay"> | <img src="docs/media/paths.png" width="250" alt="Five Frenet paths around the lead car, with the outer left candidate C5 selected"> |
+| Diagnosed frame errors, estimated motion, established the shared map and checked pose quality. | Integrated chassis electronics, path tracking, bidirectional communication and delay compensation. | Generated candidate paths, screened for collisions and compared overtaking policies. |
+
+*Left: November 26 LiDAR endpoints compared with the older map. Center: joint presentation, slide 22. The dashed pose illustrates the last observation. The solid pose is the projected position. Right: slide 28 shows C5 selected on the left of the orange lead vehicle. This is a simulation illustration.*
+
+The consoles and track demonstration brought all three streams together. [Team records and attribution](docs/research/2026-fall-technical-summary.md#team-records)
+
+## Consoles
 
 The team moved from separate ROS 2 terminals to two integrated PyQt consoles. Operators could compare the local pose and peer marker against the centerline, inspect automatic relocalization and trace warnings in the same window.
 
@@ -66,17 +79,7 @@ The team moved from separate ROS 2 terminals to two integrated PyQt consoles. Op
 
 [Explore both interfaces and their data sources](docs/gui/README.md)
 
-## Three-Team Contributions
-
-- **[Perception](docs/perception/README.md)** · Diagnosed frame errors, estimated motion, established the shared map and checked pose quality.
-- **[Control](docs/control/README.md)** · Integrated chassis electronics, path tracking, bidirectional communication and delay compensation.
-- **[Planning](docs/planning/README.md)** · Generated candidate paths, screened for collisions and compared overtaking policies.
-
-The consoles and track demonstration brought all three streams together. [Team records and attribution](docs/research/2026-fall-technical-summary.md#team-records)
-
-## Experimental Results
-
-### From sensor checks to the track
+## Field Record
 
 - **[October sensor checks](docs/research/2026-10-01-research-journal.pdf)** · Chanky’s LiDAR recovered to about 10 Hz after removing a duplicate driver. The IMU ran at about 50 Hz.
 - **[November static scan](docs/research/2026-11-27-research-journal.md)** · 232 of 546 endpoints fell in unknown regions of an older map. Two plausible fits were 2.85 m apart.
@@ -84,17 +87,10 @@ The consoles and track demonstration brought all three streams together. [Team r
 - **[December 10 relocalization](docs/research/2026-12-10-research-journal.md)** · The archive reports a 0.99 scan agreement score. Physical position error remains unmeasured.
 - **[December 15 field excerpts](docs/research/2026-12-15-research-journal.md)** · Five changes of order in 93 s with a nearly stationary lead, one during startup. **Zero passes in 121 s** behind a lead moving at about 0.65 m/s.
 
-### Faster selection, fewer passes
+<details>
+<summary><b>Research timeline</b></summary>
 
-![Earlier and weighted policy results. Time fell from 6.3 to 0.7 ms, passes from 10 to 4, and collision episodes rose from 10 to 14.](docs/media/planning-comparison.svg)
-
-*Figure 2. Offline planning results across 132 episodes. Each successful pass counts as one event. An episode counts once even if it includes multiple collisions.*
-
-Without the episode ledger, we cannot calculate a paired success rate or establish why the outcomes changed.
-
-[Planning analysis](docs/planning/README.md) · [Reported totals](docs/research/evidence/2026-12-13-reported-simulation-summary.csv)
-
-## Research Timeline
+<br>
 
 | Period | Milestone |
 | :--- | :--- |
@@ -104,16 +100,17 @@ Without the episode ledger, we cannot calculate a paired success rate or establi
 | **December&nbsp;13–&#8288;15** | Compared planners offline and documented both final consoles, including lead-route previews and rear-car planning diagnostics. |
 | **December&nbsp;17** | Consolidated the technical record and distinguished the demonstration from the later software snapshots. |
 
-## Repository and Research Archive
+</details>
 
-This repository contains the [Chanky workspace](src/car_lead/README.md). The [Yahboom workspace](https://github.com/satellist/20261215__car_final/tree/3330b670845c1ffbf5ada0e94e7f6cc66ab56bad/20261210_car/f1tenth-main) remains separate.
+## Build and Run
 
-| Record | Contents |
-| :--- | :--- |
-| **Journals** | [Ten weekly journals and patches](docs/research/README.md) · [Final Semester Research Journal](docs/research/2026-12-17-final-semester-journal.pdf) |
-| **Evidence** | [Team synthesis](docs/research/2026-fall-technical-summary.md) · [Data, tests and media](docs/SHOWCASE_EVIDENCE.md) · [Checksums](docs/research/evidence/manifest.csv) |
-| **Versions** | [Version record](VERSION_RECORD.md) · [Changelog](CHANGELOG.md) · [Release notes](docs/releases/v1.0.0-fall2026.md) · [Licensing and reuse](LICENSE.md) |
-| **Engineering** | [Engineering diagram](docs/assets/f1tenth-architecture.png) · [Lab operations](docs/OPERATIONS.md) · [Original engineering README](https://github.com/YatmingLuk/F1-Tenth/blob/a88f51e0521eefe687f385516ef5567198722ed1/README.md) |
+The launcher expects ROS 2 Humble, PyQt5, pyserial and a display on the vehicle computer.
+
+```bash
+./start_console.sh --build   # colcon build, then ros2 run car_console car_console
+```
+
+[Console guide](src/car_console/README.md) (Traditional Chinese) · [Step-by-step lab operations](docs/OPERATIONS.md)
 
 <details>
 <summary><b>ROS 2 packages in this workspace</b></summary>
@@ -136,27 +133,21 @@ This repository contains the [Chanky workspace](src/car_lead/README.md). The [Ya
 
 </details>
 
-<details>
-<summary><b>Build and open the Chanky console</b></summary>
+## Research Archive
 
-<br>
+This repository contains the [Chanky workspace](src/car_lead/README.md). The [Yahboom workspace](https://github.com/satellist/20261215__car_final/tree/3330b670845c1ffbf5ada0e94e7f6cc66ab56bad/20261210_car/f1tenth-main) remains separate.
 
-The launcher expects ROS 2 Humble, PyQt5, pyserial and a display on the vehicle computer.
-
-```bash
-./start_console.sh --build   # colcon build, then ros2 run car_console car_console
-```
-
-[Console guide](src/car_console/README.md) (Traditional Chinese) · [Step-by-step lab operations](docs/OPERATIONS.md)
-
-</details>
-
-## Contributors
-
-SOLab, Department of Mechanical Engineering, National Taiwan University
+| Record | Contents |
+| :--- | :--- |
+| **Journals** | [Ten weekly journals and patches](docs/research/README.md) · [Final Semester Research Journal](docs/research/2026-12-17-final-semester-journal.pdf) |
+| **Evidence** | [Team synthesis](docs/research/2026-fall-technical-summary.md) · [Data, tests and media](docs/SHOWCASE_EVIDENCE.md) · [Checksums](docs/research/evidence/manifest.csv) |
+| **Versions** | [Version record](VERSION_RECORD.md) · [Changelog](CHANGELOG.md) · [Release notes](docs/releases/v1.0.0-fall2026.md) · [Licensing and reuse](LICENSE.md) |
+| **Engineering** | [Engineering diagram](docs/assets/f1tenth-architecture.png) · [Lab operations](docs/OPERATIONS.md) · [Original engineering README](https://github.com/YatmingLuk/F1-Tenth/blob/a88f51e0521eefe687f385516ef5567198722ed1/README.md) |
 
 ## Limitations
 
 The project lacks independent pose and speed ground truth, a measured radio loss distribution and enough matched trials to establish passing reliability. The team has yet to identify the exact software revisions used in the successful run. The December 15 screenshots document the interfaces at that time. They cannot verify the deployment used on December 10.
 
-[Back to overview](#project-overview)
+## Credits
+
+SOLab, Department of Mechanical Engineering, National Taiwan University
