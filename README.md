@@ -55,10 +55,10 @@ Without the episode ledger, we cannot calculate a paired success rate or establi
 
 | [Perception](docs/perception/README.md) | [Control](docs/control/README.md) | [Planning](docs/planning/README.md) |
 | :--- | :--- | :--- |
-| <img src="docs/media/lidar_map_comparison.jpg" width="250" alt="November 26 LiDAR endpoints compared with the older map"> | <img src="docs/media/prediction.png" width="250" alt="Control team’s diagram of a received pose and the projected vehicle position during a delay"> | <img src="docs/media/paths.png" width="250" alt="Five Frenet paths around the lead car, with the outer left candidate C5 selected"> |
+| <img src="docs/media/lidar_map_comparison.jpg" width="250" alt="November 26 LiDAR endpoints compared with the older map"> | <img src="docs/media/prediction.png" width="250" alt="Control team’s diagram of a received pose and the projected vehicle position during a delay"> | <img src="docs/media/candidate-paths.svg" width="250" alt="Schematic of five candidate paths, C1 to C5, from the following car past the lead car, with the outer left path C5 selected"> |
 | Diagnosed frame errors, estimated motion, established the shared map and checked pose quality. | Integrated chassis electronics, path tracking, bidirectional communication and delay compensation. | Generated candidate paths, screened for collisions and compared overtaking policies. |
 
-*Left: November 26 LiDAR endpoints compared with the older map. Center: joint presentation, slide 22. The dashed pose illustrates the last observation. The solid pose is the projected position. Right: slide 28 shows C5 selected on the left of the orange lead vehicle. This is a simulation illustration.*
+*Left: November 26 LiDAR endpoints compared with the older map. Center: joint presentation, slide 22. The dashed pose illustrates the last observation. The solid pose is the projected position. Right: five candidate paths in the simulator, with C5 selected on the left of the lead car. Schematic redrawn from slide 28, as in the final report.*
 
 The consoles and track demonstration brought all three streams together. [Team records and attribution](docs/research/2026-fall-technical-summary.md#team-records)
 

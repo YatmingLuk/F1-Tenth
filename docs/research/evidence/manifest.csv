@@ -29,9 +29,9 @@ docs/research/2026-fall-technical-summary.md,2026-12-18,portfolio-v13,Final jour
 docs/research/2026-12-15-research-journal.md,2026-12-17,portfolio-v2,Final journal / joint presentation / pinned snapshots,See evidence register and version record,5399,ce8eb63407d5f45df96d5d510f5f95981a7e108cdff613d3c1e91808be9e9bb9
 CHANGELOG.md,2026-12-18,portfolio-v13,Final journal / joint presentation / pinned snapshots,See evidence register and version record,6001,32e6b0d85c201c1d36f1b26c2e60524fe5c1fea657b737895780c58117650d5e
 VERSION_RECORD.md,2026-12-17,portfolio-v8,Final journal / joint presentation / pinned snapshots,See evidence register and version record,8115,3cba5477d2a2540b8c9ebcb5a4fc642668f1859e00344ab0917f00bf070dbec3
-docs/SHOWCASE_EVIDENCE.md,2026-12-18,portfolio-v13,Final journal / joint presentation / pinned snapshots,See evidence register and version record,10788,6ef0f5625e7cf37cb2b6274838fa85258f45c1490ba53f2551cdfac05166d422
+docs/SHOWCASE_EVIDENCE.md,2026-12-18,portfolio-v14,Final journal / joint presentation / pinned snapshots,See evidence register and version record,11067,49bbed2c4baa7e3d2a1d9cb439006b97d7bd0a53abeb8352ccf127d1876ee151
 docs/research/README.md,2026-12-18,portfolio-v13,Final journal / joint presentation / pinned snapshots,See evidence register and version record,4639,36ee4c6f34aad70fab8827249da69c87a4c3f5935e651ec9217294d555964830
-README.md,2026-12-18,portfolio-v13,Final journal / joint presentation / pinned snapshots,See evidence register and version record,12202,229e7915485d8ef493751dff588e33bd7593af2c4507f472163e4152c951ec01
+README.md,2026-12-18,portfolio-v14,Final journal / joint presentation / pinned snapshots,See evidence register and version record,12295,d3883a7820174cc299949e7c663d954f417262c16cb8325db061a596eb7cd529
 docs/research/evidence/check_tables.py,2026-12-17,portfolio-v2,Offline data audit,See evidence register and version record,2353,2244e1a33fdeddf7cf69381f531e659814b2e4813224c413c0e1a119bfe8403c
 docs/research/evidence/2026-12-10-map-comparison.csv,2026-12-10,joint@86e735f,two original vehicle archives,bytes and file identifiers / session 1737,1025,e3dfb18e74469f7bb91670cd6c3dc885a0071109adaa434819658a48640379be
 docs/research/evidence/2026-12-13-reported-simulation-summary.csv,2026-12-13,Chanky@8591712,root README table / same CSV as 19e0af2,"ms, overtakes, collision episodes / 132 total",303,ef14d05a87dc1513d662d5b58e0f403e53bfca41d7f82ca381fc6d4d575a907b
@@ -43,6 +43,7 @@ docs/media/badge-ros.svg,2026-12-18,portfolio-v11,project architecture and stack
 docs/media/badge-slam.svg,2026-12-18,portfolio-v11,project architecture and stack,schematic or label,577,cdcd8c9b42880ca8e11ebefd8e571704b518ec99afc3621dd5d897fb311e0735
 docs/media/badge-v2v.svg,2026-12-18,portfolio-v11,project architecture and stack,schematic or label,567,fb59bd33675cf4a3b52731e0760899c4f49bc9115e4a03d7f095db35df5c7612
 docs/media/banner.svg,2026-12-18,portfolio-v12,project architecture and stack,schematic or label,154799,7b1a37f23fdf3444b4815ce789c3427fa89acf20ac6f647b67e9bd789f8defef
+docs/media/candidate-paths.svg,2026-12-18,portfolio-v14,joint presentation slide 28 / joint final report Fig. 5,schematic or label,36253,c77f68a8f0fbac5ef52d6dcdae717ec107f30b6dbd518c2816fe7a5fd7ed7d5f
 docs/media/cars.jpg,unknown,joint presentation 42 slides,slide 2 / image4.jpg,physical vehicles,1114887,acabfabe0c33b7952a6bf193bd3fbfe809f47d5da2d6091a8408754b62465e97
 docs/media/vehicle-architecture.svg,2026-12-17,portfolio-v3,project architecture and stack,schematic or label,10575,500c25bb9981ea1baf70623916b12f069b364bee415dbf4f671ff176e4e9c44f
 docs/media/dual_vehicle_map.jpg,2026-12-15,showcase draft ZIP,final journal p. 6,two console crops,114227,059fb8e9eab963d7666b721f4ae092b7f7b60a44b806d5ab09e347f7e403f1e0
