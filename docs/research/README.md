@@ -6,7 +6,8 @@ This directory stores the weekly research record in a predictable, date-first fo
 
 [Portfolio](../../README.md) · [Team summaries](2026-fall-technical-summary.md) · [Version record](../../VERSION_RECORD.md) · [Evidence and charts](../SHOWCASE_EVIDENCE.md)
 
-- **December 17** · [Final Semester Research Journal](2026-12-17-final-semester-journal.pdf), sensing team reading edition with map-only console views.
+- **December 18** · [Final project report](2026-12-18-joint-final-journal.pdf), joint paper of the perception, control and planning workstreams and the track experiment.
+- **December 17** · [Sensing team final journal](2026-12-17-final-semester-journal.pdf), reading edition with map-only console views.
 - **December 15** · [Vehicle snapshots and offline comparison](2026-12-15-research-journal.md), including the moving-lead case and failed checks.
 - **December 13** · [Offline planning comparison](evidence/2026-12-13-reported-simulation-summary.csv), reported totals across 132 episodes.
 - **Track demos** · [Three recordings and source notes](../SHOWCASE_EVIDENCE.md#track-footage), with no confirmed run dates.
