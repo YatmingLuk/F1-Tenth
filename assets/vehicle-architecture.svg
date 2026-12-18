@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="593" viewBox="0 0 1000 593" role="img" aria-labelledby="title desc" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="title">Shared track reference, local state estimation and two independent ROS 2 graphs</title>
+<desc id="desc">Illustrative vehicle positions and paths. Chanky estimates pose with Cartographer. Two Jetsons exchange state over ESP-NOW. Chanky follows a reference while Yahboom compares passing paths. Each has its own monitoring console.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, Helvetica, Liberation Sans, sans-serif" fill="#162d43">
+<text x="25" y="41" text-anchor="start" font-size="29" fill="#162d43" font-weight="700">a</text>
+<text x="57" y="41" text-anchor="start" font-size="24" fill="#162d43" font-weight="700">Shared track reference</text>
+<text x="366" y="41" text-anchor="start" font-size="29" fill="#162d43" font-weight="700">b</text>
+<text x="398" y="41" text-anchor="start" font-size="24" fill="#162d43" font-weight="700">State estimation on Chanky</text>
+<path d="M338 20 V257 M25 275 H975" fill="none" stroke="#b9cad3" stroke-width="1.3"/>
+<path d="M106 91 C55 91 43 126 64 160 C79 185 109 189 140 165 C177 137 190 198 234 194 C291 189 307 91 245 91 Z" fill="none" stroke="#465f73" stroke-width="40"/>
+<path d="M106 91 C55 91 43 126 64 160 C79 185 109 189 140 165 C177 137 190 198 234 194 C291 189 307 91 245 91 Z" fill="none" stroke="#edf3f6" stroke-width="37"/>
+<path d="M106 91 C55 91 43 126 64 160 C79 185 109 189 140 165 C177 137 190 198 234 194 C291 189 307 91 245 91 Z" fill="none" stroke="#647d8d" stroke-width="2" stroke-dasharray="7 5"/>
+<g transform="translate(209 91) rotate(0) scale(1.1)">
+<rect x="-17" y="-13" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="-17" y="7" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="7" y="-13" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="7" y="7" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="-19" y="-9" width="38" height="18" rx="3" fill="#18558a" stroke="white" stroke-width="1.4"/>
+<path fill="white" d="M3 -7 L9 -5 L9 5 L3 7Z M-11 -6 H-8 V6 H-11Z"/>
+<path d="M-19 -11 V11" fill="none" stroke="#162d43" stroke-width="3"/>
+</g>
+<g transform="translate(115 91) rotate(0) scale(1.1)">
+<rect x="-17" y="-13" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="-17" y="7" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="7" y="-13" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="7" y="7" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="-19" y="-9" width="38" height="18" rx="3" fill="#007769" stroke="white" stroke-width="1.4"/>
+<path fill="white" d="M3 -7 L9 -5 L9 5 L3 7Z M-11 -6 H-8 V6 H-11Z"/>
+<path d="M-19 -11 V11" fill="none" stroke="#162d43" stroke-width="3"/>
+</g>
+<path transform="translate(170 91) rotate(0) scale(0.92)" fill="#465f73" d="M0 0 L-11 -5 L-11 5Z"/>
+<path transform="translate(285 141) rotate(102) scale(1)" fill="#465f73" d="M0 0 L-11 -5 L-11 5Z"/>
+<path transform="translate(190 173) rotate(212) scale(1)" fill="#465f73" d="M0 0 L-11 -5 L-11 5Z"/>
+<text x="172" y="249" text-anchor="middle" font-size="20" fill="#465f73" font-weight="400">Session map + centerline</text>
+<rect x="365" y="68" width="148" height="65" rx="4" fill="#eff5f8" stroke="#90a9b8" stroke-width="1.4"/>
+<text x="439.0" y="108" text-anchor="middle" font-size="21" fill="#162d43" font-weight="700">LiDAR + IMU</text>
+<rect x="554" y="68" width="175" height="65" rx="4" fill="#eff5f8" stroke="#90a9b8" stroke-width="1.4"/>
+<text x="641.5" y="108" text-anchor="middle" font-size="21" fill="#162d43" font-weight="700">Cartographer</text>
+<rect x="770" y="68" width="152" height="65" rx="4" fill="#eff5f8" stroke="#90a9b8" stroke-width="1.4"/>
+<text x="846.0" y="108" text-anchor="middle" font-size="21" fill="#162d43" font-weight="700">Map pose</text>
+<path d="M513 100 h34" fill="none" stroke="#162d43" stroke-width="2"/>
+<path transform="translate(553 100) rotate(0) scale(1)" fill="#162d43" d="M0 0 L-11 -5 L-11 5Z"/>
+<path d="M729 100 h34" fill="none" stroke="#162d43" stroke-width="2"/>
+<path transform="translate(769 100) rotate(0) scale(1)" fill="#162d43" d="M0 0 L-11 -5 L-11 5Z"/>
+<path d="M846 133 V159 H507 V181 M846 159 V181" fill="none" stroke="#162d43" stroke-width="1.9"/>
+<path transform="translate(507 186) rotate(90) scale(1)" fill="#162d43" d="M0 0 L-11 -5 L-11 5Z"/>
+<path transform="translate(846 186) rotate(90) scale(1)" fill="#162d43" d="M0 0 L-11 -5 L-11 5Z"/>
+<circle cx="846" cy="159" r="3.5" fill="#162d43"/>
+<text x="507" y="211" text-anchor="middle" font-size="22" fill="#18558a" font-weight="700">Signed speed</text>
+<text x="507" y="241" text-anchor="middle" font-size="20" fill="#465f73" font-weight="400">Velocity along heading</text>
+<text x="846" y="211" text-anchor="middle" font-size="22" fill="#18558a" font-weight="700">Track progress</text>
+<text x="846" y="241" text-anchor="middle" font-size="20" fill="#465f73" font-weight="400">Centerline projection</text>
+<text x="25" y="315" text-anchor="start" font-size="29" fill="#162d43" font-weight="700">c</text>
+<text x="57" y="315" text-anchor="start" font-size="24" fill="#162d43" font-weight="700">Vehicle roles and state exchange</text>
+<path d="M30 337 h316" fill="none" stroke="#18558a" stroke-width="2.6"/>
+<text x="188" y="370" text-anchor="middle" font-size="25" fill="#18558a" font-weight="700">Chanky  ·  Lead</text>
+<path d="M46 420 h284" fill="none" stroke="#a8bac6" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M48 420 H322" fill="none" stroke="#18558a" stroke-width="3"/>
+<path transform="translate(333 420) rotate(0) scale(1.25)" fill="#18558a" d="M0 0 L-11 -5 L-11 5Z"/>
+<g transform="translate(164 420) rotate(0) scale(1)">
+<rect x="-17" y="-13" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="-17" y="7" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="7" y="-13" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="7" y="7" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="-19" y="-9" width="38" height="18" rx="3" fill="#18558a" stroke="white" stroke-width="1.4"/>
+<path fill="white" d="M3 -7 L9 -5 L9 5 L3 7Z M-11 -6 H-8 V6 H-11Z"/>
+<path d="M-19 -11 V11" fill="none" stroke="#162d43" stroke-width="3"/>
+</g>
+<text x="188" y="476" text-anchor="middle" font-size="21" fill="#162d43" font-weight="700">Track the reference path</text>
+<path d="M30 498 h316" fill="none" stroke="#b9cad3" stroke-width="1.3"/>
+<text x="188" y="532" text-anchor="middle" font-size="23" fill="#18558a" font-weight="700" font-family="Consolas, monospace">car_console</text>
+<text x="188" y="562" text-anchor="middle" font-size="20" fill="#465f73" font-weight="400">Pose quality and lead route</text>
+<path d="M654 337 h316" fill="none" stroke="#007769" stroke-width="2.6"/>
+<text x="812" y="370" text-anchor="middle" font-size="25" fill="#007769" font-weight="700">Yahboom  ·  Follower</text>
+<path d="M670 420 h284" fill="none" stroke="#a8bac6" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M672 420 C730 420 740 396 807 396 S895 420 944 420" fill="none" stroke="#007769" stroke-width="3"/>
+<path d="M672 420 C730 420 740 408 807 408 S895 420 944 420" fill="none" stroke="#94bdb9" stroke-width="1.5"/>
+<path d="M672 420 C730 420 740 432 807 432 S895 420 944 420" fill="none" stroke="#94bdb9" stroke-width="1.5"/>
+<path d="M672 420 C730 420 740 444 807 444 S895 420 944 420" fill="none" stroke="#94bdb9" stroke-width="1.5"/>
+<path transform="translate(956 420) rotate(0) scale(1.25)" fill="#007769" d="M0 0 L-11 -5 L-11 5Z"/>
+<g transform="translate(694 420) rotate(0) scale(1)">
+<rect x="-17" y="-13" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="-17" y="7" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="7" y="-13" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="7" y="7" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="-19" y="-9" width="38" height="18" rx="3" fill="#007769" stroke="white" stroke-width="1.4"/>
+<path fill="white" d="M3 -7 L9 -5 L9 5 L3 7Z M-11 -6 H-8 V6 H-11Z"/>
+<path d="M-19 -11 V11" fill="none" stroke="#162d43" stroke-width="3"/>
+</g>
+<g transform="translate(811 420) rotate(0) scale(0.86)">
+<rect x="-17" y="-13" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="-17" y="7" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="7" y="-13" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="7" y="7" width="11" height="6" rx="1.6" fill="#162d43" stroke="none" stroke-width="1.4"/>
+<rect x="-19" y="-9" width="38" height="18" rx="3" fill="#18558a" stroke="white" stroke-width="1.4"/>
+<path fill="white" d="M3 -7 L9 -5 L9 5 L3 7Z M-11 -6 H-8 V6 H-11Z"/>
+<path d="M-19 -11 V11" fill="none" stroke="#162d43" stroke-width="3"/>
+</g>
+<text x="812" y="476" text-anchor="middle" font-size="21" fill="#162d43" font-weight="700">Follow, pass or return</text>
+<path d="M654 498 h316" fill="none" stroke="#b9cad3" stroke-width="1.3"/>
+<text x="812" y="532" text-anchor="middle" font-size="23" fill="#007769" font-weight="700" font-family="Consolas, monospace">car_gui</text>
+<text x="812" y="562" text-anchor="middle" font-size="20" fill="#465f73" font-weight="400">Telemetry and passing paths</text>
+<text x="500" y="389" text-anchor="middle" font-size="23" fill="#162d43" font-weight="700">ESP-NOW</text>
+<path d="M356 412 H636 M364 428 H644" fill="none" stroke="#162d43" stroke-width="2"/>
+<path transform="translate(645 412) rotate(0) scale(1)" fill="#162d43" d="M0 0 L-11 -5 L-11 5Z"/>
+<path transform="translate(355 428) rotate(180) scale(1)" fill="#162d43" d="M0 0 L-11 -5 L-11 5Z"/>
+<text x="500" y="464" text-anchor="middle" font-size="20" fill="#465f73" font-weight="400">Pose and speed</text>
+<text x="500" y="492" text-anchor="middle" font-size="20" fill="#465f73" font-weight="400">Track progress</text>
+<text x="500" y="520" text-anchor="middle" font-size="20" fill="#465f73" font-weight="400">Validity flags</text>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4ZWM2NWQ3ZC1hMmY2LTRjMTktYWFhZC1mYTY4YTFhN2NmYTAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLs9ArcKKcDRlLNVPptlzRUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozYTYyMGJhMS1lODY0LTRkY2ItOTI5My1lNmRhNTc4ZGRkZDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoY8EzV7qhCc5bYLbeNFy93gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg29Kj7WUmA9cfK+eiElstaiZqdNYFk6BS7aHUOAsUS2ekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaC9jeRFgnOxyxQdHJkuqAwAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIH2YpvMZGqAaFWsBovqqiVdlqDojgznn0L8nMwD9MZBGZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSmHZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjhlYzY1ZDdkLWEyZjYtNGMxOS1hYWFkLWZhNjhhMWE3Y2ZhMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjgyMjQzYjBkLTljNDEtNDg4Ny1iOTYwLTk1NDJmMDUzOGJkN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDb0qPtZSYD1x8r56ISWy1qJmp01gWToFLtodQ4CxRLZ6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggTSVlJFNdDJ71EDIb8mtieBGLEdj4ORu9dU/Z7B8JvgKiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg22sBO1ofijLxhXu9rVocKVUR8L6EeF3stMZZO8PQ7X50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHZmMx8Q7RLynRmeoYfe9lWRd8Pp1lM/C3djWzLf/y8fph9sKPFOCeGSbkv5nDFtUvpIDGM3OzRC4ZGs/ZL31Wo=</c2pa:manifest></metadata></svg>

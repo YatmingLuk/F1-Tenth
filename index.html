@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1TENTH two-car autonomous racing</title>
+<meta name="author" content="Yiming Lu, Kai-Sheng Wei, Han Zheng, Yi-Hsing Chen, Chen-Shuo Hsu, Yun Hung, Chen Pin Jui">
+<meta name="description" content="Two 1/10-scale cars on an indoor track: Cartographer localization, ESP-NOW state sharing and Frenet path planning on ROS 2. Demonstration, results, field record and limitations.">
+<meta property="og:title" content="F1TENTH two-car autonomous racing">
+<meta property="og:description" content="Can a faster car decide when to follow, where to pass and when to return to the racing line?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yatmingluk.github.io/F1-Tenth/assets/social-preview.jpg">
+<meta property="og:url" content="https://yatmingluk.github.io/F1-Tenth/">
+<link rel="canonical" href="https://yatmingluk.github.io/F1-Tenth/">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the page is a SLAM map. Grey field = unknown space, the white lane bounded by
+   two black walls = mapped free space that the reader drives down. Blue always means the lead
+   car (Chanky), green always means the follower (Yahboom). Left aligned, single light theme. */
+:root {
+  color-scheme: light;
+  --field: #dde2e6;   /* unknown cells */
+  --cell: #d2d8dd;    /* grid lines on the field */
+  --free: #ffffff;    /* free space */
+  --ink: #162d43;     /* walls and text, the ink of the project's figures */
+  --slate: #465f73;   /* secondary text */
+  --rule: #c5ced6;    /* hairlines inside the lane */
+  --lead: #18558a;    /* Chanky */
+  --follow: #007769;  /* Yahboom */
+  --follow-field: #00665b; /* Yahboom as text on the grey field, for 4.5:1 */
+  --flag: #a84515;    /* limitations */
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Barlow", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --lane: 1120px;
+  --pad: clamp(20px, 4.5vw, 56px);
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); background-color: var(--field);
+  background-image: linear-gradient(var(--cell) 1px, transparent 1px), linear-gradient(90deg, var(--cell) 1px, transparent 1px);
+  background-size: 16px 16px;
+  font: 400 1.125rem/1.55 var(--body);
+}
+img, video, svg { max-width: 100%; height: auto; display: block; }
+a { color: var(--lead); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--lead); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.05; letter-spacing: .002em; }
+h3 { font: 600 1.125rem/1.3 var(--body); }
+code { font: .92em var(--mono); }
+.lead-car { color: var(--lead); font-weight: 600; }
+.follow-car { color: var(--follow); font-weight: 600; }
+header .follow-car { color: var(--follow-field); }
+.wrap { max-width: var(--lane); margin-inline: auto; padding-inline: calc(var(--pad) + 3px); }
+.note { color: var(--slate); font-size: 1rem; line-height: 1.5; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+/* top bar */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding-block: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 600 1.25rem/1 var(--display); color: var(--ink); text-decoration: none; letter-spacing: .01em; }
+.brand img { width: 30px; height: 30px; }
+.bar nav { margin-left: auto; }
+.bar ul { display: flex; flex-wrap: wrap; gap: 4px 22px; list-style: none; padding: 0; font-size: 1rem; font-weight: 500; }
+.bar nav a { color: var(--ink); text-decoration: none; padding-block: 10px; display: inline-block; }
+.bar nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* hero, on the open field */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px 56px; align-items: start; padding-block: clamp(20px, 4vw, 40px) clamp(36px, 6vw, 60px); }
+.hero h1 { grid-column: 1 / -1; max-width: 17em; font-size: clamp(2.5rem, 5.4vw, 4.25rem); line-height: 1; letter-spacing: -.004em; }
+.hero .sub { max-width: 32em; font-size: 1.1875rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 9px 20px; border: 2px solid var(--ink); border-radius: 4px; font: 600 1.0625rem/1.2 var(--body); text-decoration: none; color: var(--ink); background: transparent; }
+.btn:hover { background: var(--free); }
+.btn.primary { background: var(--ink); color: #fff; }
+.btn.primary:hover { background: #0d1e2e; }
+.byline { grid-column: 1 / -1; margin-top: -8px; }
+.byline ul { display: flex; flex-wrap: wrap; gap: 2px 22px; padding: 0; list-style: none; font-weight: 500; font-size: 1.1875rem; }
+.byline p { margin-top: 4px; color: var(--slate); font-size: 1rem; }
+.map figcaption { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; font-size: 1rem; }
+.key::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 7px; background: currentColor; }
+
+/* the mapped lane */
+.lane { max-width: var(--lane); margin-inline: auto; background: var(--free); border: 3px solid var(--ink); border-bottom: 0; }
+.lane > section { padding: clamp(36px, 6vw, 64px) var(--pad); border-top: 1px solid var(--rule); }
+.lane > section:first-child { border-top: 0; }
+.lane h2 + p { margin-top: 18px; }
+.lane h2 + .cols { margin-top: 26px; }
+.prose { max-width: 40em; }
+.prose + .prose { margin-top: 14px; }
+
+/* demo */
+.film { margin-top: 26px; background: var(--ink); border-radius: 4px; overflow: hidden; }
+.film video { width: 100%; aspect-ratio: 16 / 9; background: #0d1e2e; }
+.film figcaption { padding: 12px 16px; color: #e8eef3; font-size: 1rem; }
+.clips { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 18px; padding: 0; list-style: none; font-weight: 500; }
+.clips li:first-child { color: var(--slate); font-weight: 400; }
+
+/* results sheet */
+.sheet { margin-top: 26px; border-top: 3px solid var(--ink); }
+.sheet > div { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 6px 36px; padding-block: 22px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.sheet dt { font: 600 clamp(2.4rem, 4.6vw, 3.4rem)/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sheet dd b { display: block; font-weight: 600; }
+.sheet dd span { display: block; margin-top: 4px; color: var(--slate); font-size: 1rem; line-height: 1.5; max-width: 38em; }
+.plot { margin-top: 34px; }
+.plot img { width: 100%; max-width: 860px; }
+.scroll { overflow-x: auto; }
+.scroll img { min-width: 600px; }
+.plot figcaption, .diagram figcaption { margin-top: 10px; max-width: 44em; }
+
+/* system */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 44px; align-items: start; }
+.cols img { border-radius: 4px; }
+.traits { display: grid; gap: 16px; padding: 0; list-style: none; }
+.traits li { padding-left: 16px; border-left: 3px solid var(--ink); }
+.traits a { font-weight: 600; }
+.traits span { display: block; }
+.diagram { margin-top: 36px; }
+.diagram img { width: 100%; border: 1px solid var(--rule); border-radius: 4px; }
+.consoles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; margin-top: 26px; }
+.consoles figure { border-top: 4px solid var(--ink); padding-top: 14px; }
+.consoles .c-lead { border-top-color: var(--lead); }
+.consoles .c-follow { border-top-color: var(--follow); }
+.consoles a { display: block; margin-top: 12px; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+.consoles figcaption { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
+
+/* methods: one row per team, figure beside its account */
+.threads { margin-top: 24px; border-top: 3px solid var(--ink); }
+.thread { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 22px 44px; padding-block: 30px; border-bottom: 1px solid var(--rule); align-items: start; }
+.thread figure img, .aside-fig img, .pipeline img, .mapshot img { border: 1px solid var(--rule); border-radius: 4px; }
+.thread figure img { width: 100%; }
+.thread figcaption, .aside-fig figcaption, .pipeline figcaption, .mapshot figcaption { margin-top: 10px; }
+.thread h3 { font: 600 1.6rem/1.1 var(--display); letter-spacing: .005em; }
+.thread h3 + p { margin-top: 10px; }
+.thread p + p { margin-top: 12px; }
+.thread .more { margin-top: 14px; font-weight: 500; }
+.aside-fig { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: end; margin-top: 20px; }
+.aside-fig figcaption { margin: 0; }
+.pipeline { margin-top: 30px; }
+.pipeline img { width: 100%; background: #fff; }
+.mapshot { margin-top: 30px; max-width: 760px; }
+
+/* field record */
+.log { margin-top: 24px; padding: 0; list-style: none; border-top: 3px solid var(--ink); }
+.log li { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 4px 36px; padding-block: 18px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.log a { font: 600 1.5rem/1.15 var(--display); letter-spacing: .005em; }
+.log p { max-width: 38em; }
+.log strong { font-weight: 600; }
+
+/* limits */
+.limits { border-left: 4px solid var(--flag); padding-left: clamp(16px, 3vw, 28px); margin-top: 22px; }
+.limits p { max-width: 40em; }
+.archive { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px 36px; margin-top: 24px; padding: 0; list-style: none; }
+.archive b { display: block; font-weight: 600; margin-bottom: 4px; }
+.archive span { display: block; font-size: 1rem; line-height: 1.6; }
+
+footer { max-width: var(--lane); margin-inline: auto; padding: 26px var(--pad) 44px; border-top: 3px solid var(--ink); font-size: 1rem; color: var(--slate); display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
+footer a { color: var(--ink); }
+
+@media (max-width: 820px) {
+  .hero, .cols, .consoles, .thread { grid-template-columns: minmax(0, 1fr); }
+  .hero .map { max-width: 520px; }
+  .sheet > div, .log li { grid-template-columns: minmax(0, 1fr); }
+  .lane { border-inline: 0; }
+  .bar nav { margin-left: 0; width: 100%; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the demonstration</a>
+
+<header class="wrap">
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="F1TENTH two-car racing, top of page"><img src="assets/mark.svg" alt="" width="30" height="30">F1TENTH two-car racing</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#demo">Demonstration</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#system">System</a></li>
+        <li><a href="#methods">Methods</a></li>
+        <li><a href="#record">Field record</a></li>
+        <li><a href="#limits">Limitations</a></li>
+        <li><a href="https://github.com/YatmingLuk/F1-Tenth">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="hero" id="top">
+    <h1>Can a faster car decide when to follow, where to pass and when to return to the racing line?</h1>
+    <div class="byline">
+      <ul aria-label="Authors">
+        <li>Yiming Lu</li><li>Kai-Sheng Wei</li><li>Han Zheng</li><li>Yi-Hsing Chen</li><li>Chen-Shuo Hsu</li><li>Yun Hung</li><li>Chen Pin Jui</li>
+      </ul>
+      <p>SOLab, Department of Mechanical Engineering, National Taiwan University</p>
+    </div>
+    <div>
+      <p class="sub">Three teams built a two-car experiment on an indoor track. <span class="lead-car">Chanky</span> set the pace. <span class="follow-car">Yahboom</span> used the lead car’s radio messages to predict its motion and compare alternative paths.</p>
+      <div class="actions">
+        <a class="btn primary" href="#demo">Watch the pass</a>
+        <a class="btn" href="https://github.com/YatmingLuk/F1-Tenth">Read the code</a>
+        <a class="btn" href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/2026-12-17-final-semester-journal.pdf">Open the final journal</a>
+      </div>
+    </div>
+    <figure class="map">
+      <img src="assets/hero-map.svg" width="640" height="330" alt="Map view of a schematic track. The green follower car weighs an outside pass around the blue lead car on the top straight.">
+      <figcaption><span class="key lead-car">Chanky, lead</span><span class="key follow-car">Yahboom, follower</span><span class="note">Schematic track and paths</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<main class="lane">
+
+  <section id="demo" aria-labelledby="h-demo">
+    <h2 id="h-demo">An outside pass on the indoor track</h2>
+    <p class="prose">On <strong>December 10</strong>, the team reported autonomous driving on both cars and a completed overtake. The final presentation describes <span class="follow-car">Yahboom</span> returning to the centerline without contact. A later moving-lead test exposed how hard it was to repeat that maneuver.</p>
+    <figure class="film">
+      <video id="pass" controls muted loop playsinline autoplay preload="metadata" poster="assets/outside-pass-poster.jpg" aria-describedby="pass-cap">
+        <source src="assets/outside-pass.mp4" type="video/mp4">
+        <a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/media/track-demo-39.mp4?raw=true">Download the extended run (MP4)</a>
+      </video>
+      <figcaption id="pass-cap">The car marked in cyan closes the gap, passes on the outside and takes the lead. Silent clip, 00:25.5–00:43.5 of the extended run at 2× speed.</figcaption>
+    </figure>
+    <ul class="clips">
+      <li>Full track clips</li>
+      <li><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/media/track-demo-38.mp4?raw=true">Short run, 0:30</a></li>
+      <li><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/media/track-demo-39.mp4?raw=true">Extended run, 1:20</a></li>
+      <li><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/media/track-demo-42.mp4?raw=true">Wide view, 1:36</a></li>
+    </ul>
+    <p class="note prose" style="margin-top:14px">The silent clips show the physical cars. The wide view includes a marked 4× segment. We could not match the recordings to specific runs or software versions. <a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/SHOWCASE_EVIDENCE.md#track-footage">Footage and sources</a></p>
+  </section>
+
+  <section id="results" aria-labelledby="h-results">
+    <h2 id="h-results">Key research results</h2>
+    <dl class="sheet">
+      <div>
+        <dt>500 of 500</dt>
+        <dd><b>centerline coordinate pairs matched</b><span>One shared track reference, compared across the December 10 archives. Different line endings still produced different file IDs.</span></dd>
+      </div>
+      <div>
+        <dt>11.44 mm</dt>
+        <dd><b>final planar error in simulation</b><span>12 synthetic localization trials. The study recorded 25,354 transforms. The initial offset was 500 mm and 10°.</span></dd>
+      </div>
+      <div>
+        <dt>6.3 → 0.7 ms</dt>
+        <dd><b>path selection time</b><span>132 planning episodes. The weighted planner completed fewer passes and recorded more collision episodes.</span></dd>
+      </div>
+    </dl>
+    <figure class="plot">
+      <div class="scroll" tabindex="0" role="group" aria-label="Planning comparison chart, scrolls sideways on narrow screens"><img src="assets/planning-comparison.svg" width="1000" height="405" alt="Earlier and weighted policy results. Selection time fell from 6.3 to 0.7 ms, successful passes from 10 to 4, and collision episodes rose from 10 to 14."></div>
+      <figcaption class="note">Offline planning results across 132 episodes. Each successful pass counts as one event. An episode counts once even if it includes multiple collisions. Without the episode ledger, we cannot calculate a paired success rate or establish why the outcomes changed. <a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/planning/README.md">Planning analysis</a></figcaption>
+    </figure>
+  </section>
+
+  <section id="system" aria-labelledby="h-system">
+    <h2 id="h-system">Two ROS 2 graphs, one shared track reference</h2>
+    <div class="cols">
+      <img src="assets/cars.jpg" width="1600" height="900" alt="The two F1TENTH cars on the indoor course, with flexible ducting as track walls.">
+      <ul class="traits">
+        <li><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/perception/README.md">Perception</a><span>Diagnosed frame errors, estimated motion, established the shared map and checked pose quality.</span></li>
+        <li><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/control/README.md">Control</a><span>Integrated chassis electronics, path tracking, bidirectional communication and delay compensation.</span></li>
+        <li><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/planning/README.md">Planning</a><span>Generated candidate paths, screened for collisions and compared overtaking policies.</span></li>
+      </ul>
+    </div>
+    <figure class="diagram">
+      <div class="scroll" tabindex="0" role="group" aria-label="Architecture diagram, scrolls sideways on narrow screens"><img src="assets/vehicle-architecture.svg" width="1000" height="593" alt="A shared map and ESP-NOW link connect two ROS 2 systems, each with a dedicated console and driving role."></div>
+      <figcaption class="note">Each Jetson runs its own ROS 2 graph and controls its own vehicle. The cars share a track reference and exchange state over ESP-NOW. The track, vehicle positions and candidate paths are schematic.</figcaption>
+    </figure>
+    <figure class="pipeline">
+      <div class="scroll" tabindex="0" role="group" aria-label="Software pipeline diagram, scrolls sideways on narrow screens"><img src="assets/software-pipeline.webp" width="1800" height="826" alt="Software pipeline on one car. Hokuyo LiDAR and VESC IMU feed Cartographer. The map goes to centerline generation and the pose to pure pursuit, which sends Ackermann commands through the drive bridge to the VESC driver, motor and steering. The V2V bridge passes peer state to the overtaking planner, which supplies a target path."></div>
+      <figcaption class="note">Engineering diagram of the software on one car, dated December 11. The archive records it as a historical architecture. <a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/OPERATIONS.md">Lab operations</a></figcaption>
+    </figure>
+  </section>
+
+  <section id="methods" aria-labelledby="h-methods">
+    <h2 id="h-methods">Perception, control and planning</h2>
+    <div class="threads">
+
+      <div class="thread">
+        <figure>
+          <img src="assets/lidar-map-comparison.jpg" width="1200" height="1067" alt="November 26 LiDAR endpoints compared with the older map. Green endpoints lie within 0.15 m of an old wall, magenta rays cross a region the old map marks as occupied.">
+          <figcaption class="note">November 26 LiDAR endpoints compared with the older map. The scan was fitted to the map without an independent pose.</figcaption>
+        </figure>
+        <div>
+          <h3>Perception</h3>
+          <p>On November 26, 143 stationary scans over 14.26 s gave a median range standard deviation of 3.53 mm for persistent returns. Yet 232 of 546 endpoints fell in unknown regions of the older map. Two fits separated by 2.85 m differed in cost by just 7.36 mm. Stable range readings could not resolve a changed layout.</p>
+          <p>The team adopted a session-specific Master Map. On December 10, matching XY values still gave different centerline IDs because the files used different line endings.</p>
+          <figure class="aside-fig">
+            <img src="assets/early-occupancy-map.jpg" width="317" height="433" alt="Earlier occupancy grid from October.">
+            <figcaption class="note">October occupancy grid. This is an early map, distinct from either December session.</figcaption>
+          </figure>
+          <p class="more"><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/perception/README.md">Read the perception report</a></p>
+        </div>
+      </div>
+
+      <div class="thread">
+        <figure>
+          <img src="assets/delay-prediction.webp" width="1000" height="862" alt="Control team's diagram of a received pose and the projected vehicle position during a delay, drawn on the track map.">
+          <figcaption class="note">Joint presentation, slide 22. The dashed pose illustrates the last observation. The solid pose is the projected position.</figcaption>
+        </figure>
+        <div>
+          <h3>Control</h3>
+          <p>Each Jetson connected to a USB ESP32-C3. The boards exchanged state directly over ESP-NOW while the two ROS 2 graphs remained separate.</p>
+          <p>The presentation approximates distance traveled during a delay as speed multiplied by elapsed time. Projecting this displacement along the reported heading estimates where the lead car could be now. That approximation assumes motion remains close to the reported speed and direction. Braking or turning can introduce prediction error.</p>
+          <p class="more"><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/control/README.md">Read the control report</a></p>
+        </div>
+      </div>
+
+      <div class="thread">
+        <figure>
+          <img src="assets/frenet-paths.webp" width="1050" height="428" alt="Five Frenet paths around the lead car, with the outer left candidate C5 selected.">
+          <figcaption class="note">Slide 28 shows C5 selected on the left of the orange lead vehicle. This is a simulation illustration.</figcaption>
+        </figure>
+        <div>
+          <h3>Planning</h3>
+          <p>The simulator represents progress along the track as s and lateral offset as d. It updates dynamics every 0.01 s and replans every 0.1 s. The planner considers a center route and two alternatives on each side. A three-circle footprint approximates the vehicle for wall checks. Time-aligned forecasts compare both vehicles’ positions and reject candidates with insufficient clearance or poor trackability.</p>
+          <p class="more"><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/planning/README.md">Read the planning report</a></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="consoles" aria-labelledby="h-consoles">
+    <h2 id="h-consoles">One console per car</h2>
+    <p class="prose">The team moved from separate ROS 2 terminals to two integrated PyQt consoles. Operators could compare the local pose and peer marker against the centerline, inspect automatic relocalization and trace warnings in the same window.</p>
+    <div class="consoles">
+      <figure class="c-lead">
+        <h3><span class="lead-car">Chanky, lead</span> <code>car_console</code></h3>
+        <a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/media/chanky-gui.png"><img src="assets/chanky-gui.webp" width="1600" height="876" alt="Chanky console with sensor badges, shared map, pose comparison and log."></a>
+        <figcaption>Combines sensor rates, link health and pose quality with lead-route supervision. The green map badge agrees with the peer, yet the orange warning shows that the running lead process still references another map.</figcaption>
+      </figure>
+      <figure class="c-follow">
+        <h3><span class="follow-car">Yahboom, follower</span> <code>car_gui</code></h3>
+        <a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/media/yahboom-gui.png"><img src="assets/yahboom-gui.webp" width="1600" height="876" alt="Yahboom console with map assets, pose candidate, peer marker and diagnostic output."></a>
+        <figcaption>Brings together localization, monitoring, route assets and overtaking diagnostics. Its log distinguishes successful asset generation from pending validation.</figcaption>
+      </figure>
+    </div>
+    <figure class="mapshot">
+      <img src="assets/shared-map-display.jpg" width="1200" height="820" alt="The shared map as each console displays it on December 15, with the centerline, direction arrows and both vehicle markers.">
+      <figcaption class="note">Shared map display on both consoles, December 15.</figcaption>
+    </figure>
+    <p class="note" style="margin-top:18px">Captured December 15. Select a screenshot for the full view. Dark bars hide workspace details, identifiers and operating settings. <a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/gui/README.md">Both interfaces and their data sources</a></p>
+  </section>
+
+  <section id="record" aria-labelledby="h-record">
+    <h2 id="h-record">From sensor checks to the track</h2>
+    <ol class="log">
+      <li><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/2026-10-01-research-journal.pdf">October sensor checks</a><p><span class="lead-car">Chanky</span>’s LiDAR recovered to about 10 Hz after removing a duplicate driver. The IMU ran at about 50 Hz.</p></li>
+      <li><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/2026-11-27-research-journal.md">November static scan</a><p>232 of 546 endpoints fell in unknown regions of an older map. Two plausible fits were 2.85 m apart.</p></li>
+      <li><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/2026-12-03-research-journal.pdf">December 3 radio test</a><p>Both cars received messages. Most displayed readings were near 22 ms. The timing field was unspecified.</p></li>
+      <li><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/2026-12-10-research-journal.md">December 10 relocalization</a><p>The archive reports a 0.99 scan agreement score. Physical position error remains unmeasured.</p></li>
+      <li><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/2026-12-15-research-journal.md">December 15 field excerpts</a><p>Five changes of order in 93 s with a nearly stationary lead, one during startup. <strong>Zero passes in 121 s</strong> behind a lead moving at about 0.65 m/s.</p></li>
+    </ol>
+  </section>
+
+  <section id="limits" aria-labelledby="h-limits">
+    <h2 id="h-limits">Limitations</h2>
+    <div class="limits">
+      <p>The project lacks independent pose and speed ground truth, a measured radio loss distribution and enough matched trials to establish passing reliability. The team has yet to identify the exact software revisions used in the successful run. The December 15 screenshots document the interfaces at that time. They cannot verify the deployment used on December 10.</p>
+    </div>
+  </section>
+
+  <section id="archive" aria-labelledby="h-archive">
+    <h2 id="h-archive">Repository and research archive</h2>
+    <p class="prose">The repository contains the <a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/src/car_lead/README.md"><span class="lead-car">Chanky</span> workspace</a>. The <a href="https://github.com/satellist/20261215__car_final/tree/3330b670845c1ffbf5ada0e94e7f6cc66ab56bad/20261210_car/f1tenth-main"><span class="follow-car">Yahboom</span> workspace</a> remains separate.</p>
+    <ul class="archive">
+      <li><b>Journals</b><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/README.md">Ten weekly journals and patches</a></span><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/2026-12-17-final-semester-journal.pdf">Final semester research journal</a></span></li>
+      <li><b>Evidence</b><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/2026-fall-technical-summary.md">Team synthesis</a></span><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/SHOWCASE_EVIDENCE.md">Data, tests and media</a></span><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/research/evidence/manifest.csv">Checksums</a></span></li>
+      <li><b>Versions</b><span><a href="https://github.com/YatmingLuk/F1-Tenth/releases/tag/v1.0.0-fall2026">Release v1.0.0-fall2026</a></span><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/VERSION_RECORD.md">Version record</a></span><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/CHANGELOG.md">Changelog</a></span></li>
+      <li><b>Engineering</b><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/OPERATIONS.md">Lab operations</a></span><span><a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/docs/assets/f1tenth-architecture.png">Engineering diagram</a></span></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <span>Yiming Lu, Kai-Sheng Wei, Han Zheng, Yi-Hsing Chen, Chen-Shuo Hsu, Yun Hung, Chen Pin Jui<br>SOLab, Department of Mechanical Engineering, National Taiwan University</span>
+  <span>Software, research records and media carry separate terms. <a href="https://github.com/YatmingLuk/F1-Tenth/blob/main/LICENSE.md">Licensing and reuse</a></span>
+</footer>
+
+<script>
+// Autoplay only when the reader has not asked for reduced motion. The controls stay available either way.
+(function () {
+  var v = document.getElementById('pass');
+  if (!v) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    v.removeAttribute('autoplay'); v.pause();
+  }
+})();
+</script>
+</body>
+</html>
