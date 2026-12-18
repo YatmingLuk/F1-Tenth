@@ -11,7 +11,7 @@ Entries distinguish the code on F1-Tenth's main branch from changes in the two v
 
 ## 2026-12-18 | Joint final report
 
-The [joint final report](docs/research/2026-12-18-joint-final-journal.pdf), *PASS: Planning and State Sharing for Two-Car Autonomous Overtaking*, presents the perception, control and planning workstreams and the track experiment as one paper. It replaces the sensing-team journal as the final document linked from the portfolio. The [sensing journal](docs/research/2026-12-17-final-semester-journal.pdf) stays in the archive. No code, launch file or calibration value changed.
+The [joint final report](docs/research/joint-final-journal.pdf), *PASS: Planning and State Sharing for Two-Car Autonomous Overtaking*, presents the perception, control and planning workstreams and the track experiment as one paper. It replaces the sensing-team journal as the final document linked from the portfolio. The [sensing journal](docs/research/2026-12-17-final-semester-journal.pdf) stays in the archive. No code, launch file or calibration value changed.
 
 ## 2026-12-17 | Semester archive
 
