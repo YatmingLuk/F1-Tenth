@@ -36,11 +36,11 @@ docs/research/evidence/2026-12-10-map-comparison.csv,2026-12-10,joint@86e735f,tw
 docs/research/evidence/2026-12-13-reported-simulation-summary.csv,2026-12-13,Chanky@8591712,root README table / same CSV as 19e0af2,"ms, overtakes, collision episodes / 132 total",303,ef14d05a87dc1513d662d5b58e0f403e53bfca41d7f82ca381fc6d4d575a907b
 docs/research/evidence/2026-11-27-synthetic-localization.csv,2026-11-27,main@a88f51e,November 27 PDF table 4,"mm, degrees / 6 conditions x 2 runs",389,227e3cb8d10e512e969bdde5dc9d063ead0890dab8ac7ccd5abdd9a021e57bd7
 docs/research/evidence/field-observations.csv,2026-10-01 to 2026-12-15,portfolio-v2,per-row source,per-row units and conditions,1041,1f26d2e7be997674a7acee4689149a80d8cfa9d3f427cc758c050bcd3aab3e92
-docs/media/badge-path.svg,2026-12-17,portfolio-v2,project architecture and stack,schematic or label,506,b75f4e19f51f4728ed5023d1a69bce8f1ced9d2825ab3f98b1faa63652007e40
-docs/media/badge-release.svg,2026-12-17,portfolio-v9,GitHub Release v1.0.0-fall2026,Linked homepage badge,467,99443120dce81ef8997feae7d73f1a84eeb8352571bb6687d61a1e55298e8f9c
-docs/media/badge-ros.svg,2026-12-17,portfolio-v2,project architecture and stack,schematic or label,500,b76eb13d1e3cdcceeb43b40cec0db23752c84c2376ef48ab4c709d77832dccb5
-docs/media/badge-slam.svg,2026-12-17,portfolio-v2,project architecture and stack,schematic or label,512,e183d5bfe4393fccd88ee8511506b3558ced92b17713be62c95f1e815baff2fa
-docs/media/badge-v2v.svg,2026-12-17,portfolio-v2,project architecture and stack,schematic or label,498,b29951bf9cb82f8c3826312649683933b39f29a6d42ce58715880c43b686ddbf
+docs/media/badge-path.svg,2026-12-18,portfolio-v11,project architecture and stack,schematic or label,575,062ec8417436b50e7bdd2d63da302029c4380e8f0c95186d1ea315bd4a673455
+docs/media/badge-release.svg,2026-12-18,portfolio-v11,GitHub Release v1.0.0-fall2026,Linked homepage badge,592,70543049aaf67f2d164e26cd417374f1f8ca1c587a9f3d18babfef87a06bf55f
+docs/media/badge-ros.svg,2026-12-18,portfolio-v11,project architecture and stack,schematic or label,567,37502aaf6ce8a192da8bbe0b52450f42cf9dedd5f3f597c7fef711502130db8a
+docs/media/badge-slam.svg,2026-12-18,portfolio-v11,project architecture and stack,schematic or label,577,cdcd8c9b42880ca8e11ebefd8e571704b518ec99afc3621dd5d897fb311e0735
+docs/media/badge-v2v.svg,2026-12-18,portfolio-v11,project architecture and stack,schematic or label,567,fb59bd33675cf4a3b52731e0760899c4f49bc9115e4a03d7f095db35df5c7612
 docs/media/cars.jpg,unknown,joint presentation 42 slides,slide 2 / image4.jpg,physical vehicles,1114887,acabfabe0c33b7952a6bf193bd3fbfe809f47d5da2d6091a8408754b62465e97
 docs/media/vehicle-architecture.svg,2026-12-17,portfolio-v3,project architecture and stack,schematic or label,10575,500c25bb9981ea1baf70623916b12f069b364bee415dbf4f671ff176e4e9c44f
 docs/media/dual_vehicle_map.jpg,2026-12-15,showcase draft ZIP,final journal p. 6,two console crops,114227,059fb8e9eab963d7666b721f4ae092b7f7b60a44b806d5ab09e347f7e403f1e0
@@ -78,7 +78,7 @@ docs/media/track-demo-39.mp4,unknown,portfolio-v4,Joint deck slide 39 / media3.m
 docs/media/track-demo-42.mp4,unknown,portfolio-v4,Joint deck slide 42 / media4.mp4,95.53 s / 720p30 / muted / display blurred / run unassigned / includes 4x,6401076,85fcf549c1133d0d5eb0bece352af4b3a4d66537c5348d1db9b5f9d2a2a9609d
 docs/media/outside-pass.webp,unknown,portfolio-v6,track-demo-39.mp4 / 00:25.5-00:43.5,9 s / 800x450 / 20 fps / 2x loop / visual marker,2956382,9f3f392da869dd7cbf971313838c6f749558ae12c50710b2387bc9ccfca1fdd7
 LICENSE.md,2026-12-17,portfolio-v8,Package manifests and upstream notices,License scope and reuse,4779,89a8b88fd30c9f3c21e599dbb3cb249c4d87d3c05ccf0b09687258f668b3f99a
-docs/media/badge-vesc-license.svg,2026-12-17,portfolio-v8,VESC LICENSE,Local license badge,465,0a046dfdd1e6a716d3fba22c5e728a54ea32bdf97ec0b6425babc47e4bb805f6
+docs/media/badge-vesc-license.svg,2026-12-18,portfolio-v11,VESC LICENSE,Local license badge,589,eb52c27fbb639645ade31b8949cc174d30086ea9f7779eaeebb67126ebb156d8
 docs/IMU_LIDAR_CARTOGRAPHER.md,2026-10-23,986fdf63b269c73a2d2c289a939c3445fe188ca2,F1-Tenth engineering notes,Sensor integration,5087,dbd0985f290387eabf8559bae1a3f05ab85b06c5c9936dc078d2a89ad6436fa9
 docs/OPERATIONS.md,2026-12-11,cde008d32e245d3f898b99d8bb0d28198391d746,F1-Tenth engineering notes,Archived operations guide,19426,eab81bca0da93e36c5430e4ded540c61a1b6cc3dd5f7a64c24fb58016578903b
 docs/assets/f1tenth-architecture.png,2026-12-11,77d146e756019b46a8e1a4f1d2d18eacc3e4e9f4,F1-Tenth engineering diagram,Historical architecture,145306,4ee0ef3b594ea1dadfc73f22d4b5ced12896e8e9528ddd7c61e59767995f70ec
